@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL-MIZAN — Timbangan Dalil &amp; Pengetahuan Islami</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <!-- Ambient radial cursor light -->
+  <div id="ambientLight" class="ambient-light" aria-hidden="true"></div>
+
+  <!-- Top Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="AL-MIZAN Beranda">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M16 4V26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M6 10H26" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M10 26H22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            <path d="M8 10L4.5 18.5C4.5 20.1 6.1 21.3 8 21.3C9.9 21.3 11.5 20.1 11.5 18.5L8 10Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+            <path d="M24 10L20.5 18.5C20.5 20.1 22.1 21.3 24 21.3C25.9 21.3 27.5 20.1 27.5 18.5L24 10Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round" />
+            <circle cx="16" cy="5" r="1.5" fill="currentColor" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">AL-MIZAN</span>
+          <span class="brand-tagline">Pengetahuan &amp; Rujukan Islami</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="header-pill" id="headerModelPill" title="Konfigurasi model aktif saat ini">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="headerModelText">Dense · 48.711 Rujukan</span>
+        </div>
+        <button type="button" id="openDrawerBtn" class="btn-outline-brass" aria-haspopup="dialog" aria-controls="benchmarkDrawer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 6H20M4 12H14M4 18H18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            <circle cx="18" cy="12" r="2.2" stroke="currentColor" stroke-width="1.7" />
+          </svg>
+          <span>Arsitektur &amp; Model</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- Hero & Search -->
+    <section class="hero-section">
+      <div class="container hero-container">
+        <div class="hero-kicker">
+          <span class="mono-tag">ISLAMIC KNOWLEDGE &amp; SCRIPTURE RAG</span>
+        </div>
+        <h1 class="hero-title">
+          Timbangan Dalil &amp; <em>Tanya-Jawab Islami</em>
+        </h1>
+        <p class="hero-subtitle">
+          Ajukan pertanyaan keislaman dalam <strong>Bahasa Indonesia</strong> atau <strong>Bahasa Inggris</strong>.
+          Sistem menelusuri ayat Al-Qur'an, hadis, dan tanya-jawab rujukan, lalu menyusun ringkasan beserta sitasi yang dapat ditautkan langsung.
+        </p>
+
+        <form id="searchForm" class="search-card" autocomplete="off">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7" />
+                <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+              </svg>
+            </span>
+            <input
+              id="queryInput"
+              type="text"
+              class="search-input"
+              placeholder="Tulis pertanyaan Anda... (contoh: Bagaimana hukum bunga bank dan riba?)"
+              aria-label="Pertanyaan keislaman"
+            />
+            <button type="button" id="clearBtn" class="btn-clear hidden" aria-label="Hapus pertanyaan">
+              Hapus
+            </button>
+            <button type="submit" id="searchBtn" class="btn-search">
+              <span>Telusuri</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Suggestion Pills -->
+        <div class="suggestions-wrap">
+          <span class="suggestions-label">Saran telaah:</span>
+          <div id="suggestionsList" class="suggestions-list" role="list"></div>
+        </div>
+
+        <!-- Meta Search Status Line -->
+        <div id="searchStatusLine" class="search-status-line hidden" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Initial Welcome Overview (before first search) -->
+    <section id="welcomeSection" class="welcome-section">
+      <div class="container">
+        <div class="pillar-grid">
+          <article class="pillar-card">
+            <div class="pillar-head">
+              <span class="mono-index">01</span>
+              <span class="pillar-badge">Al-Qur'an</span>
+            </div>
+            <h2 class="pillar-title">6.236 Ayat Al-Qur'an</h2>
+            <p class="pillar-desc">
+              Teks Arab Uthmani dan terjemahan Sahih International yang dicocokkan secara semantik dengan pertanyaan Anda.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-head">
+              <span class="mono-index">02</span>
+              <span class="pillar-badge">Hadis Nabawi</span>
+            </div>
+            <h2 class="pillar-title">26.725 Riwayat 5 Kitab</h2>
+            <p class="pillar-desc">
+              Mencakup Sahih al-Bukhari, Jami' at-Tirmidhi, Sunan Abu Dawud, Sunan an-Nasa'i, dan Sunan Ibn Majah beserta derajat kesahihannya.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <div class="pillar-head">
+              <span class="mono-index">03</span>
+              <span class="pillar-badge">IslamQA</span>
+            </div>
+            <h2 class="pillar-title">15.750 Tanya-Jawab</h2>
+            <p class="pillar-desc">
+              Pembahasan dari 11 kategori fikih, akidah, keluarga, hingga akhlak untuk membantu memahami konteks jawaban para ulama.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Workspace -->
+    <section id="resultsSection" class="results-section hidden">
+      <div class="container">
+        <!-- Error Banner (if search request itself fails) -->
+        <div id="searchErrorBanner" class="error-banner hidden" role="alert"></div>
+
+        <!-- AI RAG Summary Card -->
+        <article id="ragCard" class="rag-card hidden" aria-live="polite">
+          <div class="rag-header">
+            <div class="rag-title-group">
+              <span class="rag-eyebrow">RINGKASAN JAWABAN BERBASIS RUJUKAN</span>
+              <div class="rag-status" id="ragStatus">
+                <span class="rag-spinner" id="ragSpinner" aria-hidden="true"></span>
+                <span id="ragStatusText">Menyiapkan ringkasan AI...</span>
+              </div>
+            </div>
+            <div class="rag-model-badge" id="ragModelBadge"></div>
+          </div>
+
+          <div id="ragBody" class="rag-body">
+            <div class="rag-skeleton">
+              <div class="skeleton-line w-92"></div>
+              <div class="skeleton-line w-85"></div>
+              <div class="skeleton-line w-68"></div>
+            </div>
+          </div>
+
+          <div id="ragFooter" class="rag-footer hidden">
+            <div class="rag-footer-meta">
+              <span id="ragCitationBadge" class="verified-badge">Disusun dari 0 rujukan terverifikasi</span>
+              <span id="ragTimingBadge" class="timing-badge"></span>
+            </div>
+            <p class="rag-disclaimer">
+              Catatan: Ringkasan disusun secara otomatis hanya dari rujukan terverifikasi di atas dan bukan merupakan fatwa mandiri. Tetap konsultasikan persoalan agama dengan ulama atau ustadz yang kompeten.
+            </p>
+          </div>
+        </article>
+
+        <!-- Sliding Spring Tabs -->
+        <div class="tabs-bar" id="tabsBar">
+          <div class="tabs-track" role="tablist" aria-label="Kategori hasil penelusuran">
+            <button
+              type="button"
+              role="tab"
+              id="tabBtnDalil"
+              class="tab-btn is-active"
+              data-tab="dalil"
+              aria-selected="true"
+              aria-controls="panelDalil"
+            >
+              <span>Al-Qur'an &amp; Hadis</span>
+              <span class="tab-count" id="countDalil">0</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tabBtnQuestions"
+              class="tab-btn"
+              data-tab="questions"
+              aria-selected="false"
+              aria-controls="panelQuestions"
+            >
+              <span>Tanya-Jawab Serupa</span>
+              <span class="tab-count" id="countQuestions">0</span>
+            </button>
+            <span class="tab-indicator" id="tabIndicator" aria-hidden="true"></span>
+          </div>
+        </div>
+
+        <!-- Tab 1: Al-Qur'an & Hadis -->
+        <div id="panelDalil" class="tab-panel is-active" role="tabpanel" aria-labelledby="tabBtnDalil">
+          <div class="filter-bar">
+            <div class="filter-chips" role="group" aria-label="Filter jenis dalil">
+              <button type="button" class="filter-chip is-active" data-filter="all">
+                Semua <span class="chip-num" id="chipAllCount">0</span>
+              </button>
+              <button type="button" class="filter-chip" data-filter="quran">
+                Al-Qur'an <span class="chip-num" id="chipQuranCount">0</span>
+              </button>
+              <button type="button" class="filter-chip" data-filter="hadith">
+                Hadis <span class="chip-num" id="chipHadithCount">0</span>
+              </button>
+            </div>
+            <span class="filter-hint">Klik sitasi berwarna emas pada ringkasan AI untuk langsung melompat ke sumbernya.</span>
+          </div>
+
+          <div id="dalilResultsContainer" class="dalil-groups"></div>
+        </div>
+
+        <!-- Tab 2: Tanya-Jawab Serupa -->
+        <div id="panelQuestions" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabBtnQuestions">
+          <div id="questionsAccordion" class="qa-accordion"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>AL-MIZAN · Final Project UAS NLP Kelompok E</span>
+      <span>Korpus: 15.750 IslamQA · 6.236 Al-Qur'an · 26.725 Hadis</span>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Benchmark & Architecture Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside
+    id="benchmarkDrawer"
+    class="drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawerTitle"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <span class="mono-tag">EVALUASI &amp; ARSITEKTUR SISTEM</span>
+        <h2 id="drawerTitle" class="drawer-title">Arsitektur &amp; Benchmark Model</h2>
+      </div>
+      <button type="button" id="closeDrawerBtn" class="btn-icon" aria-label="Tutup panel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="drawerBody" class="drawer-body">
+      <div class="drawer-loading">Memuat data evaluasi model...</div>
+    </div>
+  </aside>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

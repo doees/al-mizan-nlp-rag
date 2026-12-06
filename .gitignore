@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.streamlit/secrets.toml
+
+# File zip >100 MB melebihi batas per-file GitHub (isi sudah diekstrak ke embeddings/*.npy)
+embeddings_almizan.zip
+
+kaggle/*.zip
+hf_cache/
+Thumbs.db
+.DS_Store
+desktop.ini
