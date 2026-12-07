@@ -5,10 +5,12 @@ __pycache__/
 venv/
 .streamlit/secrets.toml
 
-# File zip / raw sementara >100 MB
+# File zip / folder arsip & staging pengumpulan lokal
 embeddings_almizan.zip
 "Kelompok E.zip"
 Kelompok*E.zip
+"Kelompok E/"
+"Arsip (Tidak Masuk Zip)/"
 data/islamqa_id_raw.jsonl
 
 # Indeks eksperimen non-produksi (di luar model produksi nomic-v2; hadith_bge-m3.npy ~95 MB)
