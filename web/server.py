@@ -135,6 +135,61 @@ def _relevance_meta(score: float) -> tuple[float, str]:
     return pct, label
 
 
+def _truncate_word_safe(text: str, max_chars: int) -> str:
+    text = " ".join(str(text or "").split()).strip()
+    if len(text) <= max_chars:
+        return text
+    cut = text[:max_chars].rsplit(" ", 1)[0].rstrip(" ,;:-")
+    return (cut if len(cut) >= max_chars // 2 else text[:max_chars]) + "…"
+
+
+def _extract_hadith_matan(text_id: str, text_ar: str) -> tuple[str, str]:
+    """Ekstrak inti ucapan/matan hadis agar kartu 'Hadis Hari Ini' tidak terpotong di tengah sanad."""
+    import re as _re
+
+    tid = " ".join(str(text_id or "").split()).strip()
+    tar = " ".join(str(text_ar or "").split()).strip()
+
+    # Indonesian matan extraction:
+    # 1) Cari teks tepat setelah penanda akhir sanad ('bersabda:', 'wasallam;', dll.)
+    m_sanad = list(_re.finditer(
+        r"(?:shallallahu\s+'alaihi\s+wasallam|bersabda|mengatakan)\s*[:;,]+\s*",
+        tid,
+        flags=_re.IGNORECASE,
+    ))
+    after_sanad = tid[m_sanad[-1].end():].strip() if m_sanad else ""
+    if m_sanad and len(after_sanad) < 35 and len(m_sanad) >= 2:
+        # Dialog singkat seperti bukhari:6116 -> ambil dari dialog pertama setelah 'wasallam'
+        first_ws = _re.search(r"shallallahu\s+'alaihi\s+wasallam\s*[:;,]+\s*", tid, flags=_re.IGNORECASE)
+        body_id = tid[first_ws.end():].strip() if first_ws else tid[m_sanad[0].end():].strip()
+    elif after_sanad:
+        body_id = after_sanad
+    else:
+        quoted_id = _re.findall(r'(?:^|[:;\s])"([^"]{20,})"', tid)
+        body_id = quoted_id[-1] if quoted_id else tid
+
+    # Rapikan tanda kutip yatim jika teks sumber terpotong tanpa penutup '"'
+    body_id = body_id.strip()
+    if body_id.count('"') == 1:
+        body_id = body_id.replace('"', "").strip()
+    elif body_id.startswith('"') and body_id.endswith('"') and body_id.count('"') == 2:
+        body_id = body_id[1:-1].strip()
+    clean_id = _truncate_word_safe(body_id, 190)
+
+    # Arabic matan extraction: prefer balanced guillemet/quoted matan or text after 'قَالَ' / 'يَقُولُ'
+    quoted_ar = _re.findall(r'(?:^|[:؛،\s])["«]([^"»]{12,})["»]', tar)
+    if quoted_ar:
+        clean_ar = _truncate_word_safe(quoted_ar[-1], 125)
+    else:
+        m_ar = list(_re.finditer(r'(?:يَقُولُ|قَالَ)\s*[:؛،"]*\s*', tar))
+        candidate_ar = tar[m_ar[-1].end():].strip(' "«»') if m_ar else tar
+        if len(candidate_ar) < 18 and len(m_ar) >= 2:
+            candidate_ar = tar[m_ar[-2].end():].strip(' "«»')
+        clean_ar = _truncate_word_safe(candidate_ar, 125)
+
+    return clean_id, clean_ar
+
+
 def _format_quran_item(row: dict[str, Any]) -> dict[str, Any]:
     doc_id = _clean_str(row.get("doc_id"))
     score = round(_clean_float(row.get("score")), 4)
@@ -391,9 +446,13 @@ def get_daily(request: Request, seed: int = Query(default=0, ge=0)) -> dict[str,
 
     v_row = qdf.loc[v_id].to_dict()
     h_row = hdf.loc[h_id].to_dict()
+    hadith_item = _format_hadith_item(h_row)
+    matan_id, matan_ar = _extract_hadith_matan(hadith_item["text_id"], hadith_item["text_ar"])
+    hadith_item["matan_id"] = matan_id
+    hadith_item["matan_ar"] = matan_ar
     return {
         "ayah": _format_quran_item(v_row),
-        "hadith": _format_hadith_item(h_row),
+        "hadith": hadith_item,
     }
 
 

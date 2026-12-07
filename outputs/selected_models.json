@@ -82,7 +82,10 @@
       "macro_composite": 0.3543,
       "avg_latency_ms": 35.3,
       "is_best": true,
-      "notes": "Peringkat #1 keseluruhan 12 metode (Composite 0.3543), unggul kuat pada Al-Qur'an (MRR 0.2007) dan Asli (1.000)."
+      "notes": "Peringkat #1 keseluruhan 12 metode (Composite 0.3543), unggul kuat pada Al-Qur'an (MRR 0.2007) dan Asli (1.000).",
+      "macro_p5": 0.0842,
+      "macro_r5": 0.3677,
+      "macro_f1_5": 0.1327
     },
     {
       "method": "bge_m3",
@@ -99,7 +102,10 @@
       "macro_composite": 0.3534,
       "avg_latency_ms": 18.5,
       "is_best": false,
-      "notes": "Tertinggi pada soal parafrase Bahasa Indonesia (MRR 0.5905) dengan latensi cepat GPU (18.5 ms), runner-up Composite 0.3534."
+      "notes": "Tertinggi pada soal parafrase Bahasa Indonesia (MRR 0.5905) dengan latensi cepat GPU (18.5 ms), runner-up Composite 0.3534.",
+      "macro_p5": 0.084,
+      "macro_r5": 0.3623,
+      "macro_f1_5": 0.1313
     },
     {
       "method": "hybrid_weighted_3way",
@@ -116,7 +122,10 @@
       "macro_composite": 0.3499,
       "avg_latency_ms": 60.6,
       "is_best": false,
-      "notes": "Hasil improving atas RRF setara: menaikkan Parafrase MRR dari 0.353 -> 0.484 & meraih Recall@10 Macro tertinggi (0.4031)."
+      "notes": "Hasil improving atas RRF setara: menaikkan Parafrase MRR dari 0.353 -> 0.484 & meraih Recall@10 Macro tertinggi (0.4031).",
+      "macro_p5": 0.0809,
+      "macro_r5": 0.3481,
+      "macro_f1_5": 0.1265
     },
     {
       "method": "hybrid_rrf",
@@ -133,7 +142,10 @@
       "macro_composite": 0.3207,
       "avg_latency_ms": 46.0,
       "is_best": false,
-      "notes": "Meraih MRR Hadis tertinggi ke-1 (0.0732), tetapi bobot setara menarik turun performa Parafrase Dense (0.353 vs 0.501)."
+      "notes": "Meraih MRR Hadis tertinggi ke-1 (0.0732), tetapi bobot setara menarik turun performa Parafrase Dense (0.353 vs 0.501).",
+      "macro_p5": 0.0778,
+      "macro_r5": 0.3297,
+      "macro_f1_5": 0.1206
     },
     {
       "method": "rerank",
@@ -150,7 +162,10 @@
       "macro_composite": 0.2976,
       "avg_latency_ms": 194.1,
       "is_best": false,
-      "notes": "Kapasitas MiniLM 12-layer kurang mendalami kosakata fikih Indonesia+Arab serta ~5.5x lebih lambat (194 ms)."
+      "notes": "Kapasitas MiniLM 12-layer kurang mendalami kosakata fikih Indonesia+Arab serta ~5.5x lebih lambat (194 ms).",
+      "macro_p5": 0.0691,
+      "macro_r5": 0.2935,
+      "macro_f1_5": 0.1076
     },
     {
       "method": "bm25plus",
@@ -167,7 +182,10 @@
       "macro_composite": 0.2685,
       "avg_latency_ms": 8.1,
       "is_best": false,
-      "notes": "Menangani dokumen panjang lebih stabil daripada BM25 Okapi (Al-Qur'an MRR 0.120, Parafrase MRR 0.237)."
+      "notes": "Menangani dokumen panjang lebih stabil daripada BM25 Okapi (Al-Qur'an MRR 0.120, Parafrase MRR 0.237).",
+      "macro_p5": 0.0613,
+      "macro_r5": 0.2632,
+      "macro_f1_5": 0.0954
     },
     {
       "method": "bm25",
@@ -184,7 +202,10 @@
       "macro_composite": 0.2677,
       "avg_latency_ms": 10.6,
       "is_best": false,
-      "notes": "Unggul di kecocokan leksikal standar (IslamQA Asli MRR 0.967), membantu pada Hadis (istilah eksak), terbatas pada parafrase."
+      "notes": "Unggul di kecocokan leksikal standar (IslamQA Asli MRR 0.967), membantu pada Hadis (istilah eksak), terbatas pada parafrase.",
+      "macro_p5": 0.0622,
+      "macro_r5": 0.2676,
+      "macro_f1_5": 0.0969
     },
     {
       "method": "e5_small",
@@ -201,7 +222,10 @@
       "macro_composite": 0.2601,
       "avg_latency_ms": 10.9,
       "is_best": false,
-      "notes": "Sangat ringan dan cepat (~10.9 ms) dengan skor Asli 1.000, namun kapasitas 384-dim masih terbatas pada Al-Qur'an."
+      "notes": "Sangat ringan dan cepat (~10.9 ms) dengan skor Asli 1.000, namun kapasitas 384-dim masih terbatas pada Al-Qur'an.",
+      "macro_p5": 0.0578,
+      "macro_r5": 0.2602,
+      "macro_f1_5": 0.0921
     },
     {
       "method": "splade",
@@ -218,7 +242,10 @@
       "macro_composite": 0.2395,
       "avg_latency_ms": 17.2,
       "is_best": false,
-      "notes": "Ekspansi subword neural multibahasa (Parafrase 0.223), memberi sinyal pelengkap penting saat digabung di Weighted 3-Way."
+      "notes": "Ekspansi subword neural multibahasa (Parafrase 0.223), memberi sinyal pelengkap penting saat digabung di Weighted 3-Way.",
+      "macro_p5": 0.0549,
+      "macro_r5": 0.2475,
+      "macro_f1_5": 0.0873
     },
     {
       "method": "tfidf",
@@ -235,7 +262,10 @@
       "macro_composite": 0.234,
       "avg_latency_ms": 1.5,
       "is_best": false,
-      "notes": "Sangat cepat (~1.5 ms), efektif pada kata identik, lemah pada sinonim/parafrase Indonesia."
+      "notes": "Sangat cepat (~1.5 ms), efektif pada kata identik, lemah pada sinonim/parafrase Indonesia.",
+      "macro_p5": 0.0522,
+      "macro_r5": 0.2257,
+      "macro_f1_5": 0.0815
     },
     {
       "method": "doc2vec",
@@ -252,7 +282,10 @@
       "macro_composite": 0.2243,
       "avg_latency_ms": 0.9,
       "is_best": false,
-      "notes": "Menangkap topik dokumen pada parafrase cukup baik (MRR 0.236), namun lemah pada ayat pendek Al-Qur'an."
+      "notes": "Menangkap topik dokumen pada parafrase cukup baik (MRR 0.236), namun lemah pada ayat pendek Al-Qur'an.",
+      "macro_p5": 0.0527,
+      "macro_r5": 0.2469,
+      "macro_f1_5": 0.0849
     },
     {
       "method": "word2vec",
@@ -269,7 +302,10 @@
       "macro_composite": 0.2232,
       "avg_latency_ms": 0.7,
       "is_best": false,
-      "notes": "Dilatih khusus pada korpus Indonesia kita, sangat cepat (<1 ms), kalah di keselarasan konteks kalimat penuh."
+      "notes": "Dilatih khusus pada korpus Indonesia kita, sangat cepat (<1 ms), kalah di keselarasan konteks kalimat penuh.",
+      "macro_p5": 0.0518,
+      "macro_r5": 0.2221,
+      "macro_f1_5": 0.0799
     }
   ],
   "improving_ablation": [
@@ -278,63 +314,90 @@
       "macro_mrr10": 0.253,
       "macro_ndcg10": 0.2552,
       "macro_recall10": 0.3024,
-      "macro_composite": 0.2685
+      "macro_composite": 0.2685,
+      "macro_p5": 0.0613,
+      "macro_r5": 0.2632,
+      "macro_f1_5": 0.0954
     },
     {
       "config": "Hybrid RRF Setara (BM25+nomic_v2)",
       "macro_mrr10": 0.299,
       "macro_ndcg10": 0.3022,
       "macro_recall10": 0.368,
-      "macro_composite": 0.3207
+      "macro_composite": 0.3207,
+      "macro_p5": 0.0778,
+      "macro_r5": 0.3297,
+      "macro_f1_5": 0.1206
     },
     {
       "config": "Weighted 3-Way W1 (0.15, 0.25, 0.60)",
       "macro_mrr10": 0.3143,
       "macro_ndcg10": 0.3178,
       "macro_recall10": 0.3875,
-      "macro_composite": 0.3374
+      "macro_composite": 0.3374,
+      "macro_p5": 0.08,
+      "macro_r5": 0.345,
+      "macro_f1_5": 0.1253
     },
     {
       "config": "Weighted 3-Way W2 (0.10, 0.20, 0.70)",
       "macro_mrr10": 0.3256,
       "macro_ndcg10": 0.3292,
       "macro_recall10": 0.4031,
-      "macro_composite": 0.3499
+      "macro_composite": 0.3499,
+      "macro_p5": 0.0809,
+      "macro_r5": 0.3481,
+      "macro_f1_5": 0.1265
     },
     {
       "config": "Weighted 3-Way W3 (0.20, 0.20, 0.60)",
       "macro_mrr10": 0.3168,
       "macro_ndcg10": 0.3222,
       "macro_recall10": 0.3991,
-      "macro_composite": 0.3431
+      "macro_composite": 0.3431,
+      "macro_p5": 0.082,
+      "macro_r5": 0.3524,
+      "macro_f1_5": 0.1283
     },
     {
       "config": "Cross-Encoder Rerank (nomic_v2)",
       "macro_mrr10": 0.2816,
       "macro_ndcg10": 0.281,
       "macro_recall10": 0.3355,
-      "macro_composite": 0.2976
+      "macro_composite": 0.2976,
+      "macro_p5": 0.0691,
+      "macro_r5": 0.2935,
+      "macro_f1_5": 0.1076
     },
     {
       "config": "MV1 (0.45 Nomic + 0.45 BGE-M3 + 0.10 BM25+)",
       "macro_mrr10": 0.3613,
       "macro_ndcg10": 0.362,
       "macro_recall10": 0.4285,
-      "macro_composite": 0.3817
+      "macro_composite": 0.3817,
+      "macro_p5": 0.0907,
+      "macro_r5": 0.3814,
+      "macro_f1_5": 0.1405
     },
     {
       "config": "MV2 (0.45 Nomic + 0.40 BGE-M3 + 0.15 BM25+)",
       "macro_mrr10": 0.3488,
       "macro_ndcg10": 0.3532,
       "macro_recall10": 0.4324,
-      "macro_composite": 0.3752
+      "macro_composite": 0.3752,
+      "macro_p5": 0.0887,
+      "macro_r5": 0.3729,
+      "macro_f1_5": 0.1374
     },
     {
       "config": "MV3 (0.50 Nomic + 0.50 BGE-M3)",
       "macro_mrr10": 0.3603,
       "macro_ndcg10": 0.361,
       "macro_recall10": 0.4267,
-      "macro_composite": 0.3804
+      "macro_composite": 0.3804,
+      "macro_p5": 0.0918,
+      "macro_r5": 0.3903,
+      "macro_f1_5": 0.1431
     }
   ],
   "llm_benchmarks": [

@@ -19,6 +19,11 @@ const state = {
 
 const $ = (id) => document.getElementById(id);
 
+const ICO_CHECK = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;margin-right:3px;" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>`;
+const ICO_AWARD = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#155E4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px;" aria-hidden="true"><circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" /></svg>`;
+const ICO_CPU = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#0F2C38" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:5px;" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" /><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" /></svg>`;
+const BADGE_BEST = `<span class="badge-winner">Terbaik</span>`;
+
 function escapeHtml(str) {
   return String(str ?? "")
     .replace(/&/g, "&amp;")
@@ -165,8 +170,10 @@ async function loadDaily(seed) {
       state.dailyAyahQuery = `Penjelasan tentang ${data.ayah.text_id.split(" ").slice(0, 12).join(" ")}`;
     }
     if (data.hadith) {
-      $("dailyHadithAr").textContent = (data.hadith.text_ar || "").slice(0, 140);
-      $("dailyHadithId").textContent = `"${data.hadith.text_id || ""}"`;
+      const hAr = data.hadith.matan_ar || (data.hadith.text_ar || "").slice(0, 125);
+      const hId = data.hadith.matan_id || data.hadith.text_id || "";
+      $("dailyHadithAr").textContent = hAr;
+      $("dailyHadithId").textContent = `"${hId}"`;
       $("dailyHadithRef").textContent = `(${data.hadith.book_name} • No. ${data.hadith.number}${data.hadith.grade ? " • " + data.hadith.grade : ""})`;
     }
   } catch (err) {
@@ -241,7 +248,7 @@ function renderSearchResults(data) {
     const hdHit = gt.hadith ? ` • Hadis MRR: ${gt.hadith.MRR.toFixed(2)}` : "";
     $("gtBanner").hidden = false;
     $("gtBanner").innerHTML = `
-      <strong>✓ Terdeteksi Soal Ground Truth (${escapeHtml(gt.source)}):</strong>
+      <strong>${ICO_CHECK}Terdeteksi Soal Ground Truth (${escapeHtml(gt.source)}):</strong>
       Target utama <code>QA-${escapeHtml(gt.doc_id)}</code> • QA MRR: <strong>${iqMrr}</strong>${qrHit}${hdHit}
     `;
   }
@@ -333,18 +340,38 @@ function renderSearchResults(data) {
   });
 }
 
-function linkifyCitations(rawText) {
-  const safe = escapeHtml(rawText);
-  return safe.replace(/\[([^\]]{3,100})\]/g, (full, inside) => {
+function formatRagMarkdown(rawText) {
+  let safe = escapeHtml(rawText);
+  // Tidy extraneous whitespace between citation brackets and trailing punctuation
+  safe = safe.replace(/\]\s+([.,;:!?])/g, "]$1");
+  // Bold **text**
+  safe = safe.replace(/\*\*([^*]{1,180})\*\*/g, "<strong>$1</strong>");
+  // Linkify citations cleanly
+  safe = safe.replace(/\[([^\]]{3,100})\]/g, (full, inside) => {
     const idRe = /(QA-\d+|QS\.?\s*\d+:\d+|[A-Za-z]+:\d+)/gi;
     if (!idRe.test(inside)) return full;
     idRe.lastIndex = 0;
-    const replaced = inside.replace(idRe, (idMatch) => {
+    return inside.replace(idRe, (idMatch) => {
       const nid = normId(idMatch);
       return `<button type="button" class="cite-link" data-norm="${escapeHtml(nid)}">[${idMatch}]</button>`;
     });
-    return replaced;
   });
+
+  // Render paragraphs and bullet lists cleanly
+  const blocks = safe.trim().split(/\n{2,}/);
+  return blocks
+    .map((blk) => {
+      const lines = blk.split("\n").map((l) => l.trimEnd());
+      const allBullets = lines.every((l) => /^[-*•]\s+/.test(l.trim()) || /^\d+[.)]\s+/.test(l.trim()));
+      if (allBullets && lines.length > 0) {
+        const lis = lines
+          .map((l) => `<li>${l.trim().replace(/^([-*•]|\d+[.)])\s+/, "")}</li>`)
+          .join("");
+        return `<ul class="rag-list">${lis}</ul>`;
+      }
+      return `<p>${lines.join("<br />")}</p>`;
+    })
+    .join("");
 }
 
 async function streamRagSummary(query, cacheKey, llmLabel) {
@@ -382,7 +409,7 @@ async function streamRagSummary(query, cacheKey, llmLabel) {
           $("ragBody").textContent = rawBuffer + " ▌";
         } else if (payload.type === "done") {
           const finalTxt = payload.answer || rawBuffer;
-          $("ragBody").innerHTML = linkifyCitations(finalTxt);
+          $("ragBody").innerHTML = formatRagMarkdown(finalTxt);
           $("ragBody").querySelectorAll(".cite-link").forEach((btn) => {
             btn.addEventListener("click", () => jumpToSourceCard(btn.dataset.norm));
           });
@@ -391,8 +418,8 @@ async function streamRagSummary(query, cacheKey, llmLabel) {
           const invalid = payload.invalid_citations || [];
           $("ragFooter").hidden = false;
           $("ragCitationBadges").innerHTML = [
-            ...valid.map((v) => `<span class="cit-ok">✓ ${escapeHtml(v)}</span>`),
-            ...invalid.map((inv) => `<span class="cit-warn">! Di luar konteks: ${escapeHtml(inv)}</span>`),
+            ...valid.map((v) => `<span class="cit-ok">${ICO_CHECK}${escapeHtml(v)}</span>`),
+            ...invalid.map((inv) => `<span class="cit-warn">Di luar konteks: ${escapeHtml(inv)}</span>`),
           ].join("");
         } else if (payload.type === "error") {
           $("ragStatusPill").textContent = "Error LLM";
@@ -517,7 +544,8 @@ async function loadHadithBrowse() {
   const items = data.items || [];
 
   container.innerHTML = items.length
-    ? items
+    ? `<div class="browse-summary-bar">Menampilkan <strong>${items.length}</strong> dari <strong>${fmtNum(data.total)}</strong> hadis terverifikasi</div>` +
+      items
         .map(
           (h) => `
           <article class="source-card">
@@ -527,7 +555,6 @@ async function loadHadithBrowse() {
                 <span class="tag-pill">${escapeHtml(h.book_name)} No. ${h.number}</span>
                 ${h.grade ? `<span class="tag-pill ${h.grade.includes("Sahih") ? "tag-sahih" : ""}">${escapeHtml(h.grade)}</span>` : ""}
               </div>
-              <span class="tag-pill">Total cocok: ${fmtNum(data.total)}</span>
             </div>
             ${h.text_ar ? `<p class="card-arabic" dir="rtl">${escapeHtml(h.text_ar.slice(0, 320))}${h.text_ar.length > 320 ? "..." : ""}</p>` : ""}
             <p class="card-body-id">${escapeHtml(h.text_id)}</p>
@@ -648,7 +675,7 @@ function switchDrawerTab(tabKey) {
     const ab = meta.improving_ablation || [];
     body.innerHTML = `
       <div class="winner-callout">
-        <strong>🏆 Pemenang Tunggal (12 Metode): ${escapeHtml(meta.best_retriever_label || "Nomic-Embed-v2-MoE")}</strong>
+        <strong>${ICO_AWARD}Pemenang Tunggal (12 Metode): ${escapeHtml(meta.best_retriever_label || "Nomic-Embed-v2-MoE")}</strong>
         <p style="margin:6px 0 0;font-size:0.85rem;">${escapeHtml(meta.best_retriever_reason || "")}</p>
       </div>
       <h3 style="margin:0 0 10px;font-size:0.96rem;">Perbandingan 12 Metode Retrieval pada 3 Dataset Bahasa Indonesia</h3>
@@ -657,10 +684,12 @@ function switchDrawerTab(tabKey) {
           <thead>
             <tr>
               <th>Metode</th>
-              <th>Kategori</th>
+              <th>P@5</th>
+              <th>R@5</th>
+              <th>F1@5</th>
               <th>Asli MRR</th>
               <th>Para MRR</th>
-              <th>Al-Qur'an MRR</th>
+              <th>Qur'an MRR</th>
               <th>Hadis MRR</th>
               <th>Macro Comp.</th>
               <th>Latensi</th>
@@ -671,8 +700,10 @@ function switchDrawerTab(tabKey) {
               .map(
                 (r) => `
               <tr class="${r.is_best ? "row-best" : ""}">
-                <td>${escapeHtml(r.label)} ${r.is_best ? "★" : ""}</td>
-                <td>${escapeHtml(r.kategori)}</td>
+                <td>${escapeHtml(r.label)} ${r.is_best ? BADGE_BEST : ""}</td>
+                <td>${r.macro_p5 != null ? r.macro_p5.toFixed(4) : "-"}</td>
+                <td>${r.macro_r5 != null ? r.macro_r5.toFixed(4) : "-"}</td>
+                <td>${r.macro_f1_5 != null ? r.macro_f1_5.toFixed(4) : "-"}</td>
                 <td>${r.islamqa_asli_mrr10.toFixed(4)}</td>
                 <td>${r.islamqa_para_mrr10.toFixed(4)}</td>
                 <td>${r.quran_mrr10.toFixed(4)}</td>
@@ -691,18 +722,24 @@ function switchDrawerTab(tabKey) {
           <thead>
             <tr>
               <th>Konfigurasi Improving</th>
+              <th>P@5</th>
+              <th>R@5</th>
+              <th>F1@5</th>
               <th>Macro MRR@10</th>
               <th>Macro nDCG@10</th>
-              <th>Macro Recall@10</th>
-              <th>Macro Composite</th>
+              <th>Macro R@10</th>
+              <th>Macro Comp.</th>
             </tr>
           </thead>
           <tbody>
             ${ab
               .map(
-                (a, idx) => `
+                (a) => `
               <tr class="${a.config.startsWith("MV1") ? "row-best" : ""}">
-                <td>${escapeHtml(a.config)} ${a.config.startsWith("MV1") ? "★" : ""}</td>
+                <td>${escapeHtml(a.config)} ${a.config.startsWith("MV1") ? BADGE_BEST : ""}</td>
+                <td>${a.macro_p5 != null ? a.macro_p5.toFixed(4) : "-"}</td>
+                <td>${a.macro_r5 != null ? a.macro_r5.toFixed(4) : "-"}</td>
+                <td>${a.macro_f1_5 != null ? a.macro_f1_5.toFixed(4) : "-"}</td>
                 <td>${a.macro_mrr10.toFixed(4)}</td>
                 <td>${a.macro_ndcg10.toFixed(4)}</td>
                 <td>${a.macro_recall10.toFixed(4)}</td>
@@ -718,7 +755,7 @@ function switchDrawerTab(tabKey) {
     const llms = meta.llm_benchmarks || [];
     body.innerHTML = `
       <div class="winner-callout">
-        <strong>🤖 Pemenang LLM Generator (5 Model): ${escapeHtml(meta.best_llm_label || meta.best_llm)} (${escapeHtml(meta.best_llm_lab || "")})</strong>
+        <strong>${ICO_CPU}Pemenang LLM Generator (5 Model): ${escapeHtml(meta.best_llm_label || meta.best_llm)} (${escapeHtml(meta.best_llm_lab || "")})</strong>
         <p style="margin:6px 0 0;font-size:0.85rem;">${escapeHtml(meta.best_llm_reason || "")}</p>
       </div>
       <div class="bench-table-wrap">
@@ -743,7 +780,7 @@ function switchDrawerTab(tabKey) {
                 (l) => `
               <tr class="${l.is_best ? "row-best" : ""}">
                 <td>${l.rank}</td>
-                <td>${escapeHtml(l.display_name)} ${l.is_best ? "★" : ""}</td>
+                <td>${escapeHtml(l.display_name)} ${l.is_best ? BADGE_BEST : ""}</td>
                 <td>${escapeHtml(l.lab)}</td>
                 <td><strong>${l.composite_score.toFixed(4)}</strong></td>
                 <td>${(l.citation_precision * 100).toFixed(1)}%</td>
@@ -899,6 +936,13 @@ function bindEvents() {
     state.quranPage = 1;
     loadQuranBrowse();
   });
+  $("quranFilterInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      state.quranPage = 1;
+      loadQuranBrowse();
+    }
+  });
   $("quranSurahSelect").addEventListener("change", () => {
     state.quranPage = 1;
     loadQuranBrowse();
@@ -928,10 +972,24 @@ function bindEvents() {
     state.hadithPage = 1;
     loadHadithBrowse();
   });
+  $("hadithFilterInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      state.hadithPage = 1;
+      loadHadithBrowse();
+    }
+  });
 
   $("qaFilterBtn").addEventListener("click", () => {
     state.qaPage = 1;
     loadQaBrowse();
+  });
+  $("qaFilterInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      state.qaPage = 1;
+      loadQaBrowse();
+    }
   });
 
   // Drawer & modal events

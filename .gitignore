@@ -7,6 +7,8 @@ venv/
 
 # File zip / raw sementara >100 MB
 embeddings_almizan.zip
+"Kelompok E.zip"
+Kelompok*E.zip
 data/islamqa_id_raw.jsonl
 
 # Indeks eksperimen non-produksi (di luar model produksi nomic-v2; hadith_bge-m3.npy ~95 MB)
