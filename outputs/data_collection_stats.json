@@ -1,0 +1,204 @@
+{
+  "islamqa": {
+    "source": "https://islamqa.info/id (sitemap resmi)",
+    "raw_sitemap_urls": 5970,
+    "fetched_unique_urls": 5970,
+    "dropped_http_error": 0,
+    "dropped_duplicates": 0,
+    "dropped_empty_or_short": 2,
+    "clean_documents": 5968,
+    "categories_count": 12,
+    "category_distribution": {
+      "Fiqih dan Usul Fiqih": 3874,
+      "Fiqih Keluarga": 533,
+      "Akidah": 517,
+      "Adab, Akhlak Dan Pensucian Jiwa": 474,
+      "Al-Qur'an dan Ilmu Al-Qur'an": 127,
+      "Ilmu dan Dakwah": 109,
+      "Sejarah dan Biografi": 95,
+      "Hadis dan ilmu-ilmunya": 79,
+      "Pendidikan": 77,
+      "Politik Islam": 36,
+      "Problematika Kejiwaan dan Sosial": 32,
+      "Lainnya": 15
+    },
+    "judul_stats": {
+      "count": 5968,
+      "vocab_size": 6600,
+      "mean_words": 10.18,
+      "median_words": 9.0,
+      "min_words": 1,
+      "max_words": 42,
+      "p95_words": 19.0
+    },
+    "pertanyaan_stats": {
+      "count": 5968,
+      "vocab_size": 15000,
+      "mean_words": 59.68,
+      "median_words": 39.0,
+      "min_words": 3,
+      "max_words": 1883,
+      "p95_words": 176.0
+    },
+    "jawaban_stats": {
+      "count": 5968,
+      "vocab_size": 52599,
+      "mean_words": 575.86,
+      "median_words": 425.0,
+      "min_words": 6,
+      "max_words": 6368,
+      "p95_words": 1580.0
+    },
+    "search_text_stats": {
+      "count": 5968,
+      "vocab_size": 15809,
+      "mean_words": 69.86,
+      "median_words": 49.0,
+      "min_words": 5,
+      "max_words": 1902,
+      "p95_words": 187.0
+    }
+  },
+  "quran": {
+    "source": "Al-Qur'an Digital Kemenag RI via AlQuran Cloud API (id.indonesian + quran-uthmani)",
+    "raw_verses": 6236,
+    "dropped_verses": 0,
+    "clean_verses": 6236,
+    "total_surah": 114,
+    "total_juz": 30,
+    "revelation_distribution": {
+      "Makkiyah": 4613,
+      "Madaniyah": 1623
+    },
+    "juz_distribution": {
+      "1": 148,
+      "2": 111,
+      "3": 126,
+      "4": 131,
+      "5": 124,
+      "6": 110,
+      "7": 149,
+      "8": 142,
+      "9": 159,
+      "10": 127,
+      "11": 151,
+      "12": 170,
+      "13": 154,
+      "14": 227,
+      "15": 185,
+      "16": 269,
+      "17": 190,
+      "18": 202,
+      "19": 339,
+      "20": 171,
+      "21": 178,
+      "22": 169,
+      "23": 357,
+      "24": 175,
+      "25": 246,
+      "26": 195,
+      "27": 399,
+      "28": 137,
+      "29": 431,
+      "30": 564
+    },
+    "text_id_stats": {
+      "count": 6236,
+      "vocab_size": 6815,
+      "mean_words": 24.39,
+      "median_words": 20.0,
+      "min_words": 1,
+      "max_words": 234,
+      "p95_words": 57.0
+    }
+  },
+  "hadith": {
+    "source": "5 Kitab Hadis Utama (fawazahmed0/hadith-api edisi Bahasa Indonesia: ind-*) + Teks Arab",
+    "raw_hadiths": 26725,
+    "dropped_no_indonesian_or_dup": 2404,
+    "clean_hadiths": 24321,
+    "raw_by_book": {
+      "bukhari": 7554,
+      "nasai": 5672,
+      "abudawud": 5272,
+      "ibnmajah": 4338,
+      "tirmidhi": 3889
+    },
+    "clean_by_book": {
+      "bukhari": 6855,
+      "nasai": 5321,
+      "abudawud": 4405,
+      "ibnmajah": 4267,
+      "tirmidhi": 3473
+    },
+    "book_breakdown": [
+      {
+        "book_key": "bukhari",
+        "book_name": "Sahih al-Bukhari",
+        "raw_count": 7554,
+        "dropped_no_id": 699,
+        "clean_count": 6855
+      },
+      {
+        "book_key": "nasai",
+        "book_name": "Sunan an-Nasa'i",
+        "raw_count": 5672,
+        "dropped_no_id": 351,
+        "clean_count": 5321
+      },
+      {
+        "book_key": "abudawud",
+        "book_name": "Sunan Abu Dawud",
+        "raw_count": 5272,
+        "dropped_no_id": 867,
+        "clean_count": 4405
+      },
+      {
+        "book_key": "ibnmajah",
+        "book_name": "Sunan Ibnu Majah",
+        "raw_count": 4338,
+        "dropped_no_id": 71,
+        "clean_count": 4267
+      },
+      {
+        "book_key": "tirmidhi",
+        "book_name": "Jami' at-Tirmidzi",
+        "raw_count": 3889,
+        "dropped_no_id": 416,
+        "clean_count": 3473
+      }
+    ],
+    "grade_distribution": {
+      "Sahih": 17204,
+      "Daif": 4034,
+      "Hasan Sahih": 2444,
+      "Hasan": 637,
+      "Tidak Diketahui": 2
+    },
+    "text_id_stats": {
+      "count": 24321,
+      "vocab_size": 32002,
+      "mean_words": 103.99,
+      "median_words": 81.0,
+      "min_words": 20,
+      "max_words": 2274,
+      "p95_words": 233.0
+    }
+  },
+  "summary": {
+    "total_clean_documents": 36525,
+    "islamqa_clean": 5968,
+    "quran_clean": 6236,
+    "hadith_clean": 24321
+  },
+  "qrels": {
+    "question_total": 60,
+    "question_asli": 30,
+    "question_parafrase": 30,
+    "quran_pairs": 5295,
+    "quran_unique_queries": 1830,
+    "hadith_pairs_total": 2927,
+    "hadith_pairs_verified": 2676,
+    "hadith_verified_unique_queries": 1374
+  }
+}

@@ -1,51 +1,61 @@
-query_id,jenis,query,doc_id
-Q01,asli,Ruling on using a tasbeeh ring,198080
-Q02,asli,Meaning of Hasad,105471
-Q03,asli,He used to take money without his parents’ knowledge; what should he do now?,45670
-Q04,asli,Will a woman be rewarded for her work in the home even if she does not intend to seek reward?,69960
-Q05,asli,A calamity befell him and he apostatized from Islam; can he repent?,91580
-Q06,asli,Are Prayer Beads Allowed in Islam?,3009
-Q07,asli,Reciting Adhkar More Than the Reported Numbers,194998
-Q08,asli,Is it prescribed to raise the hands when reciting the adhkaar of morning and evening?,87664
-Q09,asli,Ruling on some people saying “Time is treacherous”,145615
-Q10,asli,What Are the Virtues of Patience in Islam?,35869
-Q11,asli,Differing from the mushrikeen with regard to the beard,1169
-Q12,asli,Ruling on mixed da‘wah groups,276983
-Q13,asli,The difference between du’aa’ for asking and du`a for worship,113177
-Q14,asli,He wants to do Hajj first and his father wants him to get married first,6830
-Q15,asli,Nameemah (Back Biting to Destroy Relations) from a Kafir (Non-Muslim),5850
-Q16,asli,Du`a for Protection from Insects,82463
-Q17,asli,Making Du’a When It Rains: Recommended?,195085
-Q18,asli,Meaning of the du’aa’ “Wa habb al-musee’eena minaa li’l-muhsineen”,34565
-Q19,asli,How to Avoid the Temptation of Women,33651
-Q20,asli,Some people make a great deal of du’aa’ but receive no answer,42935
-Q21,asli,Can You Name Your Child after an Angel?,135
-Q22,asli,Listening to Others Backbiting,66699
-Q23,asli,Jinns’ contact with humans,105336
-Q24,asli,Is there any sin on him if he takes out a loan for someone else and he does not pay it off?,84224
-Q25,asli,"Ruling on asking passers-by about songs they know, then asking them about religion and the Qur’an to highlight their ignorance, and publishing that",307929
-Q26,parafrase,am i allowed to count my dhikir with a counter ring worn on my finger?,198080
-Q27,parafrase,what does envy mean in islam?,105471
-Q28,parafrase,"I secretly took caash from my parents in the past, how can i make up for it now?",45670
-Q29,parafrase,does a housewife get rewarded for doing household chores even without having that intention?,69960
-Q30,parafrase,"if someone left islam after a tragedy that struck him, can he still come back and be forgiven?",91580
-Q31,parafrase,can muslims use a string of beads to count their remembrance of Allah?,3009
-Q32,parafrase,is it okay to say the remembrances more times than the number mentioned in the hadith?,194998
-Q33,parafrase,should i lift my hands while saying the morning and evening supplications?,87664
-Q34,parafrase,is it wrong to say that time betrays people?,145615
-Q35,parafrase,what rewards does islam promise to people who stay patience during hardship?,35869
-Q36,parafrase,why should muslim men grow their beards to be different from polytheists?,1169
-Q37,parafrase,is it permissible for men and women to join the same islamic preaching team?,276983
-Q38,parafrase,what's the difference between supplication as a request and as an act of devotion?,113177
-Q39,parafrase,should i go on pilgrimage before marriage when my dad insists that i marry first?,6830
-Q40,parafrase,what if a non muslim spreads gossip to ruin relationship between people?,5850
-Q41,parafrase,is there a prayer to keep bugs away?,82463
-Q42,parafrase,is it encouraged to pray to Allah during rainfall?,195085
-Q43,parafrase,what is the meaning of the prayer asking Allah to forgive the sinners among us for the sake of the righteous,34565
-Q44,parafrase,how can a man protect himself from being attracted to women in a forbidden way?,33651
-Q45,parafrase,why do some people pray a lot but their prayers never seem to be answered?,42935
-Q46,parafrase,can i name my baby the name of an angel?,135
-Q47,parafrase,is it a sin to listen other speak ill of someone?,66699
-Q48,parafrase,is it possible for jin and human communicate each other?,105336
-Q49,parafrase,"if someone borrows money on behalf of a friend and the friend never repays it, is he sinful?",84224
-Q50,parafrase,"is it allowed to asking strangers on the street about songs and then about religion to show they know little, and post it online?",307929
+query_id,jenis,doc_id,kategori,query
+Q01,asli,256895,Fiqih dan Usul Fiqih,Hikmah Dari Kewajiban Haji & Umroh dan Urutannya
+P01,parafrase,256895,Fiqih dan Usul Fiqih,Apa manfaat dan alasan filosofis di balik perintah beribadah ke Tanah Suci beserta tata tertib pelaksanaannya?
+Q02,asli,6744,Fiqih dan Usul Fiqih,Ziarah Kubur dan Menghadiri Acara yang Diklaim Dihadiri oleh Ruh Para Wali
+P02,parafrase,6744,Fiqih dan Usul Fiqih,Bolehkah berkunjung ke makam dan mengikuti perayaan haul tahunan yang dianggap mendatangkan arwah orang saleh?
+Q03,asli,34808,Fiqih dan Usul Fiqih,10 Nasehat Bagi Orang Yang Kehilangan Harta Mereka Pada Perusahaan Investasi
+P03,parafrase,34808,Fiqih dan Usul Fiqih,Apa saran dan tuntunan Islam bagi nasabah yang bangkrut atau rugi karena menanamkan modalnya pada suatu bisnis?
+Q04,asli,72216,Fiqih dan Usul Fiqih,TIDAK INGAT BILANGAN SHALAT DAN HARI PUASA YANG MENJADI TANGGUNG JAWABNYA. APA YANG HARUS DILAKUKAN?
+P04,parafrase,72216,Fiqih dan Usul Fiqih,Bagaimana cara mengganti utang ibadah wajib yang terlewat di masa lalu apabila lupa jumlah pastinya?
+Q05,asli,106527,Fiqih dan Usul Fiqih,Bagaimanakah shalat dan puasanya mereka yang tinggal Di daerah yang siangnya lebih panjang atau mataharinya tidak terbenam?
+P05,parafrase,106527,Fiqih dan Usul Fiqih,Bagaimana aturan beribadah bagi muslim yang menetap di wilayah kutub dengan durasi siang hampir seharian penuh?
+Q06,asli,5842,Fiqih dan Usul Fiqih,Tata cara shalat dan puasa di daerah yang siangnya terus menerus Atau malamnya terus menerus
+P06,parafrase,5842,Fiqih dan Usul Fiqih,"Bagaimana penentuan jadwal sahur, berbuka, dan waktu ibadah di negeri yang mengalami matahari bersinar sepanjang musim panas?"
+Q07,asli,50693,Fiqih dan Usul Fiqih,Tidak Mungkin Seorangpun Menentukan Suatu Malam Itu Adalah Lailatul Qadar
+P07,parafrase,50693,Fiqih dan Usul Fiqih,Bolehkah beribadah malam secara khusus hanya pada satu tanggal tertentu karena yakin itulah malam kemuliaan?
+Q08,asli,245549,Fiqih dan Usul Fiqih,"Kalau Tidak Diizinkan Shalat Di Rumah Sakit, Apakah Dibolehkan Mengakhirkannya?"
+P08,parafrase,245549,Fiqih dan Usul Fiqih,Bolehkah menunda waktu ibadah ketika menjaga pasien di ruang ICU klinik medis yang melarang aktivitas tersebut?
+Q09,asli,67280,Fiqih dan Usul Fiqih,Mana Yang Lebih Utama Pada Bulan Ramadhan Zakat Mal atau Memberi Makan Orang-orang Fakir ?
+P09,parafrase,67280,Fiqih dan Usul Fiqih,"Ketika bulan suci tiba, manakah sedekah yang lebih afdal antara menunaikan kewajiban harta atau berbagi santapan untuk kaum duafa?"
+Q10,asli,37820,Fiqih dan Usul Fiqih,TIDAK DITERIMA PUASA ORANG YANG MENINGGALKAN SHALAT
+P10,parafrase,37820,Fiqih dan Usul Fiqih,Apakah sah amalan menahan lapar dan dahaga di bulan suci jika pelakunya masih melalaikan kewajiban lima waktu?
+Q11,asli,209517,Fiqih dan Usul Fiqih,"Bagaimana Caranya Bersuci dan Melaksanakan Shalat, Sementara Gips Masih Terpasang di Tangan Kanannya ?"
+P11,parafrase,209517,Fiqih dan Usul Fiqih,Bagaimana tuntunan berwudhu dan beribadah bagi seseorang yang mengalami patah tulang lengan dan dibalut perban keras?
+Q12,asli,336476,Fiqih dan Usul Fiqih,Hukumnya Serangga Yang Hinggap di Makanan
+P12,parafrase,336476,Fiqih dan Usul Fiqih,Bolehkah menyantap hidangan atau minuman apabila ada semut maupun lalat yang mati terjatuh ke dalamnya?
+Q13,asli,343360,Fiqih dan Usul Fiqih,Apakah Kandungan Air Berubah Ketika Dibacakan Al-Al-Qur'an Atasnya?
+P13,parafrase,343360,Fiqih dan Usul Fiqih,Benarkah klaim ilmiah bahwa struktur molekul cairan bisa berubah atau memiliki memori setelah diruqyah dengan ayat suci?
+Q14,asli,93723,Fiqih dan Usul Fiqih,Bagaimana Menjaga Puasa di Tengah Banyaknya Kemaksiatan Dimana-mana?
+P14,parafrase,93723,Fiqih dan Usul Fiqih,Tips memelihara kesempurnaan dan pahala saum saat berada di lingkungan yang penuh dosa serta godaan?
+Q15,asli,36863,Fiqih dan Usul Fiqih,Petunjuk Islam Bagi Para Peziarah Ke Masjid Nabawi
+P15,parafrase,36863,Fiqih dan Usul Fiqih,Apa saja adab dan amalan yang disyariatkan bagi jamaah yang hendak berkunjung ke rumah ibadah Rasulullah di Madinah?
+Q16,asli,119955,Fiqih Keluarga,Hukum Orang Yang Mengatakan: Sesungguhnya Kemiskinan Kaum Muslimin Akibat Banyak Keturunan
+P16,parafrase,119955,Fiqih Keluarga,Bagaimana pandangan syariat mengenai anggapan bahwa kesusahan ekonomi umat disebabkan tingginya jumlah kelahiran anak?
+Q17,asli,10680,Fiqih Keluarga,Apakah Hak-Hak Suami Isteri?
+P17,parafrase,10680,Fiqih Keluarga,Apa saja kewajiban timbal balik antara pasangan pria dan wanita dalam ikatan rumah tangga menurut ajaran agama?
+Q18,asli,133144,Fiqih Keluarga,Undang-undang Yang Melarang Poligami atau Menyulitkannya
+P18,parafrase,133144,Fiqih Keluarga,Bagaimana hukum peraturan negara yang mengharamkan pernikahan lebih dari satu istri atau memberi hak gugatan cerai karenanya?
+Q19,asli,31805,Akidah,Timbangan Amal dan Pembagian Lembaran Amal Pada Hari Kiamat
+P19,parafrase,31805,Akidah,Bagaimana proses penyerahan buku catatan perbuatan serta penimbangan kebajikan dan keburukan manusia kelak di akhirat?
+Q20,asli,286826,Akidah,"Penciptaan Neraka, dan Keberadaannya Sekarang"
+P20,parafrase,286826,Akidah,Apakah tempat siksaan abadi bagi pendosa saat ini sudah benar-benar diciptakan oleh Tuhan atau baru akan ada nanti?
+Q21,asli,217522,Akidah,"Semua Yang Bertauhid Akan Masuk Surga, Kenapa Umat Islam Masih Beramal ?"
+P21,parafrase,217522,Akidah,Mengapa kaum mukmin tetap diperintahkan melakukan kebajikan apabila jaminan surga sudah diberikan kepada pemilik iman murni?
+Q22,asli,228612,"Adab, Akhlak Dan Pensucian Jiwa",Bagaimana Cara Menumbuhkan Ketakwaan Kepada Allah dalam Hati
+P22,parafrase,228612,"Adab, Akhlak Dan Pensucian Jiwa",Amalan apa yang dapat mempertebal keimanan serta menjauhkan diri dari kelalaian hiburan duniawi dan tontonan sia-sia?
+Q23,asli,289765,"Adab, Akhlak Dan Pensucian Jiwa","Apakah Syarat-syarat Taubat Nasuha. Dan Apakah Makna Sabda Nabi Shallallahu 'Alaihi wa Sallam, ""Penyesalan adalah taubat."""
+P23,parafrase,289765,"Adab, Akhlak Dan Pensucian Jiwa",Apa saja rukun agar permohonan ampun kepada Sang Pencipta diterima dan sahkah tanpa rasa sesal di hati atas kesalahan silam?
+Q24,asli,111596,Al-Qur'an dan Ilmu Al-Qur'an,Bertanya Tentang Jalan Masuknya Iblis Mengganggu Nabi Adam
+P24,parafrase,111596,Al-Qur'an dan Ilmu Al-Qur'an,Bagaimana cara setan membisikkan godaan dan menipu manusia pertama padahal ia telah diusir keluar dari taman surga?
+Q25,asli,238889,Ilmu dan Dakwah,Seorang Nashrani Menemukan Penyebutan Nabi Kita Shallallahu alaihi wa Sallam Dalam Kitab Mereka
+P25,parafrase,238889,Ilmu dan Dakwah,Bagaimana tanggapan terhadap penganut agama Kristen yang menemukan nubuat tentang kedatangan utusan terakhir di dalam Injil?
+Q26,asli,287792,Sejarah dan Biografi,Bagaimana Generasi Salaf Bisa Sampai Pada Kekuatan Iman ?
+P26,parafrase,287792,Sejarah dan Biografi,Apa rahasia keteguhan spiritual dan keajaiban karamah yang dialami kaum terdahulu yang saleh dalam sejarah umat?
+Q27,asli,300053,Hadis dan ilmu-ilmunya,"Bagaimana Akhlak Baik Menjadi Yang Paling Berat Dalam Timbangan, Padahal Tauhid Yang Paling Berat ?"
+P27,parafrase,300053,Hadis dan ilmu-ilmunya,Bagaimana memadukan hadis tentang keutamaan budi pekerti luhur dengan kedudukan kalimat syahadat sebagai amalan terberat?
+Q28,asli,143946,Pendidikan,Bagaimana Seseorang Menjaga Dirinya Dari Fitnah Agama ?
+P28,parafrase,143946,Pendidikan,Upaya apa yang wajib ditempuh seorang hamba agar selamat dari ujian kesesatan keyakinan dan penyimpangan akidah?
+Q29,asli,103040,Politik Islam,Apakah Pemimpin Atau Presiden Yang Tidak Berhukum Dengan Syari'at Islam Boleh Dan Layak Dipilih??
+P29,parafrase,103040,Politik Islam,Apakah sah mengangkat kepala pemerintahan atau calon penguasa yang tidak menerapkan hukum Tuhan dalam kepemimpinannya?
+Q30,asli,302114,Problematika Kejiwaan dan Sosial,"Pertanyaan Seputar Kedudukan Wanita, Akalnya yang Kurang dan Tercipta dari Tulang Rusuk"
+P30,parafrase,302114,Problematika Kejiwaan dan Sosial,Bagaimana penjelasan hadis mengenai martabat kaum perempuan yang sering disalahpahami soal kekurangan nalar dan asal penciptaan?

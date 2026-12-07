@@ -5,8 +5,18 @@ __pycache__/
 venv/
 .streamlit/secrets.toml
 
-# File zip >100 MB melebihi batas per-file GitHub (isi sudah diekstrak ke embeddings/*.npy)
+# File zip / raw sementara >100 MB
 embeddings_almizan.zip
+data/islamqa_id_raw.jsonl
+
+# Indeks eksperimen non-produksi (di luar model produksi nomic-v2; hadith_bge-m3.npy ~95 MB)
+embeddings/*_bge-m3.npy
+embeddings/*_e5-small.npy
+embeddings/*_splade.npz
+embeddings/*_w2v.npy
+embeddings/*_d2v.npy
+embeddings/*.model
+embeddings/*_idf.json
 
 kaggle/*.zip
 hf_cache/

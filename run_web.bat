@@ -8,6 +8,7 @@ if not defined OLLAMA_MODELS (
         set "OLLAMA_MODELS=C:\Users\does\.config\multigravity-profiles\does\.ollama\models"
     )
 )
+if not defined HF_HOME set "HF_HOME=C:\Users\does\.cache\huggingface"
 
 echo ============================================================
 echo   AL-MIZAN: Islamic Knowledge ^& Scripture RAG Web Server

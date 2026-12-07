@@ -1,0 +1,4025 @@
+{
+  "best_dense": "nomic_v2",
+  "best_weighted_weights": [
+    0.1,
+    0.2,
+    0.7
+  ],
+  "rerank_base": "nomic_v2",
+  "best_overall": "nomic_v2",
+  "examples": {
+    "islamqa_parafrase": [
+      {
+        "query_id": "P04",
+        "query_text": "Bagaimana cara mengganti utang ibadah wajib yang terlewat di masa lalu apabila lupa jumlah pastinya?",
+        "jenis": "parafrase",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "72216"
+        ],
+        "ground_truth_titles": [
+          "TIDAK INGAT BILANGAN SHALAT DAN HARI PUASA YANG MENJADI TANGGUNG JAWABNYA. APA YANG HARUS DILAKUKAN?"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "3093",
+              "85368",
+              "286098",
+              "85667",
+              "118281"
+            ],
+            "top5_scores": [
+              12.6564,
+              10.9571,
+              10.5613,
+              10.2973,
+              10.2513
+            ],
+            "top5_titles": [
+              "Apakah Harus Mengubah Nama Setelah Masuk Islam Demi Untuk Ibadah Haji",
+              "Lupa Satu Putaran Thawaf, Kemudian Melanjutkannya Setelah Selesai Dari Ibadah Sa'i",
+              "Apakah pelaksanaan sunnah-sunnah dan ibadah-ibadah nawafil (tambahan) dapat menutupi apa yang terlewat atau kekurangan s",
+              "Lupa Melakukan Thawaf Ifadhah Lalu Kembali Ke Negerinya Dan Tidak Mungkin Kembali Ke Mekah",
+              "MEMILIKI KEWAJIBAN MENGQADHA BEBERAPA HARI RAMADAN, AKAN TETAPI DIA LUPA BILANGANNYA"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "109291",
+              "41702",
+              "5261",
+              "118281",
+              "39991"
+            ],
+            "top5_scores": [
+              0.7576,
+              0.6977,
+              0.6967,
+              0.6898,
+              0.6837
+            ],
+            "top5_titles": [
+              "Kapan Diwajibkannya Ibadah Haji ?",
+              "Kewajiban Haji Dengan Segera",
+              "APA YANG DIMAKSUD MAMPU DALAM IBADAH HAJI",
+              "MEMILIKI KEWAJIBAN MENGQADHA BEBERAPA HARI RAMADAN, AKAN TETAPI DIA LUPA BILANGANNYA",
+              "Barang Siapa Yang Membatalkan Puasa Qadha' Ramadhan, Maka Tidak Ada Kewajiban Menggantinya Kecuali Hanya Satu Hari Saja"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "41696",
+              "143946",
+              "20882",
+              "93027",
+              "241164"
+            ],
+            "top5_scores": [
+              0.4104,
+              0.4072,
+              0.3874,
+              0.3682,
+              0.3504
+            ],
+            "top5_titles": [
+              "Bolehkan Berkurban Dengan Berhutang ?",
+              "Bagaimana Seseorang Menjaga Dirinya Dari Fitnah Agama ?",
+              "Bagaimana Caranya Mengqadha' Shalat Yang Sudah Terlewat ?",
+              "Perkara-Perkara Yang Mewajibkan Mandi",
+              "Apakah Wajib Mencopot Kawat Gigi Saat Berwudhu ?"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "72216",
+              "26212",
+              "145105",
+              "26119",
+              "220839"
+            ],
+            "top5_scores": [
+              0.4799,
+              0.4656,
+              0.464,
+              0.4527,
+              0.4446
+            ],
+            "top5_titles": [
+              "TIDAK INGAT BILANGAN SHALAT DAN HARI PUASA YANG MENJADI TANGGUNG JAWABNYA. APA YANG HARUS DILAKUKAN?",
+              "Siapa Yang Mempunyai Tanggungan Beberapa Hari Ramadan Dan Tidak Ingat Bilangannya",
+              "Meninggalkan Berkurban Beberapa Tahun Lalu, Apakah Di Qodlo' Sekarang ??",
+              "Mengqadha Zakat Pada Tahun-tahun Sebelumnya",
+              "Apakah Hutang Dan Barang Curian Dikembalikan Dengan Jumlah Yang Sama Saat Berhutang Atau Dengan Nilainya Pada Hari Ini ?"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "P14",
+        "query_text": "Tips memelihara kesempurnaan dan pahala saum saat berada di lingkungan yang penuh dosa serta godaan?",
+        "jenis": "parafrase",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "93723"
+        ],
+        "ground_truth_titles": [
+          "Bagaimana Menjaga Puasa di Tengah Banyaknya Kemaksiatan Dimana-mana?"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "312009",
+              "95782",
+              "293605",
+              "172889",
+              "111407"
+            ],
+            "top5_scores": [
+              14.3012,
+              11.3721,
+              10.3596,
+              10.0041,
+              9.7043
+            ],
+            "top5_titles": [
+              "Keutamaan Puasa Ramadhan Diperoleh Dengan Puasa Penuh Satu Bulan",
+              "Perbedaan Antara Menunaikan Haji Dan Duduk Setelah Fajar Yang Pahalanya Haji Sempurna",
+              "Untuk Meraih Keutamaan Ibadah Puasa Ramadhan; Apakah Wajib Melaksanakan Shalat Tarawih Setiap Malamnya ?",
+              "Apabila Seseorang Membatalkan Puasa Sunnah Karena Memenuhi Undangan Apakah dia akan Mendapat pahala niat puasa dan memen",
+              "Seseorang Yang Menghajikan Orang Lain Apakah Boleh Mengambil Imbalan? Apakah Ia Berdoa Untuk Dirinya Sendiri?, Apakah Ni"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "343994",
+              "22090",
+              "109199",
+              "42573",
+              "10776"
+            ],
+            "top5_scores": [
+              0.5732,
+              0.5637,
+              0.5628,
+              0.5616,
+              0.5477
+            ],
+            "top5_titles": [
+              "Apakah Semua Cabang Iman Itu Wajib ?",
+              "BAGAIMANA SEORANG MUSLIM MEMBINA DIRINYA SENDIRI",
+              "Bolehkah Memenuhi Keperluan Tetanggganya Yang Kafir",
+              "Dialog Dengan Orang Kristen Seputar Aqidah Menebus Dosa Menurut Orang Kristen",
+              "Apa Saja Sebab-sebab Bertambahnya Iman?"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "13210",
+              "34359",
+              "200632",
+              "11726",
+              "21819"
+            ],
+            "top5_scores": [
+              0.5025,
+              0.4653,
+              0.4019,
+              0.4004,
+              0.3915
+            ],
+            "top5_titles": [
+              "Sakaratul Maut Apakah Dapat Meringankan Dosa?",
+              "KEUTAMAAN HAJI",
+              "Tujuh Dosa Penghancur",
+              "Apakah Termasuk Mujaharah (Berbuat Dosa Secara Terang-terangan) Ketika Seseorang Berbuat Maksiat di Depan Anak-anaknya",
+              "Apakah Telah Mendapatkan Pahala Asyura Bagi Orang Yang Niat Berpuasa Di Tengah Hari?"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "93723",
+              "22877",
+              "106570",
+              "138805",
+              "221501"
+            ],
+            "top5_scores": [
+              0.4636,
+              0.4393,
+              0.4189,
+              0.4174,
+              0.4135
+            ],
+            "top5_titles": [
+              "Bagaimana Menjaga Puasa di Tengah Banyaknya Kemaksiatan Dimana-mana?",
+              "MERASAKAN KEIMANANNYA TURUN DAN BERAT DALAM BERIBADAH",
+              "APAKAH ORANG YANG SEDANG IHROM DIPERBOLEHKAN MEMBERISIHKAN DENGAN SABUN DAN SAMPO",
+              "SIAPAKAH YANG SHALATNYA DAPAT MENINGGALKAN KEKEJIAN DAN KEMUNGKARAN",
+              "Bagaimana Cara Berinteraksi Dengan Pelaku Dosa Terang-terangan Pada Siang Hari di Bulan Ramadhan"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "P16",
+        "query_text": "Bagaimana pandangan syariat mengenai anggapan bahwa kesusahan ekonomi umat disebabkan tingginya jumlah kelahiran anak?",
+        "jenis": "parafrase",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "119955"
+        ],
+        "ground_truth_titles": [
+          "Hukum Orang Yang Mengatakan: Sesungguhnya Kemiskinan Kaum Muslimin Akibat Banyak Keturunan"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "222330",
+              "301678",
+              "45200",
+              "240876",
+              "137095"
+            ],
+            "top5_scores": [
+              14.8847,
+              14.0012,
+              13.1311,
+              12.8266,
+              12.6197
+            ],
+            "top5_titles": [
+              "Apakah Diperbolehkan Tidak Menyelenggarakan Perayaan Hari Raya Karena Kesedihan Yang Melanda Umat Islam Di Falestina Dan",
+              "Syariat Islam Mencakup Semua Masalah yang Dibutuhkan Manusia",
+              "Hukum Mengekor Kaum Kafir Dan Makna \"Yang Dipandang Baik Oleh Kaum Muslimin, Maka Baik Di Sisi Allah",
+              "Seorang Wanita Bertempat Tinggal di Prancis Bertanya Tentang Hukumnya Melepaskan Cadar",
+              "Siapakah Mahram Yang Dapat Menemani Safar? Siapa Yang Dapat Menghindari Khalwat Antara Laki-Laki Dan Wanita Non Mahram"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "210742",
+              "301678",
+              "222330",
+              "105471",
+              "20756"
+            ],
+            "top5_scores": [
+              0.653,
+              0.642,
+              0.6116,
+              0.59,
+              0.5895
+            ],
+            "top5_titles": [
+              "Apa Itu Syariat?",
+              "Syariat Islam Mencakup Semua Masalah yang Dibutuhkan Manusia",
+              "Apakah Diperbolehkan Tidak Menyelenggarakan Perayaan Hari Raya Karena Kesedihan Yang Melanda Umat Islam Di Falestina Dan",
+              "Apakah Hasad Itu Ada? Apa Artinya ?",
+              "Islam Dan Umat Islam"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "119955",
+              "37773",
+              "270306",
+              "146398",
+              "210742"
+            ],
+            "top5_scores": [
+              0.3939,
+              0.374,
+              0.3318,
+              0.3306,
+              0.3152
+            ],
+            "top5_titles": [
+              "Hukum Orang Yang Mengatakan: Sesungguhnya Kemiskinan Kaum Muslimin Akibat Banyak Keturunan",
+              "Puasa Sah Meskipun Sedang Menyusui",
+              "Sebab Pembangkangan Anak Kepada Orang Tua Dan Penangangannya",
+              "HUKUM MEMBERI NAMA LOKAL BAGI ANAK",
+              "Apa Itu Syariat?"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "119955",
+              "13610",
+              "11422",
+              "127176",
+              "3711"
+            ],
+            "top5_scores": [
+              0.5972,
+              0.4818,
+              0.4705,
+              0.456,
+              0.4463
+            ],
+            "top5_titles": [
+              "Hukum Orang Yang Mengatakan: Sesungguhnya Kemiskinan Kaum Muslimin Akibat Banyak Keturunan",
+              "Allah Menaksirkan Musibah Bagi Anak-anak, Kenapa?",
+              "Kalau Lahir Anak Perempuan Sang Suami Marah Terhadap Sang Isteri",
+              "TENTANG MENIKAH DENGAN ANAK KECIL DAN MENGGAULINYA MENURUT AHLUSSUNNAH",
+              "Hukum Meninggalkan Puasa Karena Khawatir Keselamatan Bayi Yang Sedang Disusuinya"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "P28",
+        "query_text": "Upaya apa yang wajib ditempuh seorang hamba agar selamat dari ujian kesesatan keyakinan dan penyimpangan akidah?",
+        "jenis": "parafrase",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "143946"
+        ],
+        "ground_truth_titles": [
+          "Bagaimana Seseorang Menjaga Dirinya Dari Fitnah Agama ?"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "9905",
+              "22236",
+              "21977",
+              "4237",
+              "194531"
+            ],
+            "top5_scores": [
+              18.012,
+              17.2473,
+              16.6196,
+              15.5458,
+              13.2441
+            ],
+            "top5_titles": [
+              "Di Antara Kesesatan-Kesesatan Yahudi dalam Akidah",
+              "Apakah Kehendak Allah Menjadi Sebab Manusia Menyimpang?",
+              "Solusi Permasalahan Di Palestina",
+              "Menjaga Anak Dari Pemikiran Barat",
+              "Dahulu Membaca Tasyahudnya 'Saya Bersaksi Bahwa Muhammad Adalah Hamba Dan Utusan-Nya' Apa Hukum Shalawatnya Yang Lalu"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "22236",
+              "112905",
+              "9564",
+              "125984",
+              "49025"
+            ],
+            "top5_scores": [
+              0.6478,
+              0.5829,
+              0.5738,
+              0.5711,
+              0.5698
+            ],
+            "top5_titles": [
+              "Apakah Kehendak Allah Menjadi Sebab Manusia Menyimpang?",
+              "Bagaimana Diketahui Kalau Musibah Itu Hukuman Atau Ujian Untuk Meningkatkan Derajatnya?",
+              "Allah Di Atas Surga",
+              "Bagaimana Selayaknya Seorang Hamba Bersyukur Kepada Tuhannya Atas Nikmat Yang Melimpah Ruah",
+              "HAKEKAT TAUHID RUBUBIYAH DAN YANG MENYIMPANG DARINYA"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "41696",
+              "332915",
+              "240287",
+              "147161",
+              "143946"
+            ],
+            "top5_scores": [
+              0.4328,
+              0.4065,
+              0.3881,
+              0.3787,
+              0.3758
+            ],
+            "top5_titles": [
+              "Bolehkan Berkurban Dengan Berhutang ?",
+              "Bagaimana Cara Agar Menjadi Seorang Hamba Yang Menggapai Keridhoan Allah Bukan (Keridhoan) Manusia?",
+              "Rambu-rambu Ikhlas di Dalam Amal",
+              "Apakah Malaikat Pencatat Amal Dapat Berpisah Dari Seseorang Kapan Saja?",
+              "Bagaimana Seseorang Menjaga Dirinya Dari Fitnah Agama ?"
+            ],
+            "hit_rank": 5,
+            "status": "Benar"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "143946",
+              "22877",
+              "72868",
+              "34171",
+              "23425"
+            ],
+            "top5_scores": [
+              0.5209,
+              0.5196,
+              0.5168,
+              0.5078,
+              0.4869
+            ],
+            "top5_titles": [
+              "Bagaimana Seseorang Menjaga Dirinya Dari Fitnah Agama ?",
+              "MERASAKAN KEIMANANNYA TURUN DAN BERAT DALAM BERIBADAH",
+              "APAKAH DIBOLEHKAN BAGI ORANG YANG MENINGGALKAN SEBAGIAN KETAATAN DIA MENGHARUSKAN DIRINYA MELAKUKAN IBADAH TERTENTU?",
+              "Apakah Allah Akan Mengampuni Orang Yang Melakukan Kesyirikan? Dan Bagaimana Cara Menguatkan Keimanannya?",
+              "Kemaksiatan Dan Dampak Terhadap Pelakunya"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "P30",
+        "query_text": "Bagaimana penjelasan hadis mengenai martabat kaum perempuan yang sering disalahpahami soal kekurangan nalar dan asal penciptaan?",
+        "jenis": "parafrase",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "302114"
+        ],
+        "ground_truth_titles": [
+          "Pertanyaan Seputar Kedudukan Wanita, Akalnya yang Kurang dan Tercipta dari Tulang Rusuk"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "8198",
+              "159503",
+              "223094",
+              "147407",
+              "146216"
+            ],
+            "top5_scores": [
+              13.1914,
+              11.1974,
+              10.3583,
+              10.2623,
+              9.27
+            ],
+            "top5_titles": [
+              "Hukum Perempuan Berziarah Kubur",
+              "Apakah Hadis (Tidak (Se(Sempurna) Shalat Bagi Yang Menahan Sesuatu) Adalah Hadis Sahih ?",
+              "Penjelasan Hadis: \"Barangsiapa memutuskan hubungan dengan saudaranya lebih dari tiga hari, maka Allah memasukkannya ke d",
+              "Meratap dan Ziarah Kubur",
+              "Hikmah Penciptaan Malaikat serta Perbedaan Hidayah Taufiq dan Hidayah Irsyad"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "96306",
+              "10776",
+              "104638",
+              "6660",
+              "10551"
+            ],
+            "top5_scores": [
+              0.6582,
+              0.6462,
+              0.6321,
+              0.631,
+              0.6158
+            ],
+            "top5_titles": [
+              "Apakah malaikat akan mati ?? dan apakah mereka laki-laki ?",
+              "Apa Saja Sebab-sebab Bertambahnya Iman?",
+              "Menikah Dengan Mahram Pada Awal Penciptaan",
+              "Orang-Orang Kafir Bertanya Siapa Yang Menciptakan Allah",
+              "Nabi Pertama dan Rasul Pertama"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "11551",
+              "21457",
+              "1496",
+              "1184",
+              "21730"
+            ],
+            "top5_scores": [
+              0.4184,
+              0.4159,
+              0.4029,
+              0.4017,
+              0.3907
+            ],
+            "top5_titles": [
+              "Perempuan dan Pendidikan",
+              "KENAPA WANITA LEBIH BANYAK DI NERAKA DARIPADA LAKI-LAKI",
+              "Kriteria Cadar Bagi Kaum Wanita",
+              "Hukum Wanita Mencukur Rambutnya",
+              "POSISI WANITA TERKAIT BERDAKWAH KEPADA ALLAH"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "302114",
+              "125907",
+              "344118",
+              "43252",
+              "160012"
+            ],
+            "top5_scores": [
+              0.6462,
+              0.5338,
+              0.5246,
+              0.5214,
+              0.5163
+            ],
+            "top5_titles": [
+              "Pertanyaan Seputar Kedudukan Wanita, Akalnya yang Kurang dan Tercipta dari Tulang Rusuk",
+              "Mencari Sifat Duniawi pada Lelaki Peminang dan Perempuan yang Dipinang",
+              "Apakah Islam merendahkan perempuan ?",
+              "Sebab Mengutamakan Suami dan Menjadikan Kepemimpinan Berada di Tangannya",
+              "BAGIAN WARIS SAUDARA PEREMPUAN SEBAPAK"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "P01",
+        "query_text": "Apa manfaat dan alasan filosofis di balik perintah beribadah ke Tanah Suci beserta tata tertib pelaksanaannya?",
+        "jenis": "parafrase",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "256895"
+        ],
+        "ground_truth_titles": [
+          "Hikmah Dari Kewajiban Haji & Umroh dan Urutannya"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "101688",
+              "109289",
+              "82293",
+              "1745",
+              "128398"
+            ],
+            "top5_scores": [
+              14.4682,
+              14.1757,
+              14.1124,
+              13.5718,
+              12.0178
+            ],
+            "top5_titles": [
+              "Seorang Wanita Telah Berihram Untuk Ibadah Umrah, Namun Dia Takut Karena Ada Belalang di Tanah Haram Lalu Dia Tidak Meny",
+              "TIDAK DAPAT MEMAKAI PAKAIAN IHRAM KARENA PEKERJAANNYA",
+              "Haji Dengan Ongkos Dari Instansi Pemerintah",
+              "Cara Melaksanakan Haji Untuk Orang Lain Dan Macam Ibadahnya",
+              "Anda tidak boleh membatalkan puasa karena alasan bekerja"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "26714",
+              "5261",
+              "286098",
+              "109291",
+              "41143"
+            ],
+            "top5_scores": [
+              0.605,
+              0.5953,
+              0.585,
+              0.5738,
+              0.57
+            ],
+            "top5_titles": [
+              "MENUNDA PELAKSANAAN HAJI TANPA ALASAN SYAR'I",
+              "APA YANG DIMAKSUD MAMPU DALAM IBADAH HAJI",
+              "Apakah pelaksanaan sunnah-sunnah dan ibadah-ibadah nawafil (tambahan) dapat menutupi apa yang terlewat atau kekurangan s",
+              "Kapan Diwajibkannya Ibadah Haji ?",
+              "Memperbanyak Haji atau Cukup Satu Kali Saja"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "8929",
+              "9477",
+              "21519",
+              "224885",
+              "49016"
+            ],
+            "top5_scores": [
+              0.3693,
+              0.3118,
+              0.3054,
+              0.2952,
+              0.2914
+            ],
+            "top5_titles": [
+              "Hakekat Beriman Kepada Para Rasul",
+              "Hakekat Beriman Kepada Malaikat",
+              "Syarat Beribadah Dalam Islam",
+              "Apakah Disana Ada Pertentangan Antara Penciptaan Untuk Beribadah Dan Penciptaan Untuk Ujian",
+              "Hakekat Penghambaan Kepada Allah Ta'ala"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "34778",
+              "49016",
+              "113385",
+              "113220",
+              "109290"
+            ],
+            "top5_scores": [
+              0.4019,
+              0.3979,
+              0.3911,
+              0.3865,
+              0.3861
+            ],
+            "top5_titles": [
+              "Pengaruh dan Tujuan Ibadah Haji Antara Idealisme dan Realita",
+              "Hakekat Penghambaan Kepada Allah Ta'ala",
+              "Tidak Dianjurkan Bermaksud Susah Dalam Beribadah Untuk Mendapatkan Pahala",
+              "Menambah Ibadah Di Hari-hari Merebaknya Kemaksiatan",
+              "Apa Hukum Mendaki Jabal Rahmah Pada Hari Arafah dan Shalat Di Sana?"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "P10",
+        "query_text": "Apakah sah amalan menahan lapar dan dahaga di bulan suci jika pelakunya masih melalaikan kewajiban lima waktu?",
+        "jenis": "parafrase",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "37820"
+        ],
+        "ground_truth_titles": [
+          "TIDAK DITERIMA PUASA ORANG YANG MENINGGALKAN SHALAT"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "220806",
+              "20958",
+              "228612",
+              "405232",
+              "3699"
+            ],
+            "top5_scores": [
+              17.167,
+              16.5328,
+              12.3344,
+              12.2195,
+              11.6517
+            ],
+            "top5_titles": [
+              "Lalai dari Niat Bertaqarrub Kepada Allah",
+              "Shalat Dalam Keadaan Menahan Lapar Atau Keluar Angin",
+              "Bagaimana Cara Menumbuhkan Ketakwaan Kepada Allah dalam Hati",
+              "Ketika Bangun Ternyata Sudah Suci. Dia Tidak Mengetahui Kapan Waktu Dia Suci, Apakah Puasanya Sah?",
+              "Kenapa Orang Bisa Mati Kelaparan Padahal Rezeki Itu Telah Ditentukan?"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "220806",
+              "31807",
+              "312471",
+              "37820",
+              "20958"
+            ],
+            "top5_scores": [
+              0.6244,
+              0.593,
+              0.5747,
+              0.5747,
+              0.5747
+            ],
+            "top5_titles": [
+              "Lalai dari Niat Bertaqarrub Kepada Allah",
+              "Amal-amal Yang Dapat Mengeluarkan Pelakunya Dari Islam",
+              "Hukum Puasa Orang Yang Mabuk Di Malam hari Dan Siuman Menjelang Siang",
+              "TIDAK DITERIMA PUASA ORANG YANG MENINGGALKAN SHALAT",
+              "Shalat Dalam Keadaan Menahan Lapar Atau Keluar Angin"
+            ],
+            "hit_rank": 4,
+            "status": "Benar"
+          },
+          "splade": {
+            "top5_ids": [
+              "37886",
+              "405232",
+              "1305",
+              "221178",
+              "199263"
+            ],
+            "top5_scores": [
+              0.3708,
+              0.3652,
+              0.3582,
+              0.3575,
+              0.3557
+            ],
+            "top5_titles": [
+              "TIDUR SEPANJANG SIANG HARI DI BULAN RAMADAN",
+              "Ketika Bangun Ternyata Sudah Suci. Dia Tidak Mengetahui Kapan Waktu Dia Suci, Apakah Puasanya Sah?",
+              "TIDAK BOLEH MENGKHUSUSKAN HARI TERTENTU TANPA DALIL AGAMA",
+              "Apa Saja Ibadah Harian, Pekanan Dan Bulanan?",
+              "Seorang Wanita Melihat Flek Kecoklatan Pada Keesokan Harinya Setelah Suci dan Mandi, Ia Tidak Menghiraukannya, Kemudian "
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "205789",
+              "95296",
+              "92780",
+              "112150",
+              "312009"
+            ],
+            "top5_scores": [
+              0.5323,
+              0.5296,
+              0.5237,
+              0.5228,
+              0.5205
+            ],
+            "top5_titles": [
+              "Apabila Mereka Tidak Mengetahui Telah Masuknya Bulan Ramadhan Melainkan Ditengah Siang, Maka Apa Hal yang Wajib Atas Mer",
+              "Barang Siapa Yang Terdorong Untuk Muntah Maka Tidak Ada Qadha' Baginya",
+              "Seseorang Bernazar Puasa Rajab dan Sya'ban dan Ramadan, Namun Tidak Dapat Dia Penuhi Karena Pekerjaannya",
+              "Muallaf yang masuk Islam pada tengah hari pada bulan Ramadhan Apakah wajib menahan sampai waktu berbuka tiba?",
+              "Keutamaan Puasa Ramadhan Diperoleh Dengan Puasa Penuh Satu Bulan"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "P15",
+        "query_text": "Apa saja adab dan amalan yang disyariatkan bagi jamaah yang hendak berkunjung ke rumah ibadah Rasulullah di Madinah?",
+        "jenis": "parafrase",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "36863"
+        ],
+        "ground_truth_titles": [
+          "Petunjuk Islam Bagi Para Peziarah Ke Masjid Nabawi"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "26286",
+              "34464",
+              "41734",
+              "161102",
+              "34188"
+            ],
+            "top5_scores": [
+              16.3068,
+              15.2912,
+              15.2559,
+              15.0762,
+              13.9128
+            ],
+            "top5_titles": [
+              "Bagaimana Saya Memberikan Salam Kepada Rasulullah sallallahu alaihi wa sallam Ketika Berziarah ke Kuburannya?",
+              "ZIARAH KE MASJID NABAWI",
+              "Adab (etika) bepergian untuk menunaikan ibadah haji atau ke tempat lain",
+              "JAMAAH UMRAH LAKI DAN PEREMPUAN SHALAT TARAWEH DI MEKAH DAN MADINAH, APAKAH LEBIH UTAMA SHALAT DI HOTEL ATAU DI MASJID",
+              "ADAB HAJI DAN UMROH"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "34464",
+              "32846",
+              "41734",
+              "26286",
+              "106587"
+            ],
+            "top5_scores": [
+              0.6865,
+              0.6808,
+              0.6527,
+              0.6493,
+              0.6411
+            ],
+            "top5_titles": [
+              "ZIARAH KE MASJID NABAWI",
+              "Mengunjungi Jabal Arafah (Jabal Rahmah)",
+              "Adab (etika) bepergian untuk menunaikan ibadah haji atau ke tempat lain",
+              "Bagaimana Saya Memberikan Salam Kepada Rasulullah sallallahu alaihi wa sallam Ketika Berziarah ke Kuburannya?",
+              "Makna Haji Adalah Arafah"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "69807",
+              "34296",
+              "26286",
+              "235370",
+              "135298"
+            ],
+            "top5_scores": [
+              0.4353,
+              0.4264,
+              0.4215,
+              0.3887,
+              0.3811
+            ],
+            "top5_titles": [
+              "Apa Hukum Mengirim Salam Kepada Nabi sallallahu'alaihi wa sallam Bersama Orang-orang Yang Pergi Ke Madinah?",
+              "Seseorang Telah Melewati Miqat Padahal Sudah Berniat Haji atau Umroh Kemudian Ia Kembali Lagi ke Miqat",
+              "Bagaimana Saya Memberikan Salam Kepada Rasulullah sallallahu alaihi wa sallam Ketika Berziarah ke Kuburannya?",
+              "Keutamaan-keutamaan Mekah dan Madinah",
+              "Melewati Miqatnya Tapi Tidak Ihram. Dia Ihramnya Dari Miqat Madinah"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "26286",
+              "148163",
+              "161102",
+              "34464",
+              "69758"
+            ],
+            "top5_scores": [
+              0.5978,
+              0.5435,
+              0.5298,
+              0.5281,
+              0.518
+            ],
+            "top5_titles": [
+              "Bagaimana Saya Memberikan Salam Kepada Rasulullah sallallahu alaihi wa sallam Ketika Berziarah ke Kuburannya?",
+              "Pulang Ke Rumahnya Di Madinah Dan Berjimak Di Siang Ramadan Tanpa Keluar (Air Mani)",
+              "JAMAAH UMRAH LAKI DAN PEREMPUAN SHALAT TARAWEH DI MEKAH DAN MADINAH, APAKAH LEBIH UTAMA SHALAT DI HOTEL ATAU DI MASJID",
+              "ZIARAH KE MASJID NABAWI",
+              "Wanita Haidh Boleh Masuk Kota Madinah"
+            ],
+            "hit_rank": 10,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "P17",
+        "query_text": "Apa saja kewajiban timbal balik antara pasangan pria dan wanita dalam ikatan rumah tangga menurut ajaran agama?",
+        "jenis": "parafrase",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "10680"
+        ],
+        "ground_truth_titles": [
+          "Apakah Hak-Hak Suami Isteri?"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "2686",
+              "146610",
+              "20847",
+              "143815",
+              "200538"
+            ],
+            "top5_scores": [
+              17.9001,
+              14.8687,
+              14.3512,
+              14.0907,
+              13.6977
+            ],
+            "top5_titles": [
+              "Jika Seorang Wanita Bekerja, Apakah Ia Wajib Menanggung Biaya Rumah Tangga ?",
+              "Apakah Boleh Bagi Wanita Membandingkan Peminang Yang Datang Kepadanya Lebih Dari Satu Sebelum Menolak Yang Pertama ?",
+              "Apakah Boleh Bagi Wanita Untuk Mengerjakan Pekerjaan Rumah Dalam Kondisi Junub",
+              "Apakah Ada Riwayat Bahwa Setan Mempermainkan Rambut Wanita Jika Dia Membukanya Di Dalam Rumah?",
+              "Ingin Menikah Dengan Seorang Istri Yang Suaminya Sedang Dipenjara"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "220252",
+              "930",
+              "5511",
+              "2686",
+              "138358"
+            ],
+            "top5_scores": [
+              0.6607,
+              0.629,
+              0.6224,
+              0.6187,
+              0.6143
+            ],
+            "top5_titles": [
+              "Apakah Diwajibkan Untuk Menumbuhkan Rasa Cinta Antara Suami Istri ?",
+              "Wanita Tidak Memiliki Kekuasaan (Qiwamah) atas Pria, Sekalipun Ia Menafkahinya",
+              "Kapan Seorang Laki-laki Diwajibkan Menikah ?",
+              "Jika Seorang Wanita Bekerja, Apakah Ia Wajib Menanggung Biaya Rumah Tangga ?",
+              "SIAPA YANG HARUS MELAKSANAKAN WALIMAH NIKAH?"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "50025",
+              "223574",
+              "930",
+              "41897",
+              "21047"
+            ],
+            "top5_scores": [
+              0.484,
+              0.4317,
+              0.4272,
+              0.4183,
+              0.4039
+            ],
+            "top5_titles": [
+              "Tidak Sah I'tikaf Lelaki Dan Wanita Kecuali Berada Dalam Masjid",
+              "Ketetapan Mahram Tetap Ada Meskipun Berbeda Agama",
+              "Wanita Tidak Memiliki Kekuasaan (Qiwamah) atas Pria, Sekalipun Ia Menafkahinya",
+              "Seorang Wanita Menghajikan Orang Laki-laki",
+              "Mengapa Wanita Muslimah Tidak Boleh Menikah Dengan Laki-Laki Kafir?"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "182926",
+              "97142",
+              "97810",
+              "111793",
+              "164144"
+            ],
+            "top5_scores": [
+              0.5426,
+              0.5381,
+              0.5354,
+              0.5247,
+              0.5207
+            ],
+            "top5_titles": [
+              "Hukum Keluarga Dari Istri Mewajibkan Kepada Suami Agar Membayar Harta Benda Untuk Mereka Baik Pada Saat Akad Nikah Atau ",
+              "TANGGUNG JAWAB SUAMI TERHADAP ISTRI DAN ANAK-ANAKNYA",
+              "Suami Tidak Berhak Memaksa Istrinya Untuk Tinggal Bersama Keluarganya",
+              "Seorang Suami Tidak Dibolehkan Memaksa Istrinya Tinggal Bersama Orang Tuanya",
+              "Wanita Muslimah Berpendapat Adanya Pertentangan Antara: Kepemimpinan dan Perlindungan Laki-laki Kepada Wanita Dari Api N"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "P20",
+        "query_text": "Apakah tempat siksaan abadi bagi pendosa saat ini sudah benar-benar diciptakan oleh Tuhan atau baru akan ada nanti?",
+        "jenis": "parafrase",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "286826"
+        ],
+        "ground_truth_titles": [
+          "Penciptaan Neraka, dan Keberadaannya Sekarang"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "9924",
+              "22175",
+              "296690",
+              "47748",
+              "46068"
+            ],
+            "top5_scores": [
+              14.5256,
+              12.5921,
+              11.5544,
+              10.5996,
+              9.7896
+            ],
+            "top5_titles": [
+              "Hukum Seorang Mukmin Yang Banyak Melakukan Perbuatan Dosa",
+              "MENGENALKAN SANG PENCIPTA DENGAN MUDAH",
+              "Enzim Telomerase Apakah Mungkin Bisa Mencegah Kematian ?",
+              "Apa Maksud Dari Kata (اللمم)? Apa Hukum Seorang Muslim Yang Bermaksiat Ketika Melakukannya Berulang Kali ?",
+              "Lebih Detail Tentang Sebab-sebab Siksa Kubur"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "287967",
+              "9924",
+              "6660",
+              "13532",
+              "6622"
+            ],
+            "top5_scores": [
+              0.7224,
+              0.72,
+              0.7005,
+              0.6994,
+              0.6975
+            ],
+            "top5_titles": [
+              "Kenapa Nabi Isa Menyampaikan: \"Dan jika Engkau mengampuni mereka, maka sesungguhnya Engkaulah Yang Maha Perkasa lagi Mah",
+              "Hukum Seorang Mukmin Yang Banyak Melakukan Perbuatan Dosa",
+              "Orang-Orang Kafir Bertanya Siapa Yang Menciptakan Allah",
+              "Keesaan Allah",
+              "Arti Penghambaan dalam Islam"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "175070",
+              "212629",
+              "11402",
+              "47756",
+              "47732"
+            ],
+            "top5_scores": [
+              0.4345,
+              0.4232,
+              0.4226,
+              0.4188,
+              0.4048
+            ],
+            "top5_titles": [
+              "Tempat Berdoa di Dalam Shalat ?",
+              "Kenapa Agama Menganjurkan Kita Berdoa, Padahal Allah Terkadang Tidak Mengabulkan Bagi Orang Yang Berdoa?",
+              "Berdoa Hanya Kepada Allah Semata",
+              "Apa Itu Multazam? Dan Bagaimana Cara Berdoa Di Sisinya?",
+              "Beberapa Tempat Nabi –shallallahu 'alaihi wa sallam- Untuk Berdoa Pada Saat Melaksanakan Ibadah Haji"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "112113",
+              "88033",
+              "7862",
+              "10547",
+              "256427"
+            ],
+            "top5_scores": [
+              0.4513,
+              0.4322,
+              0.4298,
+              0.4136,
+              0.4023
+            ],
+            "top5_titles": [
+              "Tempat Kembali Pelaku Dosa-dosa Besar Ketika Meninggal Dunia sementara Mereka Terus Menerus Melakukannya",
+              "Alam Ini Baru Setelah Sebelumnya Tidak Ada",
+              "Apakah Siksa Kubur Terus-Menerus",
+              "Siksa dan Nikmat kubur dirasakan oleh jiwa dan raga",
+              "Manusia Memiliki Kehendak dan Pilihan. Allah Mengetahui Apakah Manusia Bahagia atau Sengsara"
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      }
+    ],
+    "islamqa_asli": [
+      {
+        "query_id": "Q01",
+        "query_text": "Hikmah Dari Kewajiban Haji & Umroh dan Urutannya",
+        "jenis": "asli",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "256895"
+        ],
+        "ground_truth_titles": [
+          "Hikmah Dari Kewajiban Haji & Umroh dan Urutannya"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "256895",
+              "42507",
+              "279049",
+              "34188",
+              "21469"
+            ],
+            "top5_scores": [
+              32.955,
+              16.6064,
+              14.7945,
+              14.4516,
+              14.0059
+            ],
+            "top5_titles": [
+              "Hikmah Dari Kewajiban Haji & Umroh dan Urutannya",
+              "TIDAK WAJIB MELAKUKAN HAJI BAGI ORANG YANG MELAKUKAN UMROH DI BULAN HAJI",
+              "Apakah Memulai Towaf Umroh Atau Taroweh?",
+              "ADAB HAJI DAN UMROH",
+              "Hukum Berumroh Bagi Orang Lain, Pada Sela-sela Antara Umroh dan Haji Pada Haji Tamattu'"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "256895",
+              "39524",
+              "42507",
+              "109291",
+              "176792"
+            ],
+            "top5_scores": [
+              0.8364,
+              0.806,
+              0.7658,
+              0.7485,
+              0.72
+            ],
+            "top5_titles": [
+              "Hikmah Dari Kewajiban Haji & Umroh dan Urutannya",
+              "Hukum Umroh",
+              "TIDAK WAJIB MELAKUKAN HAJI BAGI ORANG YANG MELAKUKAN UMROH DI BULAN HAJI",
+              "Kapan Diwajibkannya Ibadah Haji ?",
+              "Tidak Mengapa Seseorang Umrah Untuk Dirinya dan Haji Untuk Oran Lain, Atau Sebaliknya"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "splade": {
+            "top5_ids": [
+              "256895",
+              "26862",
+              "35914",
+              "43609",
+              "129343"
+            ],
+            "top5_scores": [
+              0.7171,
+              0.5034,
+              0.4942,
+              0.4549,
+              0.4321
+            ],
+            "top5_titles": [
+              "Hikmah Dari Kewajiban Haji & Umroh dan Urutannya",
+              "Hikmah Disyariatkan Berpuasa",
+              "Hikmah Dari Cobaan",
+              "Apa Hikmah Dan Pensyareatkan Zakat",
+              "Hikmah dari penciptaan manusia"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "256895",
+              "134861",
+              "109241",
+              "34188",
+              "145413"
+            ],
+            "top5_scores": [
+              0.711,
+              0.5056,
+              0.504,
+              0.4978,
+              0.4912
+            ],
+            "top5_titles": [
+              "Hikmah Dari Kewajiban Haji & Umroh dan Urutannya",
+              "Seorang Yang Melakukan Haji Tamattu Tidak Melakukan Sa'I Haji,Setelah Itu Menikah, Apa Kewajiban Baginya?",
+              "Apakah Disunahkan Menyebutkan Syarat Bagi Yang Hendak Ihram Haji dan Umrah?",
+              "ADAB HAJI DAN UMROH",
+              "Apa Hikmah Disyaratkan Mahram Bagi Seorang Wanita Dalam Safar?"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "Q02",
+        "query_text": "Ziarah Kubur dan Menghadiri Acara yang Diklaim Dihadiri oleh Ruh Para Wali",
+        "jenis": "asli",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "6744"
+        ],
+        "ground_truth_titles": [
+          "Ziarah Kubur dan Menghadiri Acara yang Diklaim Dihadiri oleh Ruh Para Wali"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "6744",
+              "333483",
+              "10011",
+              "8928",
+              "163231"
+            ],
+            "top5_scores": [
+              48.8211,
+              29.8816,
+              21.1421,
+              18.463,
+              18.1909
+            ],
+            "top5_titles": [
+              "Ziarah Kubur dan Menghadiri Acara yang Diklaim Dihadiri oleh Ruh Para Wali",
+              "Bagaimana Seorang Anak Yang Meninggal Dunia Menurut Ibrahim –'alaihis salam-, dan Pada Saat Yang Sama Ia Merasakan Orang",
+              "Hukum Bepergian Untuk Menziarahi Kuburan Nabi Shallallahu 'alaihi wa sallam",
+              "Apa Boleh Wali Orang Meninggal Berdoa dengan Tambahan: \"Dan demi kehadiran Ali?\"",
+              "Hukum Ziarah Kubur"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "163231",
+              "6744",
+              "333483",
+              "157213",
+              "174737"
+            ],
+            "top5_scores": [
+              0.7842,
+              0.7779,
+              0.7163,
+              0.7091,
+              0.6996
+            ],
+            "top5_titles": [
+              "Hukum Ziarah Kubur",
+              "Ziarah Kubur dan Menghadiri Acara yang Diklaim Dihadiri oleh Ruh Para Wali",
+              "Bagaimana Seorang Anak Yang Meninggal Dunia Menurut Ibrahim –'alaihis salam-, dan Pada Saat Yang Sama Ia Merasakan Orang",
+              "Ungkapan Takziyah Yang Terbaik",
+              "Hukum Menulis Nama Di Kuburan Untuk Keperluan"
+            ],
+            "hit_rank": 2,
+            "status": "Benar"
+          },
+          "splade": {
+            "top5_ids": [
+              "6744",
+              "14287",
+              "163231",
+              "174753",
+              "107283"
+            ],
+            "top5_scores": [
+              0.6545,
+              0.4459,
+              0.3966,
+              0.37,
+              0.3096
+            ],
+            "top5_titles": [
+              "Ziarah Kubur dan Menghadiri Acara yang Diklaim Dihadiri oleh Ruh Para Wali",
+              "Adab Ziarah Kubur",
+              "Hukum Ziarah Kubur",
+              "Ziarah Kubur Pada Hari Jum'at Bagi Yang Tidak Memungkinkan Pada Hari Lainnya",
+              "Siapakah Itu Para Wali Dan Bagaimana Derajatnya?"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "6744",
+              "11998",
+              "215648",
+              "14287",
+              "163231"
+            ],
+            "top5_scores": [
+              0.6457,
+              0.4646,
+              0.433,
+              0.4318,
+              0.423
+            ],
+            "top5_titles": [
+              "Ziarah Kubur dan Menghadiri Acara yang Diklaim Dihadiri oleh Ruh Para Wali",
+              "Meletakkan Amanat Dikuburan Para Wali Untuk Dijaga",
+              "Pengagungan Kuburan, Meminta Berkah Dan Berdiam Disisinya Adalah Haram. Bahkan Bisa Mencapai Ke Syirik Akbar",
+              "Adab Ziarah Kubur",
+              "Hukum Ziarah Kubur"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "Q03",
+        "query_text": "10 Nasehat Bagi Orang Yang Kehilangan Harta Mereka Pada Perusahaan Investasi",
+        "jenis": "asli",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "34808"
+        ],
+        "ground_truth_titles": [
+          "10 Nasehat Bagi Orang Yang Kehilangan Harta Mereka Pada Perusahaan Investasi"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "34808",
+              "299171",
+              "130883",
+              "348232",
+              "288163"
+            ],
+            "top5_scores": [
+              38.8983,
+              18.7218,
+              16.7836,
+              16.6445,
+              14.6441
+            ],
+            "top5_titles": [
+              "10 Nasehat Bagi Orang Yang Kehilangan Harta Mereka Pada Perusahaan Investasi",
+              "Syarat-syarat Investasi di Perusahaan IMA Bangalore dan Yang Lainnya",
+              "Hukum Menginvestasikan Harta Wakaf",
+              "Apa hukum berinvestasi dan Memasarkan Produk Di Perusahaan Silwana Diamond?",
+              "Bagaimana Caranya Membersihkan Harta Haram Yang Diinvestasikan di Bangunan Fisik dan Apakah Boleh Mengambil Untuk Kebutu"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "34808",
+              "220314",
+              "103746",
+              "118309",
+              "69912"
+            ],
+            "top5_scores": [
+              0.9112,
+              0.6633,
+              0.6468,
+              0.6383,
+              0.6352
+            ],
+            "top5_titles": [
+              "10 Nasehat Bagi Orang Yang Kehilangan Harta Mereka Pada Perusahaan Investasi",
+              "Dia Mempunyai Separuh Harta Perusahaan Dan Dia mengambil Tambahan Persen Untuk Administrasi, Bagaimana Cara Membayar Zak",
+              "Harta Yang Diinvestasikan Dibayarkan Zakatnya Bersama Keuntungannya Jika Sudah Mencapai Satu Tahun (Mencapai Haul)",
+              "Harta Yang Diwakafkan Dan Harta Umum Tidak Ada Zakatnya Meskipun Diinvestasikan",
+              "Rincian Pendapat Tentang Zakatnya Saham"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "splade": {
+            "top5_ids": [
+              "34808",
+              "157920",
+              "130883",
+              "114798",
+              "374033"
+            ],
+            "top5_scores": [
+              0.8944,
+              0.3424,
+              0.3019,
+              0.294,
+              0.2939
+            ],
+            "top5_titles": [
+              "10 Nasehat Bagi Orang Yang Kehilangan Harta Mereka Pada Perusahaan Investasi",
+              "Apakah Dianjurkan Memberi Takziyah Kepada Seorang Muslim Karena Kehilangan Hartanya",
+              "Hukum Menginvestasikan Harta Wakaf",
+              "Diantara Hukum Harta yang Haram dari Sisi mencarinya dan dzatnya. Hukum anak-anaknya mengambil manfaat dan mewariskannya",
+              "Hukumnya Investasi Pada Bisnis Dengan Keuntungan Yang Tidak Ditentukan"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "34808",
+              "139359",
+              "288163",
+              "299171",
+              "220397"
+            ],
+            "top5_scores": [
+              0.7667,
+              0.464,
+              0.4599,
+              0.4384,
+              0.4339
+            ],
+            "top5_titles": [
+              "10 Nasehat Bagi Orang Yang Kehilangan Harta Mereka Pada Perusahaan Investasi",
+              "Sebaiknya Menginvestasikan Uang dan Tidak Menjadikannya Diam, Akan Tetapi (Perlu untuk) Berjaga-jaga",
+              "Bagaimana Caranya Membersihkan Harta Haram Yang Diinvestasikan di Bangunan Fisik dan Apakah Boleh Mengambil Untuk Kebutu",
+              "Syarat-syarat Investasi di Perusahaan IMA Bangalore dan Yang Lainnya",
+              "Seorang Ibu Meninggal Dunia, Semasa Hidupnya Dia Memberikan Sebagian Hartanya Kepada Sebagian Anaknya"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "Q04",
+        "query_text": "TIDAK INGAT BILANGAN SHALAT DAN HARI PUASA YANG MENJADI TANGGUNG JAWABNYA. APA YANG HARUS DILAKUKAN?",
+        "jenis": "asli",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "72216"
+        ],
+        "ground_truth_titles": [
+          "TIDAK INGAT BILANGAN SHALAT DAN HARI PUASA YANG MENJADI TANGGUNG JAWABNYA. APA YANG HARUS DILAKUKAN?"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "72216",
+              "26212",
+              "66886",
+              "337550",
+              "11981"
+            ],
+            "top5_scores": [
+              20.1668,
+              18.6554,
+              9.5878,
+              9.5025,
+              9.3418
+            ],
+            "top5_titles": [
+              "TIDAK INGAT BILANGAN SHALAT DAN HARI PUASA YANG MENJADI TANGGUNG JAWABNYA. APA YANG HARUS DILAKUKAN?",
+              "Siapa Yang Mempunyai Tanggungan Beberapa Hari Ramadan Dan Tidak Ingat Bilangannya",
+              "Siapa Orang Miskin Yang (Berhak) Diberi Fidyah Puasa? Berapa Dan Apa (Yang Diberikan)",
+              "Bilangan Yang Disyaratkan Dalam Menunaikan Shalat Hari Raya",
+              "Shalat Istikharah"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "26212",
+              "72216",
+              "50692",
+              "112102",
+              "246642"
+            ],
+            "top5_scores": [
+              0.8126,
+              0.8051,
+              0.6933,
+              0.6738,
+              0.6712
+            ],
+            "top5_titles": [
+              "Siapa Yang Mempunyai Tanggungan Beberapa Hari Ramadan Dan Tidak Ingat Bilangannya",
+              "TIDAK INGAT BILANGAN SHALAT DAN HARI PUASA YANG MENJADI TANGGUNG JAWABNYA. APA YANG HARUS DILAKUKAN?",
+              "BERBUKA BERHARI-HARI TIDAK TAHU HUKUM DAN BILANGANNYA",
+              "Bagaimana Mengqadha Puasa Yang Telah Terlewat",
+              "Jika Terjadi Kesalahan Dalam Melihat (Bulan Sabit) Dan Terdapat Ketetapan Bahwa Kita Telah Berbuka Sehari Di Bulan Ramad"
+            ],
+            "hit_rank": 2,
+            "status": "Benar"
+          },
+          "splade": {
+            "top5_ids": [
+              "72216",
+              "37820",
+              "49698",
+              "105362",
+              "159645"
+            ],
+            "top5_scores": [
+              0.6952,
+              0.6343,
+              0.6227,
+              0.6199,
+              0.5437
+            ],
+            "top5_titles": [
+              "TIDAK INGAT BILANGAN SHALAT DAN HARI PUASA YANG MENJADI TANGGUNG JAWABNYA. APA YANG HARUS DILAKUKAN?",
+              "TIDAK DITERIMA PUASA ORANG YANG MENINGGALKAN SHALAT",
+              "PUASA TIDAK DITERIMA KETIKA MENYIA-NYIAKAN SHALAT",
+              "Hukum Puasa Orang Yang Tidak Shalat Kecuali Di Bulan Ramadan",
+              "Hukum Orang Yang Berkurban Tapi Tidak Shalat dan Puasa"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "72216",
+              "26212",
+              "81586",
+              "118281",
+              "81421"
+            ],
+            "top5_scores": [
+              0.7182,
+              0.5559,
+              0.5313,
+              0.5294,
+              0.5283
+            ],
+            "top5_titles": [
+              "TIDAK INGAT BILANGAN SHALAT DAN HARI PUASA YANG MENJADI TANGGUNG JAWABNYA. APA YANG HARUS DILAKUKAN?",
+              "Siapa Yang Mempunyai Tanggungan Beberapa Hari Ramadan Dan Tidak Ingat Bilangannya",
+              "DIA MENGIRA MASIH NIFAS SEHINGGA MENINGGALKAN PUASA DAN SHALAT",
+              "MEMILIKI KEWAJIBAN MENGQADHA BEBERAPA HARI RAMADAN, AKAN TETAPI DIA LUPA BILANGANNYA",
+              "SHALAT DAN PUASA ORANG YANG DIPENJARA, TIDAK MENGETAHUI WAKTU APAPUN"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "Q05",
+        "query_text": "Bagaimanakah shalat dan puasanya mereka yang tinggal Di daerah yang siangnya lebih panjang atau mataharinya tidak terbenam?",
+        "jenis": "asli",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "106527"
+        ],
+        "ground_truth_titles": [
+          "Bagaimanakah shalat dan puasanya mereka yang tinggal Di daerah yang siangnya lebih panjang atau mataharinya tidak terben"
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "106527",
+              "224366",
+              "111513",
+              "43274",
+              "5842"
+            ],
+            "top5_scores": [
+              34.6068,
+              21.3343,
+              21.2002,
+              20.329,
+              19.3802
+            ],
+            "top5_titles": [
+              "Bagaimanakah shalat dan puasanya mereka yang tinggal Di daerah yang siangnya lebih panjang atau mataharinya tidak terben",
+              "Melempar Jumrah Ula Sebelum Matahari Terbenam Di Akhir Hari-hari Tasyriq. Apakah Menyempurnakan Lemparan?",
+              "Orang Yang Berpuasa Diperbolehkan Makan Ketika Dia Ragu-ragu Akan Terbitnya Fajar, dan Ia Tidak Boleh Berbuka Ketika Dia",
+              "Seseorang Mengira Bahwa Bersegera Meninggalkan Mina Adalah Keluar dari Sana Meskipun Belum Melempar Jumrah ?",
+              "Tata cara shalat dan puasa di daerah yang siangnya terus menerus Atau malamnya terus menerus"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "106527",
+              "833",
+              "5842",
+              "224366",
+              "81621"
+            ],
+            "top5_scores": [
+              0.8448,
+              0.7737,
+              0.7492,
+              0.7177,
+              0.7057
+            ],
+            "top5_titles": [
+              "Bagaimanakah shalat dan puasanya mereka yang tinggal Di daerah yang siangnya lebih panjang atau mataharinya tidak terben",
+              "Hukum Berpuasa Di Siang Hari Yang Pendek",
+              "Tata cara shalat dan puasa di daerah yang siangnya terus menerus Atau malamnya terus menerus",
+              "Melempar Jumrah Ula Sebelum Matahari Terbenam Di Akhir Hari-hari Tasyriq. Apakah Menyempurnakan Lemparan?",
+              "Hukum Berpuasa Pada Hari Sabtu"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "splade": {
+            "top5_ids": [
+              "106527",
+              "37820",
+              "49698",
+              "105362",
+              "159645"
+            ],
+            "top5_scores": [
+              0.7052,
+              0.5285,
+              0.5189,
+              0.5111,
+              0.4929
+            ],
+            "top5_titles": [
+              "Bagaimanakah shalat dan puasanya mereka yang tinggal Di daerah yang siangnya lebih panjang atau mataharinya tidak terben",
+              "TIDAK DITERIMA PUASA ORANG YANG MENINGGALKAN SHALAT",
+              "PUASA TIDAK DITERIMA KETIKA MENYIA-NYIAKAN SHALAT",
+              "Hukum Puasa Orang Yang Tidak Shalat Kecuali Di Bulan Ramadan",
+              "Hukum Orang Yang Berkurban Tapi Tidak Shalat dan Puasa"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "106527",
+              "5842",
+              "221295",
+              "833",
+              "81421"
+            ],
+            "top5_scores": [
+              0.8004,
+              0.6507,
+              0.6175,
+              0.5655,
+              0.5568
+            ],
+            "top5_titles": [
+              "Bagaimanakah shalat dan puasanya mereka yang tinggal Di daerah yang siangnya lebih panjang atau mataharinya tidak terben",
+              "Tata cara shalat dan puasa di daerah yang siangnya terus menerus Atau malamnya terus menerus",
+              "Bagaimana Cara Puasa Dan Shalat Bagi Orang Yang Hidup Di Negara Dimana Antara Waktu Fajar Dan Terbit Matahari Waktunya P",
+              "Hukum Berpuasa Di Siang Hari Yang Pendek",
+              "SHALAT DAN PUASA ORANG YANG DIPENJARA, TIDAK MENGETAHUI WAKTU APAPUN"
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      }
+    ],
+    "quran": [
+      {
+        "query_id": "390",
+        "query_text": "Siapa Yang Akan Masuk Surga?",
+        "jenis": "Akidah",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "19:60",
+          "40:40",
+          "46:14"
+        ],
+        "ground_truth_titles": [
+          "QS Maryam (19:60): kecuali orang yang bertaubat, beriman dan beramal saleh, maka mereka itu akan masuk surga dan t...",
+          "QS Ghafir (40:40): Barangsiapa mengerjakan perbuatan jahat, maka dia tidak akan dibalasi melainkan sebanding denga...",
+          "QS Al-Ahqaf (46:14): Mereka itulah penghuni-penghuni surga, mereka kekal di dalamnya; sebagai balasan atas apa yang ..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "89:30",
+              "50:34",
+              "36:26",
+              "43:70",
+              "7:46"
+            ],
+            "top5_scores": [
+              10.6188,
+              9.9751,
+              9.9751,
+              9.4049,
+              8.3139
+            ],
+            "top5_titles": [
+              "QS Al-Fajr (89:30): masuklah ke dalam surga-Ku....",
+              "QS Qaaf (50:34): masukilah surga itu dengan aman, itulah hari kekekalan....",
+              "QS Yaseen (36:26): Dikatakan (kepadanya): \"Masuklah ke surga\". Ia berkata: \"Alangkah baiknya sekiranya kamumku men...",
+              "QS Az-Zukhruf (43:70): Masuklah kamu ke dalam surga, kamu dan isteri-isteri kamu digembirakan\"....",
+              "QS Al-A'raaf (7:46): Dan di antara keduanya (penghuni surga dan neraka) ada batas; dan di atas A'raaf itu ada orang-..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "74:40",
+              "88:10",
+              "81:13",
+              "55:62",
+              "36:26"
+            ],
+            "top5_scores": [
+              0.9031,
+              0.8971,
+              0.8899,
+              0.8822,
+              0.882
+            ],
+            "top5_titles": [
+              "QS Al-Muddaththir (74:40): berada di dalam surga, mereka tanya menanya,...",
+              "QS Al-Ghaashiya (88:10): dalam surga yang tinggi,...",
+              "QS At-Takwir (81:13): dan apabila surga didekatkan,...",
+              "QS Ar-Rahmaan (55:62): Dan selain dari dua surga itu ada dua surga lagi...",
+              "QS Yaseen (36:26): Dikatakan (kepadanya): \"Masuklah ke surga\". Ia berkata: \"Alangkah baiknya sekiranya kamumku men..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "89:30",
+              "70:38",
+              "26:90",
+              "26:85",
+              "19:60"
+            ],
+            "top5_scores": [
+              0.5816,
+              0.5804,
+              0.5465,
+              0.534,
+              0.5284
+            ],
+            "top5_titles": [
+              "QS Al-Fajr (89:30): masuklah ke dalam surga-Ku....",
+              "QS Al-Ma'aarij (70:38): Adakah setiap orang dari orang-orang kafir itu ingin masuk ke dalam surga yang penuh kenikmatan...",
+              "QS Ash-Shu'araa (26:90): dan (di hari itu) didekatkanlah surga kepada orang-orang yang bertakwa,...",
+              "QS Ash-Shu'araa (26:85): dan jadikanlah aku termasuk orang-orang yang mempusakai surga yang penuh kenikmatan,...",
+              "QS Maryam (19:60): kecuali orang yang bertaubat, beriman dan beramal saleh, maka mereka itu akan masuk surga dan t..."
+            ],
+            "hit_rank": 5,
+            "status": "Benar"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "19:60",
+              "4:57",
+              "39:73",
+              "4:124",
+              "13:23"
+            ],
+            "top5_scores": [
+              0.5574,
+              0.5536,
+              0.5527,
+              0.5348,
+              0.5307
+            ],
+            "top5_titles": [
+              "QS Maryam (19:60): kecuali orang yang bertaubat, beriman dan beramal saleh, maka mereka itu akan masuk surga dan t...",
+              "QS An-Nisaa (4:57): Dan orang-orang yang beriman dan mengerjakan amalan-amalan yang shaleh, kelak akan Kami masukka...",
+              "QS Az-Zumar (39:73): Dan orang-orang yang bertakwa kepada Tuhan dibawa ke dalam surga berombong-rombongan (pula). Se...",
+              "QS An-Nisaa (4:124): Barangsiapa yang mengerjakan amal-amal saleh, baik laki-laki maupun wanita sedang ia orang yang...",
+              "QS Ar-Ra'd (13:23): (yaitu) surga 'Adn yang mereka masuk ke dalamnya bersama-sama dengan orang-orang yang saleh dar..."
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "5538",
+        "query_text": "Siapa Mahram Yang Wanita Boleh Terbuka Di Depannya",
+        "jenis": "Fiqih Keluarga",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "2:133",
+          "24:31"
+        ],
+        "ground_truth_titles": [
+          "QS Al-Baqara (2:133): Adakah kamu hadir ketika Ya'qub kedatangan (tanda-tanda) maut, ketika ia berkata kepada anak-an...",
+          "QS An-Noor (24:31): Katakanlah kepada wanita yang beriman: \"Hendaklah mereka menahan pandangannya, dan kemaluannya,..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "52:3",
+              "78:19",
+              "24:26",
+              "74:52",
+              "38:50"
+            ],
+            "top5_scores": [
+              8.8817,
+              8.3086,
+              8.1965,
+              7.8049,
+              7.3588
+            ],
+            "top5_titles": [
+              "QS At-Tur (52:3): pada lembaran yang terbuka,...",
+              "QS An-Naba (78:19): dan dibukalah langit, maka terdapatlah beberapa pintu,...",
+              "QS An-Noor (24:26): Wanita-wanita yang keji adalah untuk laki-laki yang keji, dan laki-laki yang keji adalah buat w...",
+              "QS Al-Muddaththir (74:52): Bahkan tiap-tiap orang dari mereka berkehendak supaya diberikan kepadanya lembaran-lembaran yan...",
+              "QS Saad (38:50): (yaitu) surga 'Adn yang pintu-pintunya terbuka bagi mereka,..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "23:5",
+              "78:19",
+              "86:4",
+              "12:27",
+              "52:3"
+            ],
+            "top5_scores": [
+              0.8066,
+              0.7549,
+              0.7485,
+              0.7428,
+              0.7407
+            ],
+            "top5_titles": [
+              "QS Al-Muminoon (23:5): dan orang-orang yang menjaga kemaluannya,...",
+              "QS An-Naba (78:19): dan dibukalah langit, maka terdapatlah beberapa pintu,...",
+              "QS At-Taariq (86:4): tidak ada suatu jiwapun (diri) melainkan ada penjaganya....",
+              "QS Yusuf (12:27): Dan jika baju gamisnya koyak di belakang, maka wanita itulah yang dusta, dan Yusuf termasuk ora...",
+              "QS At-Tur (52:3): pada lembaran yang terbuka,..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "37:150",
+              "52:3",
+              "81:8",
+              "27:23",
+              "92:3"
+            ],
+            "top5_scores": [
+              0.4304,
+              0.3802,
+              0.3751,
+              0.339,
+              0.3015
+            ],
+            "top5_titles": [
+              "QS As-Saaffaat (37:150): atau apakah Kami menciptakan malaikat-malaikat berupa perempuan dan mereka menyaksikan(nya)?...",
+              "QS At-Tur (52:3): pada lembaran yang terbuka,...",
+              "QS At-Takwir (81:8): dan apabila bayi-bayi perempuan yang dikubur hidup-hidup ditanya,...",
+              "QS An-Naml (27:23): Sesungguhnya aku menjumpai seorang wanita yang memerintah mereka, dan dia dianugerahi segala se...",
+              "QS Al-Lail (92:3): dan penciptaan laki-laki dan perempuan,..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "24:31",
+              "2:228",
+              "12:23",
+              "12:31",
+              "12:25"
+            ],
+            "top5_scores": [
+              0.4409,
+              0.4348,
+              0.4127,
+              0.4099,
+              0.4056
+            ],
+            "top5_titles": [
+              "QS An-Noor (24:31): Katakanlah kepada wanita yang beriman: \"Hendaklah mereka menahan pandangannya, dan kemaluannya,...",
+              "QS Al-Baqara (2:228): Wanita-wanita yang ditalak handaklah menahan diri (menunggu) tiga kali quru'. Tidak boleh merek...",
+              "QS Yusuf (12:23): Dan wanita (Zulaikha) yang Yusuf tinggal di rumahnya menggoda Yusuf untuk menundukkan dirinya (...",
+              "QS Yusuf (12:31): Maka tatkala wanita itu (Zulaikha) mendengar cercaan mereka, diundangnyalah wanita-wanita itu d...",
+              "QS Yusuf (12:25): Dan keduanya berlomba-lomba menuju pintu dan wanita itu menarik baju gamis Yusuf dari belakang ..."
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "13815",
+        "query_text": "Sunah Dan Adab Hari Jumat",
+        "jenis": "Fiqih dan Usul Fiqih",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "62:9",
+          "62:10"
+        ],
+        "ground_truth_titles": [
+          "QS Al-Jumu'a (62:9): Hai orang-orang beriman, apabila diseru untuk menunaikan shalat Jum'at, maka bersegeralah kamu ...",
+          "QS Al-Jumu'a (62:10): Apabila telah ditunaikan shalat, maka bertebaranlah kamu di muka bumi; dan carilah karunia Alla..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [],
+            "top5_scores": [],
+            "top5_titles": [],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "5:41",
+              "9:21",
+              "24:9",
+              "2:276",
+              "2:184"
+            ],
+            "top5_scores": [
+              0.187,
+              0.1641,
+              0.1636,
+              0.1573,
+              0.156
+            ],
+            "top5_titles": [
+              "QS Al-Maaida (5:41): Hari Rasul, janganlah hendaknya kamu disedihkan oleh orang-orang yang bersegera (memperlihatkan...",
+              "QS At-Tawba (9:21): Tuhan mereka menggembirakan mereka dengan memberikan rahmat dari pada-Nya, keridhaan dan surga,...",
+              "QS An-Noor (24:9): dan (sumpah) yang kelima: bahwa laknat Allah atasnya jika suaminya itu termasuk orang-orang yan...",
+              "QS Al-Baqara (2:276): Allah memusnahkan riba dan menyuburkan sedekah. Dan Allah tidak menyukai setiap orang yang teta...",
+              "QS Al-Baqara (2:184): (yaitu) dalam beberapa hari yang tertentu. Maka barangsiapa diantara kamu ada yang sakit atau d..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "69:3",
+              "101:3",
+              "56:1",
+              "69:15",
+              "85:2"
+            ],
+            "top5_scores": [
+              0.6473,
+              0.6245,
+              0.6157,
+              0.6107,
+              0.5903
+            ],
+            "top5_titles": [
+              "QS Al-Haaqqa (69:3): Dan tahukah kamu apakah hari kiamat itu?...",
+              "QS Al-Qaari'a (101:3): Tahukah kamu apakah hari Kiamat itu?...",
+              "QS Al-Waaqia (56:1): Apabila terjadi hari kiamat,...",
+              "QS Al-Haaqqa (69:15): Maka pada hari itu terjadilah hari kiamat,...",
+              "QS Al-Burooj (85:2): dan hari yang dijanjikan,..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "62:9",
+              "33:42",
+              "25:27",
+              "2:187",
+              "14:41"
+            ],
+            "top5_scores": [
+              0.4341,
+              0.411,
+              0.4094,
+              0.405,
+              0.4021
+            ],
+            "top5_titles": [
+              "QS Al-Jumu'a (62:9): Hai orang-orang beriman, apabila diseru untuk menunaikan shalat Jum'at, maka bersegeralah kamu ...",
+              "QS Al-Ahzaab (33:42): Dan bertasbihlah kepada-Nya diwaktu pagi dan petang....",
+              "QS Al-Furqaan (25:27): Dan (ingatlah) hari (ketika itu) orang yang zalim menggigit dua tangannya, seraya berkata: \"Adu...",
+              "QS Al-Baqara (2:187): Dihalalkan bagi kamu pada malam hari bulan puasa bercampur dengan isteri-isteri kamu; mereka ad...",
+              "QS Ibrahim (14:41): Ya Tuhan kami, beri ampunlah aku dan kedua ibu bapaku dan sekalian orang-orang mukmin pada hari..."
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "21794",
+        "query_text": "Daurah-daurah Ilmiah Bukan Termasuk Golongan Penerima Zakat",
+        "jenis": "Fiqih dan Usul Fiqih",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "9:60"
+        ],
+        "ground_truth_titles": [
+          "QS At-Tawba (9:60): Sesungguhnya zakat-zakat itu, hanyalah untuk orang-orang fakir, orang-orang miskin, pengurus-pe..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "9:104",
+              "23:4",
+              "56:3",
+              "56:41",
+              "30:14"
+            ],
+            "top5_scores": [
+              10.7728,
+              7.1507,
+              6.9823,
+              6.7094,
+              6.7094
+            ],
+            "top5_titles": [
+              "QS At-Tawba (9:104): Tidaklah mereka mengetahui, bahwasanya Allah menerima taubat dari hamba-hamba-Nya dan menerima ...",
+              "QS Al-Muminoon (23:4): dan orang-orang yang menunaikan zakat,...",
+              "QS Al-Waaqia (56:3): (Kejadian itu) merendahkan (satu golongan) dan meninggikan (golongan yang lain),...",
+              "QS Al-Waaqia (56:41): Dan golongan kiri, siapakah golongan kiri itu?...",
+              "QS Ar-Room (30:14): Dan pada hari terjadinya kiamat, di hari itu mereka (manusia) bergolong-golongan...."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "23:4",
+              "9:18",
+              "2:43",
+              "44:13",
+              "56:7"
+            ],
+            "top5_scores": [
+              0.8119,
+              0.7737,
+              0.7668,
+              0.7665,
+              0.7504
+            ],
+            "top5_titles": [
+              "QS Al-Muminoon (23:4): dan orang-orang yang menunaikan zakat,...",
+              "QS At-Tawba (9:18): Hanya yang memakmurkan masjid-masjid Allah ialah orang-orang yang beriman kepada Allah dan Hari...",
+              "QS Al-Baqara (2:43): Dan dirikanlah shalat, tunaikanlah zakat dan ruku'lah beserta orang-orang yang ruku'....",
+              "QS Ad-Dukhaan (44:13): Bagaimanakah mereka dapat menerima peringatan, padahal telah datang kepada mereka seorang rasul...",
+              "QS Al-Waaqia (56:7): dan kamu menjadi tiga golongan...."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "41:7",
+              "23:4",
+              "9:104",
+              "27:3",
+              "31:4"
+            ],
+            "top5_scores": [
+              0.5139,
+              0.4726,
+              0.4189,
+              0.3992,
+              0.3976
+            ],
+            "top5_titles": [
+              "QS Fussilat (41:7): (yaitu) orang-orang yang tidak menunaikan zakat dan mereka kafir akan adanya (kehidupan) akhira...",
+              "QS Al-Muminoon (23:4): dan orang-orang yang menunaikan zakat,...",
+              "QS At-Tawba (9:104): Tidaklah mereka mengetahui, bahwasanya Allah menerima taubat dari hamba-hamba-Nya dan menerima ...",
+              "QS An-Naml (27:3): (yaitu) orang-orang yang mendirikan sembahyang dan menunaikan zakat dan mereka yakin akan adany...",
+              "QS Luqman (31:4): (yaitu) orang-orang yang mendirikan shalat, menunaikan zakat dan mereka yakin akan adanya neger..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "9:60",
+              "23:4",
+              "2:145",
+              "41:7",
+              "6:85"
+            ],
+            "top5_scores": [
+              0.4474,
+              0.3531,
+              0.3487,
+              0.3388,
+              0.3384
+            ],
+            "top5_titles": [
+              "QS At-Tawba (9:60): Sesungguhnya zakat-zakat itu, hanyalah untuk orang-orang fakir, orang-orang miskin, pengurus-pe...",
+              "QS Al-Muminoon (23:4): dan orang-orang yang menunaikan zakat,...",
+              "QS Al-Baqara (2:145): Dan sesungguhnya jika kamu mendatangkan kepada orang-orang (Yahudi dan Nasrani) yang diberi Al ...",
+              "QS Fussilat (41:7): (yaitu) orang-orang yang tidak menunaikan zakat dan mereka kafir akan adanya (kehidupan) akhira...",
+              "QS Al-An'aam (6:85): dan Zakaria, Yahya, Isa dan Ilyas. Semuanya termasuk orang-orang yang shaleh...."
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "39655",
+        "query_text": "Tidak Boleh Memberikan Zakat Kepada Orang Kafir Kecuali Jika Ia Termasuk Hatinya Yang Melunak Kepada Islam",
+        "jenis": "Fiqih dan Usul Fiqih",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "9:60"
+        ],
+        "ground_truth_titles": [
+          "QS At-Tawba (9:60): Sesungguhnya zakat-zakat itu, hanyalah untuk orang-orang fakir, orang-orang miskin, pengurus-pe..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "68:9",
+              "41:7",
+              "68:35",
+              "27:43",
+              "9:58"
+            ],
+            "top5_scores": [
+              13.2941,
+              9.8015,
+              9.3742,
+              9.151,
+              8.9247
+            ],
+            "top5_titles": [
+              "QS Al-Qalam (68:9): Maka mereka menginginkan supaya kamu bersikap lunak lalu mereka bersikap lunak (pula kepadamu)....",
+              "QS Fussilat (41:7): (yaitu) orang-orang yang tidak menunaikan zakat dan mereka kafir akan adanya (kehidupan) akhira...",
+              "QS Al-Qalam (68:35): Maka apakah patut Kami menjadikan orang-orang Islam itu sama dengan orang-orang yang berdosa (o...",
+              "QS An-Naml (27:43): Dan apa yang disembahnya selama ini selain Allah, mencegahnya (untuk melahirkan keislamannya), ...",
+              "QS At-Tawba (9:58): Dan di antara mereka ada orang yang mencelamu tentang (distribusi) zakat; jika mereka diberi se..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "47:29",
+              "26:89",
+              "9:58",
+              "23:4",
+              "70:22"
+            ],
+            "top5_scores": [
+              0.6789,
+              0.673,
+              0.6721,
+              0.6593,
+              0.643
+            ],
+            "top5_titles": [
+              "QS Muhammad (47:29): Atau apakah orang-orang yang ada penyakit dalam hatinya mengira bahwa Allah tidak akan menampak...",
+              "QS Ash-Shu'araa (26:89): kecuali orang-orang yang menghadap Allah dengan hati yang bersih,...",
+              "QS At-Tawba (9:58): Dan di antara mereka ada orang yang mencelamu tentang (distribusi) zakat; jika mereka diberi se...",
+              "QS Al-Muminoon (23:4): dan orang-orang yang menunaikan zakat,...",
+              "QS Al-Ma'aarij (70:22): kecuali orang-orang yang mengerjakan shalat,..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "23:4",
+              "41:7",
+              "19:55",
+              "9:104",
+              "9:18"
+            ],
+            "top5_scores": [
+              0.5935,
+              0.5615,
+              0.554,
+              0.5494,
+              0.5353
+            ],
+            "top5_titles": [
+              "QS Al-Muminoon (23:4): dan orang-orang yang menunaikan zakat,...",
+              "QS Fussilat (41:7): (yaitu) orang-orang yang tidak menunaikan zakat dan mereka kafir akan adanya (kehidupan) akhira...",
+              "QS Maryam (19:55): Dan ia menyuruh ahlinya untuk bersembahyang dan menunaikan zakat, dan ia adalah seorang yang di...",
+              "QS At-Tawba (9:104): Tidaklah mereka mengetahui, bahwasanya Allah menerima taubat dari hamba-hamba-Nya dan menerima ...",
+              "QS At-Tawba (9:18): Hanya yang memakmurkan masjid-masjid Allah ialah orang-orang yang beriman kepada Allah dan Hari..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "9:60",
+              "2:273",
+              "3:91",
+              "2:254",
+              "9:85"
+            ],
+            "top5_scores": [
+              0.5858,
+              0.5006,
+              0.5004,
+              0.4946,
+              0.4918
+            ],
+            "top5_titles": [
+              "QS At-Tawba (9:60): Sesungguhnya zakat-zakat itu, hanyalah untuk orang-orang fakir, orang-orang miskin, pengurus-pe...",
+              "QS Al-Baqara (2:273): (Berinfaqlah) kepada orang-orang fakir yang terikat (oleh jihad) di jalan Allah; mereka tidak d...",
+              "QS Aal-i-Imraan (3:91): Sesungguhnya orang-orang yang kafir dan mati sedang mereka tetap dalam kekafirannya, maka tidak...",
+              "QS Al-Baqara (2:254): Hai orang-orang yang beriman, belanjakanlah (di jalan Allah) sebagian dari rezeki yang telah Ka...",
+              "QS At-Tawba (9:85): Dan janganlah harta benda dan anak-anak mereka menarik hatimu. Sesungguhnya Allah menghendaki a..."
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "1050",
+        "query_text": "Melakukan Perayaan Dan Begadang Musik",
+        "jenis": "Fiqih dan Usul Fiqih",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "2:197",
+          "31:6"
+        ],
+        "ground_truth_titles": [
+          "QS Al-Baqara (2:197): (Musim) haji adalah beberapa bulan yang dimaklumi, barangsiapa yang menetapkan niatnya dalam bu...",
+          "QS Luqman (31:6): Dan di antara manusia (ada) orang yang mempergunakan perkataan yang tidak berguna untuk menyesa..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "20:59",
+              "5:114"
+            ],
+            "top5_scores": [
+              9.1151,
+              5.4687
+            ],
+            "top5_titles": [
+              "QS Taa-Haa (20:59): Berkata Musa: \"Waktu untuk pertemuan (kami dengan) kamu itu ialah di hari raya dan hendaklah di...",
+              "QS Al-Maaida (5:114): Isa putera Maryam berdoa: \"Ya Tuhan kami turunkanlah kiranya kepada kami suatu hidangan dari la..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "18:97",
+              "104:5",
+              "80:5",
+              "56:86",
+              "83:19"
+            ],
+            "top5_scores": [
+              0.9082,
+              0.902,
+              0.8966,
+              0.8958,
+              0.8878
+            ],
+            "top5_titles": [
+              "QS Al-Kahf (18:97): Maka mereka tidak bisa mendakinya dan mereka tidak bisa (pula) melobanginya....",
+              "QS Al-Humaza (104:5): Dan tahukah kamu apa Huthamah itu?...",
+              "QS Abasa (80:5): Adapun orang yang merasa dirinya serba cukup,...",
+              "QS Al-Waaqia (56:86): maka mengapa jika kamu tidak dikuasai (oleh Allah)?...",
+              "QS Al-Mutaffifin (83:19): Tahukah kamu apakah 'Illiyyin itu?..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "25:46",
+              "85:2",
+              "78:9",
+              "74:46",
+              "69:3"
+            ],
+            "top5_scores": [
+              0.1986,
+              0.1787,
+              0.1594,
+              0.1439,
+              0.1437
+            ],
+            "top5_titles": [
+              "QS Al-Furqaan (25:46): kemudian Kami menarik bayang-bayang itu kepada kami dengan tarikan yang perlahan-lahan....",
+              "QS Al-Burooj (85:2): dan hari yang dijanjikan,...",
+              "QS An-Naba (78:9): dan Kami jadikan tidurmu untuk istirahat,...",
+              "QS Al-Muddaththir (74:46): dan adalah kami mendustakan hari pembalasan,...",
+              "QS Al-Haaqqa (69:3): Dan tahukah kamu apakah hari kiamat itu?..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "11:114",
+              "17:79",
+              "78:10",
+              "2:196",
+              "50:40"
+            ],
+            "top5_scores": [
+              0.3336,
+              0.3306,
+              0.3219,
+              0.3098,
+              0.3097
+            ],
+            "top5_titles": [
+              "QS Hud (11:114): Dan dirikanlah sembahyang itu pada kedua tepi siang (pagi dan petang) dan pada bahagian permula...",
+              "QS Al-Israa (17:79): Dan pada sebahagian malam hari bersembahyang tahajudlah kamu sebagai suatu ibadah tambahan bagi...",
+              "QS An-Naba (78:10): dan Kami jadikan malam sebagai pakaian,...",
+              "QS Al-Baqara (2:196): Dan sempurnakanlah ibadah haji dan 'umrah karena Allah. Jika kamu terkepung (terhalang oleh mus...",
+              "QS Qaaf (50:40): Dan bertasbihlah kamu kepada-Nya di malam hari dan setiap selesai sembahyang...."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "1245",
+        "query_text": "Hukum Menggunakan Alat Bantu Seperti Teropong Dan Sejenisnya Untuk Ru'yat Hilal, Bukan Dengan Bantuan Ilmu Hisab",
+        "jenis": "Fiqih dan Usul Fiqih",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "2:185",
+          "2:189"
+        ],
+        "ground_truth_titles": [
+          "QS Al-Baqara (2:185): (Beberapa hari yang ditentukan itu ialah) bulan Ramadhan, bulan yang di dalamnya diturunkan (pe...",
+          "QS Al-Baqara (2:189): Mereka bertanya kepadamu tentang bulan sabit. Katakanlah: \"Bulan sabit itu adalah tanda-tanda w..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "20:29",
+              "21:68",
+              "28:48",
+              "17:6",
+              "17:88"
+            ],
+            "top5_scores": [
+              16.8764,
+              13.9827,
+              13.7501,
+              11.9361,
+              11.9361
+            ],
+            "top5_titles": [
+              "QS Taa-Haa (20:29): dan jadikanlah untukku seorang pembantu dari keluargaku,...",
+              "QS Al-Anbiyaa (21:68): Mereka berkata: \"Bakarlah dia dan bantulah tuhan-tuhan kamu, jika kamu benar-benar hendak berti...",
+              "QS Al-Qasas (28:48): Maka tatkala datang kepada mereka kebenaran dari sisi Kami, mereka berkata: \"Mengapakah tidak d...",
+              "QS Al-Israa (17:6): Kemudian Kami berikan kepadamu giliran untuk mengalahkan mereka kembali dan Kami membantumu den...",
+              "QS Al-Israa (17:88): Katakanlah: \"Sesungguhnya jika manusia dan jin berkumpul untuk membuat yang serupa Al Quran ini..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "4:61",
+              "16:92",
+              "56:7",
+              "15:43",
+              "37:7"
+            ],
+            "top5_scores": [
+              0.5836,
+              0.583,
+              0.5602,
+              0.5572,
+              0.554
+            ],
+            "top5_titles": [
+              "QS An-Nisaa (4:61): Apabila dikatakan kepada mereka: \"Marilah kamu (tunduk) kepada hukum yang Allah telah turunkan ...",
+              "QS An-Nahl (16:92): Dan janganlah kamu seperti seorang perempuan yang menguraikan benangnya yang sudah dipintal den...",
+              "QS Al-Waaqia (56:7): dan kamu menjadi tiga golongan....",
+              "QS Al-Hijr (15:43): Dan sesungguhnya Jahannam itu benar-benar tempat yang telah diancamkan kepada mereka (pengikut-...",
+              "QS As-Saaffaat (37:7): dan telah memeliharanya (sebenar-benarnya) dari setiap syaitan yang sangat durhaka,..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "13:41",
+              "69:20",
+              "14:41",
+              "69:26",
+              "78:27"
+            ],
+            "top5_scores": [
+              0.5092,
+              0.4885,
+              0.4765,
+              0.4619,
+              0.4609
+            ],
+            "top5_titles": [
+              "QS Ar-Ra'd (13:41): Dan apakah mereka tidak melihat bahwa sesungguhnya Kami mendatangi daerah-daerah (orang-orang k...",
+              "QS Al-Haaqqa (69:20): Sesungguhnya aku yakin, bahwa sesungguhnya aku akan menemui hisab terhadap diriku....",
+              "QS Ibrahim (14:41): Ya Tuhan kami, beri ampunlah aku dan kedua ibu bapaku dan sekalian orang-orang mukmin pada hari...",
+              "QS Al-Haaqqa (69:26): Dan aku tidak mengetahui apa hisab terhadap diriku....",
+              "QS An-Naba (78:27): Sesungguhnya mereka tidak berharap (takut) kepada hisab,..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "43:53",
+              "3:126",
+              "66:4",
+              "8:10",
+              "52:29"
+            ],
+            "top5_scores": [
+              0.4204,
+              0.419,
+              0.4163,
+              0.4089,
+              0.4072
+            ],
+            "top5_titles": [
+              "QS Az-Zukhruf (43:53): Mengapa tidak dipakaikan kepadanya gelang dari emas atau malaikat datang bersama-sama dia untuk...",
+              "QS Aal-i-Imraan (3:126): Dan Allah tidak menjadikan pemberian bala bantuan itu melainkan sebagai khabar gembira bagi (ke...",
+              "QS At-Tahrim (66:4): Jika kamu berdua bertaubat kepada Allah, maka sesungguhnya hati kamu berdua telah condong (untu...",
+              "QS Al-Anfaal (8:10): Dan Allah tidak menjadikannya (mengirim bala bantuan itu), melainkan sebagai kabar gembira dan ...",
+              "QS At-Tur (52:29): Maka tetaplah memberi peringatan, dan kamu disebabkan nikmat Tuhanmu bukanlah seorang tukang te..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "1319",
+        "query_text": "Hukum Berpuasa Bagi Penderita Diabet dan Kapan Dibolehkan Tidak Berpuasa",
+        "jenis": "Fiqih dan Usul Fiqih",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "2:185",
+          "4:29"
+        ],
+        "ground_truth_titles": [
+          "QS Al-Baqara (2:185): (Beberapa hari yang ditentukan itu ialah) bulan Ramadhan, bulan yang di dalamnya diturunkan (pe...",
+          "QS An-Nisaa (4:29): Hai orang-orang yang beriman, janganlah kamu saling memakan harta sesamamu dengan jalan yang ba..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "2:184",
+              "2:183",
+              "58:4",
+              "2:185",
+              "19:26"
+            ],
+            "top5_scores": [
+              16.0736,
+              12.5449,
+              12.5225,
+              11.3832,
+              11.0688
+            ],
+            "top5_titles": [
+              "QS Al-Baqara (2:184): (yaitu) dalam beberapa hari yang tertentu. Maka barangsiapa diantara kamu ada yang sakit atau d...",
+              "QS Al-Baqara (2:183): Hai orang-orang yang beriman, diwajibkan atas kamu berpuasa sebagaimana diwajibkan atas orang-o...",
+              "QS Al-Mujaadila (58:4): Barangsiapa yang tidak mendapatkan (budak), maka (wajib atasnya) berpuasa dua bulan berturut-tu...",
+              "QS Al-Baqara (2:185): (Beberapa hari yang ditentukan itu ialah) bulan Ramadhan, bulan yang di dalamnya diturunkan (pe...",
+              "QS Maryam (19:26): maka makan, minum dan bersenang hatilah kamu. Jika kamu melihat seorang manusia, maka katakanla..."
+            ],
+            "hit_rank": 4,
+            "status": "Benar"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "5:50",
+              "2:184",
+              "88:26",
+              "58:4",
+              "92:12"
+            ],
+            "top5_scores": [
+              0.7834,
+              0.77,
+              0.7532,
+              0.7529,
+              0.7346
+            ],
+            "top5_titles": [
+              "QS Al-Maaida (5:50): Apakah hukum Jahiliyah yang mereka kehendaki, dan (hukum) siapakah yang lebih baik daripada (hu...",
+              "QS Al-Baqara (2:184): (yaitu) dalam beberapa hari yang tertentu. Maka barangsiapa diantara kamu ada yang sakit atau d...",
+              "QS Al-Ghaashiya (88:26): kemudian sesungguhnya kewajiban Kami-lah menghisab mereka....",
+              "QS Al-Mujaadila (58:4): Barangsiapa yang tidak mendapatkan (budak), maka (wajib atasnya) berpuasa dua bulan berturut-tu...",
+              "QS Al-Lail (92:12): Sesungguhnya kewajiban Kamilah memberi petunjuk,..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "21:23",
+              "53:22",
+              "68:18",
+              "56:86",
+              "88:7"
+            ],
+            "top5_scores": [
+              0.5416,
+              0.5327,
+              0.5279,
+              0.5175,
+              0.5166
+            ],
+            "top5_titles": [
+              "QS Al-Anbiyaa (21:23): Dia tidak ditanya tentang apa yang diperbuat-Nya dan merekalah yang akan ditanyai....",
+              "QS An-Najm (53:22): Yang demikian itu tentulah suatu pembagian yang tidak adil....",
+              "QS Al-Qalam (68:18): dan mereka tidak menyisihkan (hak fakir miskin),...",
+              "QS Al-Waaqia (56:86): maka mengapa jika kamu tidak dikuasai (oleh Allah)?...",
+              "QS Al-Ghaashiya (88:7): yang tidak menggemukkan dan tidak pula menghilangkan lapar...."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "58:4",
+              "2:184",
+              "5:89",
+              "4:92",
+              "2:196"
+            ],
+            "top5_scores": [
+              0.4503,
+              0.4474,
+              0.3897,
+              0.3707,
+              0.3684
+            ],
+            "top5_titles": [
+              "QS Al-Mujaadila (58:4): Barangsiapa yang tidak mendapatkan (budak), maka (wajib atasnya) berpuasa dua bulan berturut-tu...",
+              "QS Al-Baqara (2:184): (yaitu) dalam beberapa hari yang tertentu. Maka barangsiapa diantara kamu ada yang sakit atau d...",
+              "QS Al-Maaida (5:89): Allah tidak menghukum kamu disebabkan sumpah-sumpahmu yang tidak dimaksud (untuk bersumpah), te...",
+              "QS An-Nisaa (4:92): Dan tidak layak bagi seorang mukmin membunuh seorang mukmin (yang lain), kecuali karena tersala...",
+              "QS Al-Baqara (2:196): Dan sempurnakanlah ibadah haji dan 'umrah karena Allah. Jika kamu terkepung (terhalang oleh mus..."
+            ],
+            "hit_rank": 8,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "1506",
+        "query_text": "Tidak Mungkin Dihukumi Islam Orang Yang Tidak Bersyahadat",
+        "jenis": "Akidah",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "5:100",
+          "13:16",
+          "35:22",
+          "39:9"
+        ],
+        "ground_truth_titles": [
+          "QS Al-Maaida (5:100): Katakanlah: \"Tidak sama yang buruk dengan yang baik, meskipun banyaknya yang buruk itu menarik ...",
+          "QS Ar-Ra'd (13:16): Katakanlah: \"Siapakah Tuhan langit dan bumi?\" Jawabnya: \"Allah\". Katakanlah: \"Maka patutkah kam...",
+          "QS Faatir (35:22): dan tidak (pula) sama orang-orang yang hidup dan orang-orang yang mati. Sesungguhnya Allah memb...",
+          "QS Az-Zumar (39:9): (Apakah kamu hai orang musyrik yang lebih beruntung) ataukah orang yang beribadat di waktu-wakt..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "5:50",
+              "49:17",
+              "2:229",
+              "3:20",
+              "8:14"
+            ],
+            "top5_scores": [
+              8.8582,
+              8.469,
+              7.5011,
+              7.1546,
+              7.1254
+            ],
+            "top5_titles": [
+              "QS Al-Maaida (5:50): Apakah hukum Jahiliyah yang mereka kehendaki, dan (hukum) siapakah yang lebih baik daripada (hu...",
+              "QS Al-Hujuraat (49:17): Mereka merasa telah memberi nikmat kepadamu dengan keislaman mereka. Katakanlah: \"Janganlah kam...",
+              "QS Al-Baqara (2:229): Talak (yang dapat dirujuki) dua kali. Setelah itu boleh rujuk lagi dengan cara yang ma'ruf atau...",
+              "QS Aal-i-Imraan (3:20): Kemudian jika mereka mendebat kamu (tentang kebenaran Islam), maka katakanlah: \"Aku menyerahkan...",
+              "QS Al-Anfaal (8:14): Itulah (hukum dunia yang ditimpakan atasmu), maka rasakanlah hukuman itu. Sesungguhnya bagi ora..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "5:50",
+              "10:33",
+              "92:12",
+              "24:51",
+              "68:35"
+            ],
+            "top5_scores": [
+              0.8672,
+              0.7701,
+              0.7193,
+              0.7182,
+              0.714
+            ],
+            "top5_titles": [
+              "QS Al-Maaida (5:50): Apakah hukum Jahiliyah yang mereka kehendaki, dan (hukum) siapakah yang lebih baik daripada (hu...",
+              "QS Yunus (10:33): Demikianlah telah tetap hukuman Tuhanmu terhadap orang-orang yang fasik, karena sesungguhnya me...",
+              "QS Al-Lail (92:12): Sesungguhnya kewajiban Kamilah memberi petunjuk,...",
+              "QS An-Noor (24:51): Sesungguhnya jawaban oran-orang mukmin, bila mereka dipanggil kepada Allah dan rasul-Nya agar r...",
+              "QS Al-Qalam (68:35): Maka apakah patut Kami menjadikan orang-orang Islam itu sama dengan orang-orang yang berdosa (o..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "56:86",
+              "23:59",
+              "37:162",
+              "40:69",
+              "16:17"
+            ],
+            "top5_scores": [
+              0.6689,
+              0.6465,
+              0.6392,
+              0.6156,
+              0.6139
+            ],
+            "top5_titles": [
+              "QS Al-Waaqia (56:86): maka mengapa jika kamu tidak dikuasai (oleh Allah)?...",
+              "QS Al-Muminoon (23:59): Dan orang-orang yang tidak mempersekutukan dengan Tuhan mereka (sesuatu apapun),...",
+              "QS As-Saaffaat (37:162): Sekali-kali tidak dapat menyesatkan (seseorang) terhadap Allah,...",
+              "QS Ghafir (40:69): Apakah kamu tidak melihat kepada orang-orang yang membantah ayat-ayat Allah? Bagaimanakah merek...",
+              "QS An-Nahl (16:17): Maka apakah (Allah) yang menciptakan itu sama dengan yang tidak dapat menciptakan (apa-apa)?. M..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "9:29",
+              "42:21",
+              "19:87",
+              "98:5",
+              "43:86"
+            ],
+            "top5_scores": [
+              0.502,
+              0.4951,
+              0.4806,
+              0.4805,
+              0.4799
+            ],
+            "top5_titles": [
+              "QS At-Tawba (9:29): Perangilah orang-orang yang tidak beriman kepada Allah dan tidak (pula) kepada hari kemudian, d...",
+              "QS Ash-Shura (42:21): Apakah mereka mempunyai sembahan-sembahan selain Allah yang mensyariatkan untuk mereka agama ya...",
+              "QS Maryam (19:87): Mereka tidak berhak mendapat syafa'at kecuali orang yang telah mengadakan perjanjian di sisi Tu...",
+              "QS Al-Bayyina (98:5): Padahal mereka tidak disuruh kecuali supaya menyembah Allah dengan memurnikan ketaatan kepada-N...",
+              "QS Az-Zukhruf (43:86): Dan sembahan-sembahan yang mereka sembah selain Allah tidak dapat memberi syafa'at; akan tetapi..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "1584",
+        "query_text": "Apakah Segenap Kaum Muslimin Diharuskan Melihat Hilal?",
+        "jenis": "Fiqih dan Usul Fiqih",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "22:46"
+        ],
+        "ground_truth_titles": [
+          "QS Al-Hajj (22:46): maka apakah mereka tidak berjalan di muka bumi, lalu mereka mempunyai hati yang dengan itu mere..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "9:127",
+              "9:1",
+              "22:27",
+              "4:79",
+              "14:17"
+            ],
+            "top5_scores": [
+              9.3455,
+              8.979,
+              6.6388,
+              6.6388,
+              6.3678
+            ],
+            "top5_titles": [
+              "QS At-Tawba (9:127): Dan apabila diturunkan satu surat, sebagian mereka memandang kepada yang lain (sambil berkata):...",
+              "QS At-Tawba (9:1): (Inilah pernyataan) pemutusan hubungan dari Allah dan Rasul-Nya (yang dihadapkan) kepada orang-...",
+              "QS Al-Hajj (22:27): Dan berserulah kepada manusia untuk mengerjakan haji, niscaya mereka akan datang kepadamu denga...",
+              "QS An-Nisaa (4:79): Apa saja nikmat yang kamu peroleh adalah dari Allah, dan apa saja bencana yang menimpamu, maka ...",
+              "QS Ibrahim (14:17): diminumnnya air nanah itu dan hampir dia tidak bisa menelannya dan datanglah (bahaya) maut kepa..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "37:94",
+              "22:43",
+              "50:13",
+              "15:61",
+              "27:54"
+            ],
+            "top5_scores": [
+              0.7769,
+              0.7619,
+              0.7523,
+              0.7464,
+              0.744
+            ],
+            "top5_titles": [
+              "QS As-Saaffaat (37:94): Kemudian kaumnya datang kepadanya dengan bergegas....",
+              "QS Al-Hajj (22:43): dan kaum Ibrahim dan kaum Luth,...",
+              "QS Qaaf (50:13): dan kaum Aad, kaum Fir'aun dan kaum Luth,...",
+              "QS Al-Hijr (15:61): Maka tatkala para utusan itu datang kepada kaum Luth, beserta pengikut pengikutnya,...",
+              "QS An-Naml (27:54): Dan (ingatlah kisah) Luth, ketika dia berkata kepada kaumnya: \"Mengapa kamu mengerjakan perbuat..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "9:127",
+              "53:33",
+              "51:9",
+              "9:1",
+              "96:14"
+            ],
+            "top5_scores": [
+              0.4484,
+              0.4214,
+              0.4085,
+              0.3989,
+              0.3844
+            ],
+            "top5_titles": [
+              "QS At-Tawba (9:127): Dan apabila diturunkan satu surat, sebagian mereka memandang kepada yang lain (sambil berkata):...",
+              "QS An-Najm (53:33): Maka apakah kamu melihat orang yang berpaling (dari Al-Quran)?...",
+              "QS Adh-Dhaariyat (51:9): dipalingkan daripadanya (Rasul dan Al-Quran) orang yang dipalingkan....",
+              "QS At-Tawba (9:1): (Inilah pernyataan) pemutusan hubungan dari Allah dan Rasul-Nya (yang dihadapkan) kepada orang-...",
+              "QS Al-Alaq (96:14): Tidaklah dia mengetahui bahwa sesungguhnya Allah melihat segala perbuatannya?..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "60:10",
+              "9:127",
+              "5:2",
+              "68:5",
+              "2:20"
+            ],
+            "top5_scores": [
+              0.4426,
+              0.4205,
+              0.4171,
+              0.4104,
+              0.4081
+            ],
+            "top5_titles": [
+              "QS Al-Mumtahana (60:10): Hai orang-orang yang beriman, apabila datang berhijrah kepadamu perempuan-perempuan yang berima...",
+              "QS At-Tawba (9:127): Dan apabila diturunkan satu surat, sebagian mereka memandang kepada yang lain (sambil berkata):...",
+              "QS Al-Maaida (5:2): Hai orang-orang yang beriman, janganlah kamu melanggar syi'ar-syi'ar Allah, dan jangan melangga...",
+              "QS Al-Qalam (68:5): Maka kelak kamu akan melihat dan mereka (orang-orang kafir)pun akan melihat,...",
+              "QS Al-Baqara (2:20): Hampir-hampir kilat itu menyambar penglihatan mereka. Setiap kali kilat itu menyinari mereka, m..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      }
+    ],
+    "hadith": [
+      {
+        "query_id": "132420",
+        "query_text": "APAKAH DIANJURKAN MENYELENGGARAKAN AKAD NIKAH DI MASJID",
+        "jenis": "Fiqih Keluarga",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "tirmidhi:1089"
+        ],
+        "ground_truth_titles": [
+          "tirmidhi:1089 (Daif): Telah menceritakan kepada kami [Ahmad bin Mani'], telah menceritakan kepada kami [Yazid bin Har..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "abudawud:2129",
+              "nasai:3353",
+              "nasai:700",
+              "bukhari:7261",
+              "bukhari:2003"
+            ],
+            "top5_scores": [
+              18.3749,
+              16.9318,
+              13.6389,
+              10.9942,
+              10.8106
+            ],
+            "top5_titles": [
+              "abudawud:2129 (Daif): Telah menceritakan kepada kami [Muhammad bin Ma'mar], telah menceritakan kepada kami [Muhammad ...",
+              "nasai:3353 (Daif): Telah mengabarkan kepada kami [Hilal bin Al 'Ala`], ia berkata; telah menceritakan kepada kami ...",
+              "nasai:700 (Sahih): Telah mengabarkan kepada kami [Muhammad bin Manshur] dia berkata; telah menceritakan kepada kam...",
+              "bukhari:7261 (Sahih): Telah menceritakan kepada kami ['Ali bin Abdullah bin Al Madini] telah menceritakan kepada kami...",
+              "bukhari:2003 (Sahih): Telah menceritakan kepada kami ['Abdullah bin Maslamah] dari [Malik] dari [Ibnu Syihab] dari [H..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "nasai:4682",
+              "nasai:4635",
+              "tirmidhi:1110",
+              "nasai:4480",
+              "abudawud:448"
+            ],
+            "top5_scores": [
+              0.5286,
+              0.5246,
+              0.5161,
+              0.513,
+              0.5121
+            ],
+            "top5_titles": [
+              "nasai:4682 (Daif): Telah mengabarkan kepada kami [Qutaibah bin Sa'id] telah menceritakan kepada kami [Ghundar] dar...",
+              "nasai:4635 (Sahih): Telah mengabarkan kepada kami [Qutaibah], ia berkata; telah menceritakan kepada kami [Al Laits]...",
+              "tirmidhi:1110 (Daif): Telah menceritakan kepada kami [Qutaibah], telah menceritakan kepada kami [Ghundar] telah mence...",
+              "nasai:4480 (Sahih): Telah mengabarkan kepada kami [Qutaibah bin Sa'id], ia berkata; telah menceritakan kepada kami ...",
+              "abudawud:448 (Daif): Telah menceritakan kepada kami [Muhammad bin Ash Shabbah bin Sufyan] telah mengabarkan kepada k..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "ibnmajah:760",
+              "nasai:3182",
+              "abudawud:458",
+              "ibnmajah:1405",
+              "abudawud:1119"
+            ],
+            "top5_scores": [
+              0.253,
+              0.243,
+              0.2428,
+              0.2402,
+              0.2401
+            ],
+            "top5_titles": [
+              "ibnmajah:760 (Daif): Telah menceritakan kepada kami [Ahmad bin Sinan] berkata, telah menceritakan kepada kami [Abu M...",
+              "nasai:3182 (Daif): Telah mengkhabarkan kepada kami [Ishaq bin Ibrahim], ia berkata; telah menceritakan kepada kami...",
+              "abudawud:458 (Daif): Telah menceritakan kepada kami [Sahl bin Tammam bin Bazi'] telah menceritakan kepada kami [Umar...",
+              "ibnmajah:1405 (Sahih): Telah menceritakan kepada kami [Ishaq bin Manshur] berkata, telah menceritakan kepada kami [Abd...",
+              "abudawud:1119 (Sahih): Telah menceritakan kepada kami [Hannad bin As Sarri] dari ['Abdah] dari [Ibnu Ishaq] dari [Nafi..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "tirmidhi:1089",
+              "bukhari:6960",
+              "tirmidhi:1124",
+              "tirmidhi:1107",
+              "bukhari:6961"
+            ],
+            "top5_scores": [
+              0.471,
+              0.4571,
+              0.448,
+              0.4455,
+              0.4441
+            ],
+            "top5_titles": [
+              "tirmidhi:1089 (Daif): Telah menceritakan kepada kami [Ahmad bin Mani'], telah menceritakan kepada kami [Yazid bin Har...",
+              "bukhari:6960 (Sahih): Telah menceritakan kepada kami [Musaddad] telah menceritakan kepada kami [Yahya bin Sa'id] dari...",
+              "tirmidhi:1124 (Hasan Sahih): Telah menceritakan kepada kami [Ishaq bin Musa Al Anshari], telah menceritakan kepada kami [Ma'...",
+              "tirmidhi:1107 (Hasan Sahih): Telah menceritakan kepada kami [Ishaq bin Manshur], telah mengabarkan kepada kami [Muhammad bin...",
+              "bukhari:6961 (Sahih): Telah menceritakan kepada kami [Musaddad] telah menceritakan kepada kami [Yahya] dari [Ubaidull..."
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "140208",
+        "query_text": "Tempat-tempat Yang Dilarang Untuk Shalat Didalamnya",
+        "jenis": "Fiqih dan Usul Fiqih",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "abudawud:492",
+          "bukhari:460",
+          "ibnmajah:745",
+          "ibnmajah:746",
+          "tirmidhi:317"
+        ],
+        "ground_truth_titles": [
+          "abudawud:492 (Sahih): Telah menceritakan kepada kami [Musa bin Isma'il] telah menceritakan kepada kami [Hammad] -dari...",
+          "bukhari:460 (Sahih): Telah menceritakan kepada kami [Ahmad bin Waqid] berkata, telah menceritakan kepada kami [Hamma...",
+          "ibnmajah:745 (Sahih): Telah menceritakan kepada kami [Muhammad bin Yahya] berkata, telah menceritakan kepada kami [Ya...",
+          "ibnmajah:746 (Daif): Telah menceritakan kepada kami [Muhammad bin Ibrahim Ad Dimasyqi] berkata, telah menceritakan k...",
+          "tirmidhi:317 (Sahih): telah menceritakan kepada kami [Ibnu Abu Umar] dan [Abu 'Ammar Al Husain bin Huraits Al Marwazi..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "abudawud:992",
+              "bukhari:584",
+              "nasai:566",
+              "nasai:561",
+              "abudawud:2417"
+            ],
+            "top5_scores": [
+              7.5046,
+              7.403,
+              7.3723,
+              7.3598,
+              7.2342
+            ],
+            "top5_titles": [
+              "abudawud:992 (Daif): Telah menceritakan kepada kami [Ahmad bin Hanbal], [Ahmad bin Muhammad bin Syabuaih], [Muhammad...",
+              "bukhari:584 (Sahih): Telah menceritakan kepada kami ['Ubaid bin Isma'il] dari [Abu Usamah] dari ['Ubaidullah] dari [...",
+              "nasai:566 (Sahih): Telah mengabarkan kepada kami [Mujahid bin Musa] dia berkata; Telah menceritakan kepada kami [I...",
+              "nasai:561 (Sahih): Telah mengabarkan kepada kami [Qutaibah] dari [Malik] dari [Muhammad bin Yahya bin Habban] dari...",
+              "abudawud:2417 (Sahih): Telah menceritakan kepada kami [Musa bin Isma'il], telah menceritakan kepada kami [Wuhaib], tel..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "nasai:561",
+              "abudawud:1438",
+              "nasai:4626",
+              "bukhari:587",
+              "nasai:566"
+            ],
+            "top5_scores": [
+              0.6629,
+              0.6289,
+              0.6259,
+              0.6214,
+              0.6111
+            ],
+            "top5_titles": [
+              "nasai:561 (Sahih): Telah mengabarkan kepada kami [Qutaibah] dari [Malik] dari [Muhammad bin Yahya bin Habban] dari...",
+              "abudawud:1438 (Sahih): Telah menceritakan kepada Kami [Ahmad bin Hanbal] telah menceritakan kepada Kami [Yahya] dari [...",
+              "nasai:4626 (Sahih): Telah mengabarkan kepada kami [Muhammad bin Manshur], ia berkata; telah menceritakan kepada kam...",
+              "bukhari:587 (Sahih): Telah menceritakan kepada kami [Muhammad bin Aban] berkata, telah menceritakan kepada kami [Ghu...",
+              "nasai:566 (Sahih): Telah mengabarkan kepada kami [Mujahid bin Musa] dia berkata; Telah menceritakan kepada kami [I..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "bukhari:589",
+              "nasai:455",
+              "bukhari:2119",
+              "nasai:2153",
+              "abudawud:559"
+            ],
+            "top5_scores": [
+              0.2742,
+              0.2622,
+              0.2613,
+              0.2552,
+              0.2489
+            ],
+            "top5_titles": [
+              "bukhari:589 (Sahih): Telah menceritakan kepada kami [Abu An Nu'man] telah menceritakan kepada kami [Hammad bin Zaid]...",
+              "nasai:455 (Sahih): Telah mengabarkan kepada kami [Qutaibah] dari [Malik] dari [Shalih bin Kaisan] dari [Urwah] dar...",
+              "bukhari:2119 (Sahih): Telah menceritakan kepada kami [Qutaibah] telah menceritakan kepada kami [Jarir] dari [Al A'mas...",
+              "nasai:2153 (Sahih): Telah mengabarkan kepada kami [Muhammad bin Basysyar] dia berkata; telah menceritakan kepada ka...",
+              "abudawud:559 (Sahih): Telah menceritakan kepada kami [Musaddad] telah menceritakan kepada kami [Abu Mu'awiyah] dari [..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "ibnmajah:746",
+              "nasai:735",
+              "ibnmajah:747",
+              "ibnmajah:330",
+              "tirmidhi:347"
+            ],
+            "top5_scores": [
+              0.5514,
+              0.5503,
+              0.5483,
+              0.512,
+              0.4802
+            ],
+            "top5_titles": [
+              "ibnmajah:746 (Daif): Telah menceritakan kepada kami [Muhammad bin Ibrahim Ad Dimasyqi] berkata, telah menceritakan k...",
+              "nasai:735 (Sahih): Telah mengabarkan kepada kami ['Amr bin 'Ali] dia berkata; telah menceritakan kepada kami [Yahy...",
+              "ibnmajah:747 (Daif): Telah menceritakan kepada kami [Ali bin Dawud] dan [Muhammad bin Abul Husain] keduanya berkata;...",
+              "ibnmajah:330 (Daif): Telah menceritakan kepada kami [Muhammad bin Yahya] berkata, telah menceritakan kepada kami [Am...",
+              "tirmidhi:347 (Daif): telah menceritakan kepada kami [Mahmud bin Ghailan] berkata; telah menceritakan kepada kami [Al..."
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "144592",
+        "query_text": "Apa Hukum Puasa Setiap Hari",
+        "jenis": "Fiqih dan Usul Fiqih",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "bukhari:1975",
+          "bukhari:1977",
+          "bukhari:2840",
+          "bukhari:5063"
+        ],
+        "ground_truth_titles": [
+          "bukhari:1975 (Sahih): Telah menceritakan kepada kami [Muhammad bin Muqatil] telah mengabarkan kepada kami ['Abdullah]...",
+          "bukhari:1977 (Sahih): Telah menceritakan kepada kami ['Amru bin 'Ali] telah mengabarkan kepada kami [Abu 'Ashim] dari...",
+          "bukhari:2840 (Sahih): Telah bercerita kepada kami [Ishaq bin Nashr] telah bercerita kepada kami ['Abdur Rozzaq] telah...",
+          "bukhari:5063 (Sahih): Telah menceritakan kepada kami [Sa'id bin Amir Abu Maryam] Telah mengabarkan kepada kami [Muham..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "tirmidhi:753",
+              "bukhari:7242",
+              "tirmidhi:767",
+              "bukhari:7299",
+              "tirmidhi:710"
+            ],
+            "top5_scores": [
+              9.8429,
+              9.713,
+              9.5054,
+              9.32,
+              8.408
+            ],
+            "top5_titles": [
+              "tirmidhi:753 (Sahih): Telah menceritakan kepada kami [Harun bin Ishaq Al Hamdani] telah menceritakan kepada kami ['Ab...",
+              "bukhari:7242 (Sahih): Telah menceritakan kepada kami [Abul Yaman] telah mengabarkan kepada kami [Syu'aib] dari [Az Zu...",
+              "tirmidhi:767 (Sahih): Telah menceritakan kepada kami [Qutaibah] dan [Ahmad bin 'Abdah] keduanya berkata, telah mencer...",
+              "bukhari:7299 (Sahih): Telah menceritakan kepada kami [Abdullah bin Muhammad] telah menceritakan kepada kami [Hisyam] ...",
+              "tirmidhi:710 (Hasan Sahih): Telah menceritakan kepada kami [Qutaibah] telah menceritakan kepada kami ['Abdul 'Aziz bin Muha..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "bukhari:1963",
+              "bukhari:4502",
+              "bukhari:2000",
+              "abudawud:2443",
+              "bukhari:1922"
+            ],
+            "top5_scores": [
+              0.607,
+              0.593,
+              0.5898,
+              0.5875,
+              0.5866
+            ],
+            "top5_titles": [
+              "bukhari:1963 (Sahih): Telah menceritakan kepada kami ['Abdullah bin Yusuf] telah menceritakan kepada saya [Al Laits] ...",
+              "bukhari:4502 (Sahih): Telah menceritakan kepada kami [Abdullah bin Muhammad] Telah menceritakan kepada kami [Ibnu Uya...",
+              "bukhari:2000 (Sahih): Telah menceritakan kepada kami [Abu 'Ashim] dari ['Umar bin Muhammad] dari [Salim] dari [bapakn...",
+              "abudawud:2443 (Sahih): Telah menceritakan kepada kami [Musaddad], telah menceritakan kepada kami [Yahya] dari ['Ubaidu...",
+              "bukhari:1922 (Sahih): Telah menceritakan kepada kami [Musa bin Isma'il] telah menceritakan kepada kami [Juwairiyah] d..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "abudawud:2335",
+              "nasai:2420",
+              "abudawud:2452",
+              "bukhari:1994",
+              "abudawud:2453"
+            ],
+            "top5_scores": [
+              0.3811,
+              0.3573,
+              0.3444,
+              0.335,
+              0.3228
+            ],
+            "top5_titles": [
+              "abudawud:2335 (Sahih): Telah menceritakan kepada kami [Muslim bin Ibrahim], telah menceritakan kepada kami [Hisyam], d...",
+              "nasai:2420 (Sahih): Telah mengabarkan kepada kami [Makhlad bin Al Hasan] dia berkata; telah menceritakan kepada kam...",
+              "abudawud:2452 (Sahih): Telah menceritakan kepada kami [Zuhair bin Harb], telah menceritakan kepada kami [Muhammad bin ...",
+              "bukhari:1994 (Sahih): Telah menceritakan kepada kami [Muhammad bin Al Mutsanna] telah menceritakan kepada kami [Mu'ad...",
+              "abudawud:2453 (Sahih): Telah menceritakan kepada kami [Musaddad], telah menceritakan kepada kami [Abdul Warits] dari [..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "bukhari:1975",
+              "abudawud:2432",
+              "tirmidhi:762",
+              "tirmidhi:744",
+              "bukhari:1976"
+            ],
+            "top5_scores": [
+              0.4794,
+              0.4777,
+              0.4764,
+              0.4717,
+              0.4698
+            ],
+            "top5_titles": [
+              "bukhari:1975 (Sahih): Telah menceritakan kepada kami [Muhammad bin Muqatil] telah mengabarkan kepada kami ['Abdullah]...",
+              "abudawud:2432 (Daif): Telah menceritakan kepada kami [Muhammad bin Utsman Al 'Ajli], telah menceritakan kepada kami [...",
+              "tirmidhi:762 (Daif): Telah menceritakan kepada kami [Hannad] telah menceritakan kepada kami [Abu Mu'awiyah] dari ['A...",
+              "tirmidhi:744 (Sahih): Telah menceritakan kepada kami [Humaid bin Mas'adah] telah menceritakan kepada kami [Sufyan bin...",
+              "bukhari:1976 (Sahih): Telah menceritakan kepada kami [Abu Al Yaman] telah mengabarkan kepada kami [Syu'aib] dari [Az ..."
+            ],
+            "hit_rank": 1,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "46683",
+        "query_text": "Diterimanya Taubat",
+        "jenis": "Adab, Akhlak Dan Pensucian Jiwa",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "bukhari:3470",
+          "tirmidhi:3537"
+        ],
+        "ground_truth_titles": [
+          "bukhari:3470 (Sahih): Telah bercerita kepada kami [Muhammad bin Basysyar] telah bercerita kepada kami [Muhammad bin A...",
+          "tirmidhi:3537 (Hasan): Telah menceritakan kepada kami [Ibrahim bin Ya'qub] telah menceritakan kepada kami [Ali bin 'Ay..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "tirmidhi:1862",
+              "ibnmajah:3377",
+              "nasai:5670",
+              "tirmidhi:2622",
+              "ibnmajah:3814"
+            ],
+            "top5_scores": [
+              16.9608,
+              14.7169,
+              14.1003,
+              13.5645,
+              13.1067
+            ],
+            "top5_titles": [
+              "tirmidhi:1862 (Daif): Telah menceritakan kepada kami [Qutaibah], telah menceritakan kepada kami [Jarir bin Abdul Hami...",
+              "ibnmajah:3377 (Sahih): Telah menceritakan kepada kami [Abdurrahman bin Ibrahim Ad Dimasyqi] telah menceritakan kepada ...",
+              "nasai:5670 (Sahih): Telah mengabarkan kepada kami [Al Qasim bin Zakaria bin Dinar] ia berkata; telah menceritakan k...",
+              "tirmidhi:2622 (Sahih): Telah menceritakan kepada kami [Qutaibah] telah menceritakan kepada kami [Bisyr bin al Mufadhdh...",
+              "ibnmajah:3814 (Sahih): Telah menceritakan kepada kami [Ali bin Muhammad] telah menceritakan kepada kami [Abu Usamah] d..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "ibnmajah:1393",
+              "abudawud:3492",
+              "ibnmajah:3814",
+              "abudawud:1516",
+              "ibnmajah:3815"
+            ],
+            "top5_scores": [
+              0.6345,
+              0.6125,
+              0.5814,
+              0.5663,
+              0.5597
+            ],
+            "top5_titles": [
+              "ibnmajah:1393 (Sahih): Telah menceritakan kepada kami [Muhammad bin Yahya] berkata, telah menceritakan kepada kami [Ab...",
+              "abudawud:3492 (Sahih): Telah menceritakan kepada kami [Abdullah bin Maslamah] dari [Malik] dari [Nafi'] dari [Ibnu Uma...",
+              "ibnmajah:3814 (Sahih): Telah menceritakan kepada kami [Ali bin Muhammad] telah menceritakan kepada kami [Abu Usamah] d...",
+              "abudawud:1516 (Hasan Sahih): Telah menceritakan kepada Kami [Al Hasan bin Ali], telah menceritakan kepada Kami [Abu Usamah] ...",
+              "ibnmajah:3815 (Hasan Sahih): Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami [Muha..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "bukhari:4676",
+              "nasai:3823",
+              "ibnmajah:4252",
+              "ibnmajah:1393",
+              "tirmidhi:1862"
+            ],
+            "top5_scores": [
+              0.2319,
+              0.2294,
+              0.2277,
+              0.2247,
+              0.2235
+            ],
+            "top5_titles": [
+              "bukhari:4676 (Sahih): Telah menceritakan kepada kami [Ahmad bin Shalih] dia berkata; Telah menceritakan kepadaku [Ibn...",
+              "nasai:3823 (Sahih): Telah mengabarkan kepada kami [Yunus bin Abdul A'la] berkata; telah menceritakan kepada kami [I...",
+              "ibnmajah:4252 (Sahih): Telah menceritakan kepada kami [Hisyam bin 'Ammar] telah menceritakan kepada kami [Sufyan] dari...",
+              "ibnmajah:1393 (Sahih): Telah menceritakan kepada kami [Muhammad bin Yahya] berkata, telah menceritakan kepada kami [Ab...",
+              "tirmidhi:1862 (Daif): Telah menceritakan kepada kami [Qutaibah], telah menceritakan kepada kami [Jarir bin Abdul Hami..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "ibnmajah:4253",
+              "tirmidhi:3537",
+              "bukhari:4676",
+              "ibnmajah:2712",
+              "nasai:3823"
+            ],
+            "top5_scores": [
+              0.4464,
+              0.4326,
+              0.4141,
+              0.4104,
+              0.3887
+            ],
+            "top5_titles": [
+              "ibnmajah:4253 (Hasan): Telah menceritakan kepada kami [Rasyid bin Sa'id Ar Ramli] telah memberitakan kepada kami [Al W...",
+              "tirmidhi:3537 (Hasan): Telah menceritakan kepada kami [Ibrahim bin Ya'qub] telah menceritakan kepada kami [Ali bin 'Ay...",
+              "bukhari:4676 (Sahih): Telah menceritakan kepada kami [Ahmad bin Shalih] dia berkata; Telah menceritakan kepadaku [Ibn...",
+              "ibnmajah:2712 (Sahih): Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah]; telah menceritakan kepada kami [Yaz...",
+              "nasai:3823 (Sahih): Telah mengabarkan kepada kami [Yunus bin Abdul A'la] berkata; telah menceritakan kepada kami [I..."
+            ],
+            "hit_rank": 2,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "83869",
+        "query_text": "BERHUTANG UNTUK MENIKAH",
+        "jenis": "Fiqih Keluarga",
+        "best_status": "Benar",
+        "ground_truth_ids": [
+          "bukhari:1905",
+          "bukhari:2387"
+        ],
+        "ground_truth_titles": [
+          "bukhari:1905 (Sahih): Telah menceritakan kepada kami ['Abdan] dari [Abu Hamzah] dari [Al A'masy] dari [Ibrahim] dari ...",
+          "bukhari:2387 (Sahih): Telah menceritakan kepada kami ['Abdul 'Aziz bin 'Abdullah Al Uwaisiy] telah menceritakan kepad..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "ibnmajah:2435",
+              "bukhari:2406",
+              "bukhari:2405",
+              "ibnmajah:1846",
+              "tirmidhi:2122"
+            ],
+            "top5_scores": [
+              12.6763,
+              10.5011,
+              10.5011,
+              8.7342,
+              8.4925
+            ],
+            "top5_titles": [
+              "ibnmajah:2435 (Daif): Telah menceritakan kepada kami [Abu Kuraib] berkata, telah menceritakan kepada kami [Risydin bi...",
+              "bukhari:2406 (Sahih): Telah menceritakan kepada kami [Musa] telah menceritakan kepada kami [Abu 'Awanah] dari [Mughir...",
+              "bukhari:2405 (Sahih): Telah menceritakan kepada kami [Musa] telah menceritakan kepada kami [Abu 'Awanah] dari [Mughir...",
+              "ibnmajah:1846 (Daif): Telah menceritakan kepada kami [Ahmad bin Al Azhar] berkata, telah menceritakan kepada kami [Ad...",
+              "tirmidhi:2122 (Daif): Telah menceritakan kepada kami [Ibnu Abu 'Umar]; telah menceritakan kepada kami [Sufyan bin 'Uy..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "nasai:3386",
+              "nasai:3219",
+              "abudawud:5187",
+              "nasai:2842",
+              "nasai:3242"
+            ],
+            "top5_scores": [
+              0.6294,
+              0.5746,
+              0.5657,
+              0.5589,
+              0.5517
+            ],
+            "top5_titles": [
+              "nasai:3386 (Sahih): Telah mengabarkan kepada kami [Qutaibah], ia berkata; telah menceritakan kepada kami [Sufyan] d...",
+              "nasai:3219 (Sahih): Telah mengkhabarkan kepada kami [Qutaibah], ia berkata; telah menceritakan kepada kami [Hammad]...",
+              "abudawud:5187 (Sahih): Telah menceritakan kepada kami [Musaddad] berkata, telah menceritakan kepada kami [Bisyr] dari ...",
+              "nasai:2842 (Sahih): Telah memberitakan kepada kami [Qutaibah] dari [Malik] dari [Nafi'] dari [Nubaih bin Wahb] bahw...",
+              "nasai:3242 (Sahih): Telah mengkhabarkan kepada kami [QUtaibah], ia berkata; telah menceritakan kepada kami [Ghundur..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "nasai:2842",
+              "bukhari:6970",
+              "abudawud:2176",
+              "bukhari:5069",
+              "nasai:2844"
+            ],
+            "top5_scores": [
+              0.3458,
+              0.3391,
+              0.3365,
+              0.3318,
+              0.3265
+            ],
+            "top5_titles": [
+              "nasai:2842 (Sahih): Telah memberitakan kepada kami [Qutaibah] dari [Malik] dari [Nafi'] dari [Nubaih bin Wahb] bahw...",
+              "bukhari:6970 (Sahih): Telah menceritakan kepada kami [Abu Nu'aim] telah menceritakan kepada kami [Syaiban] dari [Yahy...",
+              "abudawud:2176 (Sahih): Telah menceritakan kepada kami [Al Qa'nabi], dari [Malik], dari [Abu Az Zinad] dari [Al A'raj],...",
+              "bukhari:5069 (Sahih): Telah menceritakan kepada kami [Ali bin Al Hakam Al Anshari] Telah menceritakan kepada kami [Ab...",
+              "nasai:2844 (Sahih): Telah memberitakan kepada kami [Muhammad bin Abdullah bin Yazid] dari [Sufyan] dari [Ayyub bin ..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "ibnmajah:2435",
+              "bukhari:1905",
+              "tirmidhi:667",
+              "ibnmajah:2405",
+              "nasai:4687"
+            ],
+            "top5_scores": [
+              0.4148,
+              0.4002,
+              0.3998,
+              0.399,
+              0.399
+            ],
+            "top5_titles": [
+              "ibnmajah:2435 (Daif): Telah menceritakan kepada kami [Abu Kuraib] berkata, telah menceritakan kepada kami [Risydin bi...",
+              "bukhari:1905 (Sahih): Telah menceritakan kepada kami ['Abdan] dari [Abu Hamzah] dari [Al A'masy] dari [Ibrahim] dari ...",
+              "tirmidhi:667 (Hasan Sahih): Telah menceritakan kepada kami [Ali bin Hujr] telah menceritakan kepada kami [Ali bin Mushir] d...",
+              "ibnmajah:2405 (Sahih): Telah menceritakan kepada kami [Hisyam bin Ammar] dan [Al Hasan bin Arafah] keduanya berkata; t...",
+              "nasai:4687 (Sahih): Telah menceritakan kepada kami [Muhammad bin Al Mutsanna] telah menceritakan kepada kami [Wahb ..."
+            ],
+            "hit_rank": 2,
+            "status": "Benar"
+          }
+        }
+      },
+      {
+        "query_id": "251",
+        "query_text": "Anggapan Yang Salah Tentang Orang Yang Mati Bisa Melihat Orang Yang Menziarahinya Dalam Keadaan Telanjang",
+        "jenis": "Fiqih dan Usul Fiqih",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "tirmidhi:294"
+        ],
+        "ground_truth_titles": [
+          "tirmidhi:294 (Sahih): telah menceritakan kepada kami [Mahmud bin Ghailan] dan [Yahya bin Musa] dan beberapa orang mer..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "nasai:2034",
+              "ibnmajah:1572",
+              "abudawud:3235",
+              "abudawud:3234",
+              "bukhari:6524"
+            ],
+            "top5_scores": [
+              18.0728,
+              17.9651,
+              17.0846,
+              12.8472,
+              12.675
+            ],
+            "top5_titles": [
+              "nasai:2034 (Sahih): Telah mengabarkan kepada kami [Qutaibah] dia berkata; telah menceritakan kepada kami [Muhammad ...",
+              "ibnmajah:1572 (Sahih): Telah menceritakan kepada kami [Abu Bakr bin Abu Syaibah] berkata, telah menceritakan kepada ka...",
+              "abudawud:3235 (Sahih): Telah menceritakan kepada kami [Ahmad bin Yunus], telah menceritakan kepada kami [Mu'arrif bin ...",
+              "abudawud:3234 (Sahih): Telah menceritakan kepada kami [Muhammad bin Sulaiman Al Anbari], telah menceritakan kepada kam...",
+              "bukhari:6524 (Sahih): Telah menceritakan kepada kami [Ali] telah menceritakan kepada kami [Sufyan], [Amru] mengatakan..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "ibnmajah:1569",
+              "bukhari:6516",
+              "abudawud:3127",
+              "ibnmajah:1572",
+              "abudawud:3236"
+            ],
+            "top5_scores": [
+              0.5104,
+              0.5063,
+              0.4946,
+              0.4901,
+              0.4874
+            ],
+            "top5_titles": [
+              "ibnmajah:1569 (Sahih): Telah menceritakan kepada kami [Abu Bakr bin Abu Syaibah] berkata, telah menceritakan kepada ka...",
+              "bukhari:6516 (Sahih): Telah menceritakan kepada kami [Ali bin Ja'd] telah mengabarkan kepada kami [Syu'bah] dari [Al ...",
+              "abudawud:3127 (Sahih): Telah menceritakan kepada kami [Musaddad], telah menceritakan kepada kami [Abdul Warits] dari [...",
+              "ibnmajah:1572 (Sahih): Telah menceritakan kepada kami [Abu Bakr bin Abu Syaibah] berkata, telah menceritakan kepada ka...",
+              "abudawud:3236 (Daif): Telah menceritakan kepada kami [Muhammad bin Katsir] telah mengabarkan kepada kami [Syu'bah] da..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "ibnmajah:4265",
+              "bukhari:6351",
+              "nasai:2833",
+              "abudawud:2853",
+              "bukhari:721"
+            ],
+            "top5_scores": [
+              0.3088,
+              0.2686,
+              0.2559,
+              0.2545,
+              0.2544
+            ],
+            "top5_titles": [
+              "ibnmajah:4265 (Sahih): Telah menceritakan kepada kami ['Imran bin Musa] telah menceritakan kepada kami [Abdul Warits b...",
+              "bukhari:6351 (Sahih): Telah menceritakan kepada kami [Ibnu Salam] telah mengabarkan kepada kami [Isma'il bin 'Ulayyah...",
+              "nasai:2833 (Sahih): Telah mengabarkan kepada kami [Ziyad bin Ayyub], ia berkata; telah menceritakan kepada kami [Ib...",
+              "abudawud:2853 (Sahih): Telah menceritakan kepada kami [Al Husain bin Mu'adz bin Khulaif], telah menceritakan kepada ka...",
+              "bukhari:721 (Sahih): Telah menceritakan kepada kami [Abu 'Ashim] dari [Malik] dari [Sumayya] dari [Abu Shalih] dari ..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "bukhari:721",
+              "bukhari:720",
+              "ibnmajah:4268",
+              "abudawud:3185",
+              "nasai:1910"
+            ],
+            "top5_scores": [
+              0.4893,
+              0.4893,
+              0.476,
+              0.4735,
+              0.4732
+            ],
+            "top5_titles": [
+              "bukhari:721 (Sahih): Telah menceritakan kepada kami [Abu 'Ashim] dari [Malik] dari [Sumayya] dari [Abu Shalih] dari ...",
+              "bukhari:720 (Sahih): Telah menceritakan kepada kami [Abu 'Ashim] dari [Malik] dari [Sumayya] dari [Abu Shalih] dari ...",
+              "ibnmajah:4268 (Sahih): Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] telah menceritakan kepada kami [Syab...",
+              "abudawud:3185 (Sahih): Telah menceritakan kepada kami [Ibnu Nufail], telah menceritakan kepada kami [Zuhair], telah me...",
+              "nasai:1910 (Sahih): Telah mengabarkan kepada kami [Qutaibah] dia berkata; telah menceritakan kepada kami [Sufyan] d..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "329",
+        "query_text": "Hukum Onani Dan Solusinya",
+        "jenis": "Adab, Akhlak Dan Pensucian Jiwa",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "tirmidhi:2777"
+        ],
+        "ground_truth_titles": [
+          "tirmidhi:2777 (Daif): Telah menceritakan kepada kami [Ali bin Hujr] telah mengabarkan kepada kami [Syarik] dari [Abu ..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "ibnmajah:2572",
+              "nasai:5397",
+              "nasai:5398",
+              "abudawud:4447",
+              "ibnmajah:2558"
+            ],
+            "top5_scores": [
+              7.9589,
+              7.7294,
+              7.7105,
+              7.5714,
+              7.4492
+            ],
+            "top5_titles": [
+              "ibnmajah:2572 (Hasan Sahih): Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah], telah menceritakan kepada kami [Sya...",
+              "nasai:5397 (Sahih): Telah mengabarkan kepada kami [Muhammad Ibnul 'Ala] ia berkata; telah menceritakan kepada kami ...",
+              "nasai:5398 (Sahih): Telah mengabarkan kepadaku [Muhammad bin Ali bin Maimun] ia berkata; telah menceritakan kepada ...",
+              "abudawud:4447 (Sahih): Telah menceritakan kepada kami [Musaddad] berkata, telah menceritakan kepada kami [Abdul Wahid ...",
+              "ibnmajah:2558 (Sahih): Telah menceritakan kepada kami [Ali bin Muhammad], telah menceritakan kepada kami [Abu Mu'awiya..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "nasai:4286",
+              "bukhari:5482",
+              "bukhari:2522",
+              "nasai:4689",
+              "bukhari:3646"
+            ],
+            "top5_scores": [
+              0.5957,
+              0.5776,
+              0.5617,
+              0.5584,
+              0.5558
+            ],
+            "top5_titles": [
+              "nasai:4286 (Sahih): Telah mengabarkan kepada kami [Qutaibah], ia berkata; telah menceritakan kepada kami [Al Laits]...",
+              "bukhari:5482 (Sahih): Telah menceritakan kepada kami [Abdullah bin Yusuf] berkata, telah mengabarkan kepada kami [Mal...",
+              "bukhari:2522 (Sahih): Telah menceritakan kepada kami ['Abdullah bin Yusuf] telah mengabarkan kepada kami [Malik] dari...",
+              "nasai:4689 (Sahih): Telah mengabarkan kepadaku [Muhammad bin Adam] telah menceritakan kepada kami [Ibnu Al Mubarak]...",
+              "bukhari:3646 (Sahih): Telah bercerita kepada kami [Abdullah bin Maslamah] dari [Malik] dari [Zaid binAslam] dari [Abu..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "tirmidhi:1331",
+              "ibnmajah:2639",
+              "tirmidhi:2626",
+              "nasai:5606",
+              "nasai:5412"
+            ],
+            "top5_scores": [
+              0.1197,
+              0.1155,
+              0.1146,
+              0.1136,
+              0.1108
+            ],
+            "top5_titles": [
+              "tirmidhi:1331 (Daif): Telah menceritakan kepada kami [Hannad], telah menceritakan kepada kami [Husain Al Ju'fi] dari ...",
+              "ibnmajah:2639 (Sahih): Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah], telah menceritakan kepada kami [Muh...",
+              "tirmidhi:2626 (Daif): Telah menceritakan kepada kami [Abu Ubaidah bin Abu As Safar], namanya Ahmad bin Abdullah Al Ha...",
+              "nasai:5606 (Sahih): Telah mengabarkan kepada kami [Qutaibah] ia berkata; telah menceritakan kepada kami [Abu Awanah...",
+              "nasai:5412 (Sahih): Telah mengabarkan kepada kami [Al Hasan bin Ahmad Al Karmani] ia berkata; telah menceritakan ke..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "bukhari:6971",
+              "ibnmajah:2641",
+              "abudawud:4413",
+              "bukhari:4746",
+              "tirmidhi:1163"
+            ],
+            "top5_scores": [
+              0.3473,
+              0.3462,
+              0.3292,
+              0.3264,
+              0.326
+            ],
+            "top5_titles": [
+              "bukhari:6971 (Sahih): Telah menceritakan kepada kami [Abu 'Ashim] dari [Ibnu Juraij] dari [Ibnu Abi Mulaikah] dari [D...",
+              "ibnmajah:2641 (Sahih): Telah menceritakan kepada kami [Ahmad bin Sa'id Ad Darimi], telah menceritakan kepada kami [Abu...",
+              "abudawud:4413 (Hasan): Telah menceritakan kepada kami [Amad bin Muhammad bin Tsabit Al Marwazi] berkata, telah menceri...",
+              "bukhari:4746 (Sahih): Telah menceritakan kepadaku [Sulaiman bin Daud Abu Ar Rabi'] Telah menceritakan kepada kami [Fu...",
+              "tirmidhi:1163 (Hasan Sahih): Telah menceritakan kepada kami [Al Hasan bin Ali Al Khallal], telah menceritakan kepada [Al Hus..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "1916",
+        "query_text": "Bertemu Allah Pada Hari Kiamat",
+        "jenis": "Akidah",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "bukhari:6026"
+        ],
+        "ground_truth_titles": [
+          "bukhari:6026 (Sahih): Telah menceritakan kepada kami [Muhammad bin Yusuf] telah menceritakan kepada kami [Sufyan] dar..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "ibnmajah:4081",
+              "abudawud:5154",
+              "abudawud:1474",
+              "nasai:4731",
+              "abudawud:4310"
+            ],
+            "top5_scores": [
+              8.3959,
+              7.944,
+              7.9405,
+              7.8099,
+              7.7576
+            ],
+            "top5_titles": [
+              "ibnmajah:4081 (Daif): Telah menceritakan kepada kami [Muhammad bin Basysyar] telah menceritakan kepada kami [Yazid bi...",
+              "abudawud:5154 (Sahih): Telah menceritakan kepada kami [Muhammad Ibnul Mutawakkil Al Asqalani] berkata, telah mencerita...",
+              "abudawud:1474 (Daif): Telah menceritakan kepada Kami [Muhammad bin Al 'Ala`], telah mengabarkan kepada Kami [Ibnu Idr...",
+              "nasai:4731 (Daif): Telah mengabarkan kepada kami [Al Hasan bin Ishaq Al Marwazi] telah menceritakan kepadaku [Khal...",
+              "abudawud:4310 (Sahih): Telah menceritakan kepada kami [Muammal bin Hisyam] berkata, telah menceritakan kepada kami [Is..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "bukhari:6678",
+              "bukhari:4769",
+              "bukhari:7436",
+              "bukhari:6864",
+              "bukhari:6508"
+            ],
+            "top5_scores": [
+              0.5807,
+              0.5603,
+              0.5399,
+              0.539,
+              0.5373
+            ],
+            "top5_titles": [
+              "bukhari:6678 (Sahih): Telah menceritakan kepada kami [Muhammad bin A'la`] telah menceritakan kepada kami [Abu Usamah]...",
+              "bukhari:4769 (Sahih): Telah menceritakan kepada kami [Isma'il] Telah menceritakan kepada kami [Saudara laki-lakiku] d...",
+              "bukhari:7436 (Sahih): Telah menceritakan kepada kami ['Abdah bin Abdullah] telah menceritakan kepada kami [Husain Al ...",
+              "bukhari:6864 (Sahih): Telah menceritakan kepada kami ['Ubaidullah bin Musa] dari [Al A'masy] dari [Abu Wa`il] dari [A...",
+              "bukhari:6508 (Sahih): Telah menceritakan kepadaku [Muhammad bin Al 'Ala'] telah menceritakan kepada kami [Abu Usamah]..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "bukhari:6864",
+              "bukhari:6506",
+              "ibnmajah:1085",
+              "ibnmajah:4294",
+              "tirmidhi:3168"
+            ],
+            "top5_scores": [
+              0.4394,
+              0.4342,
+              0.416,
+              0.4017,
+              0.4005
+            ],
+            "top5_titles": [
+              "bukhari:6864 (Sahih): Telah menceritakan kepada kami ['Ubaidullah bin Musa] dari [Al A'masy] dari [Abu Wa`il] dari [A...",
+              "bukhari:6506 (Sahih): Telah menceritakan kepada kami [Abul Yaman] telah mengabarkan kepada kami [Syu'aib] telah mence...",
+              "ibnmajah:1085 (Sahih): Telah menceritakan kepada kami [Abu Bakr bin Abu Syaibah] berkata, telah menceritakan kepada ka...",
+              "ibnmajah:4294 (Sahih): Telah menceritakan kepada kami [Abu Kuraib] dan [Ahmad bin Sinan] keduanya berkata; telah mence...",
+              "tirmidhi:3168 (Daif): Bismillaahirrahmaanirrahiim. Telah menceritakan kepada kami [Ibnu Abi Umar] telah menceritakan ..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "bukhari:7436",
+              "bukhari:6167",
+              "bukhari:6171",
+              "ibnmajah:1085",
+              "ibnmajah:4081"
+            ],
+            "top5_scores": [
+              0.5542,
+              0.5532,
+              0.5489,
+              0.539,
+              0.5341
+            ],
+            "top5_titles": [
+              "bukhari:7436 (Sahih): Telah menceritakan kepada kami ['Abdah bin Abdullah] telah menceritakan kepada kami [Husain Al ...",
+              "bukhari:6167 (Sahih): Telah menceritakan kepada kami ['Amru bin 'Ashim] telah menceritakan kepada kami [Hammam] dari ...",
+              "bukhari:6171 (Sahih): Telah menceritakan kepada kami ['Abdan] telah mengabarkan kepada kami [Ayahku] dari [Syu'bah] d...",
+              "ibnmajah:1085 (Sahih): Telah menceritakan kepada kami [Abu Bakr bin Abu Syaibah] berkata, telah menceritakan kepada ka...",
+              "ibnmajah:4081 (Daif): Telah menceritakan kepada kami [Muhammad bin Basysyar] telah menceritakan kepada kami [Yazid bi..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "2036",
+        "query_text": "Pakah Yang Dimaksud Dengan Kedudukan Yang Tinggi Bagi Nabi Shalallahu 'Alaihi Wasalam?",
+        "jenis": "Akidah",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "bukhari:579"
+        ],
+        "ground_truth_titles": [
+          "bukhari:579 (Sahih): Telah menceritakan kepada kami ['Abdullah bin Maslamah] dari [Malik] dari [Zaid bin Aslam] dari..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "tirmidhi:2605",
+              "nasai:1574",
+              "tirmidhi:2610",
+              "nasai:1583",
+              "tirmidhi:619"
+            ],
+            "top5_scores": [
+              14.8279,
+              14.4125,
+              14.0061,
+              13.7789,
+              13.4534
+            ],
+            "top5_titles": [
+              "tirmidhi:2605 (Hasan Sahih): Telah menceritakan kepada kami [Mahmud bin Ghailan] telah menceritakan kepada kami [Abu Nu'aim]...",
+              "nasai:1574 (Sahih): Telah mengabarkan kepada kami [Isma'il bin Mas'ud] dia berkata; telah menceritakan kepada kami ...",
+              "tirmidhi:2610 (Hasan Sahih): Telah menceritakan kepada kami [Abu Ammar al Husain bin Huraits al Khuza'i] telah mengabarkan k...",
+              "nasai:1583 (Sahih): Telah mengabarkan kepada kami [Qutaibah] dia berkata; telah menceritakan kepada kami [Abu 'Awan...",
+              "tirmidhi:619 (Sahih): Telah menceritakan kepada kami [Muhammad bin Isma'il] telah menceritakan kepada kami [Ali bin A..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "ibnmajah:3717",
+              "nasai:1269",
+              "bukhari:6269",
+              "tirmidhi:2706",
+              "ibnmajah:894"
+            ],
+            "top5_scores": [
+              0.5921,
+              0.5569,
+              0.5549,
+              0.5536,
+              0.5482
+            ],
+            "top5_titles": [
+              "ibnmajah:3717 (Sahih): Telah menceritakan kepada kami ['Amru bin rafi'] telah menceritakan kepada kami [Jarir] dari [S...",
+              "nasai:1269 (Sahih): Telah mengabarkan kepada kami [Muhammad bin Rafi'] dia berkata; telah menceritakan kepada kami ...",
+              "bukhari:6269 (Sahih): Telah menceritakan kepada kami [Isma'il bin Abdullah] dia berkata; telah menceritakan kepadaku ...",
+              "tirmidhi:2706 (Hasan Sahih): Telah menceritakan kepada kami [Qutaibah] telah menceritakan kepada kami [Al Laits] dari [Ibnu ...",
+              "ibnmajah:894 (Daif): Telah menceritakan kepada kami [Ali bin Muhammad] berkata, telah menceritakan kepada kami [Ubai..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "bukhari:3354",
+              "abudawud:753",
+              "bukhari:5848",
+              "nasai:2865",
+              "ibnmajah:682"
+            ],
+            "top5_scores": [
+              0.4983,
+              0.4923,
+              0.4738,
+              0.4627,
+              0.4608
+            ],
+            "top5_titles": [
+              "bukhari:3354 (Sahih): Telah bercerita kepada kami [Mu'ammal] telah bercerita kepada kami [Isma'il] telah bercerita ke...",
+              "abudawud:753 (Sahih): Telah menceritakan kepada kami [Musaddad] telah menceritakan kepada kami [Yahya] dari [Abu Dzi`...",
+              "bukhari:5848 (Sahih): Telah menceritakan kepada kami [Abu Al Walid] telah menceritakan kepada kami [Syu'bah] dari [Ab...",
+              "nasai:2865 (Sahih): Telah mengabarkan kepada kami ['Amr bin Ali], ia berkata; telah menceritakan kepada kami [Yahya...",
+              "ibnmajah:682 (Sahih): Telah menceritakan kepada kami [Muhammad bin Rumh] berkata, telah memberitakan kepada kami [Al ..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "tirmidhi:3234",
+              "abudawud:523",
+              "ibnmajah:3572",
+              "abudawud:1869",
+              "abudawud:753"
+            ],
+            "top5_scores": [
+              0.5288,
+              0.5063,
+              0.5062,
+              0.5045,
+              0.5041
+            ],
+            "top5_titles": [
+              "tirmidhi:3234 (Sahih): Telah menceritakan kepada kami [Muhammad bin Basyar] telah menceritakan kepada kami [Mu'adz bin...",
+              "abudawud:523 (Sahih): Telah menceritakan kepada kami [Muhammad bin Salamah] telah menceritakan kepada kami [Ibnu Wuha...",
+              "ibnmajah:3572 (Sahih): Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] Telah menceritakan kepada kami [Abu ...",
+              "abudawud:1869 (Sahih): Telah menceritakan kepada Kami [Ibnu Al Mutsanna], telah menceritakan kepada Kami [Sufyan bin '...",
+              "abudawud:753 (Sahih): Telah menceritakan kepada kami [Musaddad] telah menceritakan kepada kami [Yahya] dari [Abu Dzi`..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      },
+      {
+        "query_id": "2340",
+        "query_text": "Dunia Jin",
+        "jenis": "Akidah",
+        "best_status": "Salah",
+        "ground_truth_ids": [
+          "bukhari:142",
+          "bukhari:731",
+          "tirmidhi:551"
+        ],
+        "ground_truth_titles": [
+          "bukhari:142 (Sahih): Telah menceritakan kepada kami [Adam] berkata, telah menceritakan kepada kami [Syu'bah] dari [A...",
+          "bukhari:731 (Sahih): telah menceritakan kepada kami ['Abdul A'la bin Hammad] berkata, telah menceritakan kepada kami...",
+          "tirmidhi:551 (Daif): Telah menceritakan kepada kami [Ali bin Hujr] telah menceritakan kepada kami [Hafs bin Ghiyats]..."
+        ],
+        "methods": {
+          "bm25": {
+            "top5_ids": [
+              "tirmidhi:3258",
+              "abudawud:84",
+              "bukhari:3859",
+              "bukhari:4800",
+              "bukhari:3860"
+            ],
+            "top5_scores": [
+              11.2805,
+              10.0572,
+              9.8035,
+              9.7087,
+              9.5841
+            ],
+            "top5_titles": [
+              "tirmidhi:3258 (Hasan Sahih): Telah menceritakan kepada kami [Ali bin Hujr] telah mengkhabarkan kepada kami [Ismail bin Ibrah...",
+              "abudawud:84 (Daif): Telah menceritakan kepada kami [Hannad] dan [Sulaiman bin Dawud Al 'Ataki] mereka berdua berkat...",
+              "bukhari:3859 (Sahih): Telah menceritakan kepadaku ['Ubaidullah bin Sa'id] telah menceritakan kepada kami [Abu Usamah]...",
+              "bukhari:4800 (Sahih): Telah menceritakan kepada kami [Al Humaidi] Telah menceritakan kepada kami [Sufyan] Telah mence...",
+              "bukhari:3860 (Sahih): Telah menceritakan kepada kami [Musa bin Isma'il] telah menceritakan kepada kami ['Amru bin Yah..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "doc2vec": {
+            "top5_ids": [
+              "nasai:2058",
+              "ibnmajah:1530",
+              "bukhari:4820",
+              "ibnmajah:3460",
+              "abudawud:4873"
+            ],
+            "top5_scores": [
+              0.5537,
+              0.5475,
+              0.5278,
+              0.5272,
+              0.5223
+            ],
+            "top5_titles": [
+              "nasai:2058 (Sahih): Telah mengabarkan kepada kami [Suwaid bin Naslr] dia berkata; telah menceritakan kepada kami ['...",
+              "ibnmajah:1530 (Sahih): Telah menceritakan kepada kami [Ali bin Muhammad] berkata, telah menceritakan kepada kami [Abu ...",
+              "bukhari:4820 (Sahih): Telah menceritakan kepada kami ['Abdan] dari [Abu Hamzah] dari [Al A'masy] dari [Muslim] dari [...",
+              "ibnmajah:3460 (Sahih): Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] dari [Waki'] dari [Al A'masy] dari [...",
+              "abudawud:4873 (Sahih): Telah menceritakan kepada kami [Abu Bakar bin Abu Syaibah] berkata, telah menceritakan kepada k..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "splade": {
+            "top5_ids": [
+              "bukhari:4715",
+              "bukhari:4714",
+              "tirmidhi:3258",
+              "abudawud:84",
+              "bukhari:3859"
+            ],
+            "top5_scores": [
+              0.1589,
+              0.1502,
+              0.1274,
+              0.1153,
+              0.1047
+            ],
+            "top5_titles": [
+              "bukhari:4715 (Sahih): Telah menceritakan kepada kami [Bisyr bin Khalid] Telah mengabarkan kepada kami [Muhammad bin J...",
+              "bukhari:4714 (Sahih): Telah menceritakan kepadaku ['Amru bin 'Ali] Telah menceritakan kepada kami [Yahya] Telah mence...",
+              "tirmidhi:3258 (Hasan Sahih): Telah menceritakan kepada kami [Ali bin Hujr] telah mengkhabarkan kepada kami [Ismail bin Ibrah...",
+              "abudawud:84 (Daif): Telah menceritakan kepada kami [Hannad] dan [Sulaiman bin Dawud Al 'Ataki] mereka berdua berkat...",
+              "bukhari:3859 (Sahih): Telah menceritakan kepadaku ['Ubaidullah bin Sa'id] telah menceritakan kepada kami [Abu Usamah]..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          },
+          "nomic_v2": {
+            "top5_ids": [
+              "bukhari:4714",
+              "bukhari:4715",
+              "tirmidhi:3258",
+              "nasai:2831",
+              "abudawud:84"
+            ],
+            "top5_scores": [
+              0.291,
+              0.2817,
+              0.2815,
+              0.2589,
+              0.2569
+            ],
+            "top5_titles": [
+              "bukhari:4714 (Sahih): Telah menceritakan kepadaku ['Amru bin 'Ali] Telah menceritakan kepada kami [Yahya] Telah mence...",
+              "bukhari:4715 (Sahih): Telah menceritakan kepada kami [Bisyr bin Khalid] Telah mengabarkan kepada kami [Muhammad bin J...",
+              "tirmidhi:3258 (Hasan Sahih): Telah menceritakan kepada kami [Ali bin Hujr] telah mengkhabarkan kepada kami [Ismail bin Ibrah...",
+              "nasai:2831 (Daif): Telah mengabarkan kepada kami [Abu Bakr bin Ishaq], ia berkata; telah menceritakan kepada kami ...",
+              "abudawud:84 (Daif): Telah menceritakan kepada kami [Hannad] dan [Sulaiman bin Dawud Al 'Ataki] mereka berdua berkat..."
+            ],
+            "hit_rank": null,
+            "status": "Salah"
+          }
+        }
+      }
+    ]
+  }
+}

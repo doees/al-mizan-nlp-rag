@@ -1,0 +1,32 @@
+{
+  "word2vec": {
+    "islamqa": 4.98,
+    "quran": 1.39,
+    "hadith": 22.89
+  },
+  "doc2vec": {
+    "islamqa": 7.1,
+    "quran": 4.66,
+    "hadith": 39.43
+  },
+  "splade": {
+    "islamqa": 59.75,
+    "quran": 25.55,
+    "hadith": 270.52
+  },
+  "e5_small": {
+    "islamqa": 5.88,
+    "quran": 2.84,
+    "hadith": 31.84
+  },
+  "nomic_v2": {
+    "islamqa": 100.32,
+    "quran": 85.47,
+    "hadith": 510.25
+  },
+  "bge_m3": {
+    "islamqa": 39.35,
+    "quran": 17.96,
+    "hadith": 251.77
+  }
+}

@@ -1,6 +1,6 @@
 model,display_name,lab,params,composite_score,citation_precision,citation_rate,hallucinated_citations,context_faithfulness,answer_similarity,rouge_l_f1,latency_s,word_count
-gemma3:4b,Gemma 3 4B Instruct,Google DeepMind,4.0B,0.7416,0.9956,1.0,0.04,0.7489,0.6798,0.155,5.0154,100.16
-llama3.2:3b,Llama 3.2 3B Instruct,Meta AI,3.2B,0.7387,0.98,1.0,0.08,0.7531,0.6678,0.1808,4.1382,122.72
-granite3.3:2b,Granite 3.3 2B Instruct,IBM Research,2.0B,0.7291,0.9776,0.96,0.16,0.7412,0.674,0.1538,4.4741,127.96
-phi3.5:3.8b,Phi-3.5 Mini 3.8B Instruct,Microsoft,3.8B,0.725,0.974,1.0,0.2,0.7253,0.6559,0.1585,7.8141,177.2
-qwen2.5:3b,Qwen 2.5 3B Instruct,Alibaba Cloud,3.1B,0.7196,0.9182,0.96,1.44,0.7569,0.6823,0.1745,3.6982,94.84
+gemma3:4b,Gemma 3 4B Instruct,Google DeepMind,4.0B,0.7299,0.9599,1.0,0.2667,0.7379,0.7015,0.1266,6.3403,123.0667
+qwen2.5:3b,Qwen 2.5 3B Instruct,Alibaba Cloud,3.1B,0.6833,0.8862,0.9667,2.1667,0.7055,0.654,0.1081,5.7749,118.8
+granite3.3:2b,Granite 3.3 2B Instruct,IBM Research,2.0B,0.6461,0.7558,0.8333,0.3667,0.7425,0.6782,0.1198,5.8988,109.2
+phi3.5:3.8b,Phi-3.5 Mini 3.8B Instruct,Microsoft,3.8B,0.5182,0.5611,0.5667,0.3,0.6323,0.6076,0.099,12.5132,130.0333
+llama3.2:3b,Llama 3.2 3B Instruct,Meta AI,3.2B,0.4428,0.2778,0.2333,0.1333,0.7241,0.6757,0.1489,3.957,78.5

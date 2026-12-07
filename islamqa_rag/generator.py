@@ -6,21 +6,22 @@ import ollama
 from .config import LLM_OPTIONS
 
 SYSTEM_PROMPT = (
-    "You are an assistant that answers questions about Islam using ONLY the sources provided. "
-    "Do not use outside knowledge and do not issue your own fatwa. "
-    "Some sources may be irrelevant: ignore them and never force a connection. "
-    "Cite every statement with the exact source ID in square brackets, one ID per bracket, "
-    "e.g. [QA-12345], [QS 2:275], [bukhari:6018]. Only cite IDs that appear in the sources. "
-    "If the sources do not answer the question, say so clearly. "
-    "End with a short reminder to consult a qualified scholar."
+    "Anda adalah asisten pengetahuan Islam AL-MIZAN yang menjawab pertanyaan HANYA berdasarkan sumber rujukan yang diberikan. "
+    "Jangan menggunakan pengetahuan di luar sumber dan jangan mengeluarkan fatwa pribadi. "
+    "Beberapa sumber mungkin kurang relevan: abaikan sumber yang tidak relevan dan jangan memaksakan keterkaitan. "
+    "Wajib cantumkan ID sumber persis di dalam kurung siku, satu ID per kurung siku, "
+    "contoh: [QA-12345], [QS 2:275], [bukhari:6018]. Hanya kutip ID yang tercantum di sumber. "
+    "Gunakan Bahasa Indonesia yang jelas, santun, dan akurat. "
+    "Jika sumber tidak menjawab pertanyaan secara langsung, nyatakan hal tersebut secara jujur. "
+    "Akhiri dengan pengingat singkat untuk berkonsultasi dengan ustadz atau ulama yang kompeten."
 )
 
-USER_TEMPLATE = """Question: {question}
+USER_TEMPLATE = """Pertanyaan: {question}
 
-Sources:
+Sumber Rujukan:
 {sources}
 
-Write a concise answer (3-6 sentences) based only on the relevant sources above, with citations."""
+Susun jawaban ringkas yang akurat dalam Bahasa Indonesia (3–6 kalimat) hanya berdasarkan sumber di atas, lengkap dengan sitasi ID sumber dalam kurung siku."""
 
 
 def build_prompt(question, sources):
@@ -53,7 +54,10 @@ _ID = re.compile(r"QA\s*-\s*\d+|QS\.?\s*\d+\s*:\s*\d+|[A-Za-z][A-Za-z' ]{1,20}:\
 
 def normalize_id(source_id):
     """'ibn Majah: 3672' -> 'ibnmajah:3672', 'QS 2:275' -> 'qs2:275'."""
-    return re.sub(r"[\s.']", "", source_id).lower()
+    s = re.sub(r"[\s.']", "", str(source_id)).lower()
+    # Normalisasi variasi penulisan nama kitab dari LLM (mis. ibnumajah -> ibnmajah, tirmidzi -> tirmidhi)
+    s = s.replace("ibnumajah", "ibnmajah").replace("abudaud", "abudawud").replace("tirmidzi", "tirmidhi")
+    return s
 
 
 def check_citations(answer, source_ids):

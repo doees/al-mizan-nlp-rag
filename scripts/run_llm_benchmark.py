@@ -1,19 +1,18 @@
-"""Evaluasi komparatif 5 metode retrieval & 5 model LLM generator pada korpus AL-MIZAN.
+"""Benchmark 5 Model LLM Lokal (Ollama) pada Dataset 100% Bahasa Indonesia (AL-MIZAN v2).
 
 Menjalankan:
-1. Verifikasi 5 metode retrieval (`tfidf`, `bm25`, `dense`, `hybrid`, `rerank`)
-   pada 50 soal uji (`data/qrels_question.csv`) dan membaca metrik lengkap
-   dari `outputs/eval_retrieval_metode.csv` (48.711 dokumen).
-2. Benchmark 5 model LLM open-weight dari 5 laboratorium berbeda pada 25 soal
-   parafrase (`Q26`-`Q50`) dengan konteks identik dari retriever terbaik (`dense`).
-3. Menghitung metrik objektif (`citation_precision`, `citation_rate`,
-   `hallucinated_citations`, `context_faithfulness`, `answer_similarity`,
-   `rouge_l_f1`, `latency_s`, `composite_score`) dan menyimpan:
-   - `outputs/eval_llm_detail.csv`
-   - `outputs/eval_llm_metode.csv`
-   - `outputs/eval_llm_metode.png`
-   - `outputs/selected_models.json`
+1. Mengambil konteks identik Top-3 IslamQA + Top-3 Al-Qur'an + Top-3 Hadis Bahasa Indonesia
+   memakai retriever terbaik (`nomic_v2`, Composite 0.3543) untuk seluruh 30 soal uji parafrase (`P01`-`P30`).
+2. Mengevaluasi 5 model LLM open-weight (gemma3:4b, llama3.2:3b, qwen2.5:3b, phi3.5:3.8b, granite3.3:2b)
+   secara sekuensial di GPU (unload keep_alive=0 antar model).
+3. Menghitung metrik objektif & menyimpan:
+   - outputs/eval_llm_detail.csv
+   - outputs/eval_llm_metode.csv
+   - outputs/eval_llm_metode.png
+   - outputs/selected_models.json (lengkap 12 IR + Improving Ablation + 5 LLM + Corpus Stats)
 """
+
+from __future__ import annotations
 
 import json
 import os
@@ -37,132 +36,73 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from islamqa_rag.config import DATA_DIR, LLM_OPTIONS, N_CONTEXT, OUTPUTS_DIR
+from islamqa_rag.config import DATA_DIR, LLM_OPTIONS, N_CONTEXT, NOMIC_MODEL, OUTPUTS_DIR
 from islamqa_rag.data import load_corpora
-from islamqa_rag.generator import SYSTEM_PROMPT, build_prompt, check_citations
-from islamqa_rag.pipeline import METHODS, IslamQAChatbot, build_retriever, shorten
-from islamqa_rag.retrievers import embed
+from islamqa_rag.generator import SYSTEM_PROMPT, build_prompt, check_citations, strip_thinking
+from islamqa_rag.pipeline import IslamQAChatbot, shorten
+from islamqa_rag.retrievers import _l2_normalize
+
+BEST_RETRIEVER_KEY = "nomic_v2"
 
 LLM_SPECS = [
-    {
-        "model": "llama3.2:3b",
-        "display_name": "Llama 3.2 3B Instruct",
-        "lab": "Meta AI",
-        "params": "3.2B",
-    },
-    {
-        "model": "qwen2.5:3b",
-        "display_name": "Qwen 2.5 3B Instruct",
-        "lab": "Alibaba Cloud",
-        "params": "3.1B",
-    },
-    {
-        "model": "gemma3:4b",
-        "display_name": "Gemma 3 4B Instruct",
-        "lab": "Google DeepMind",
-        "params": "4.0B",
-    },
-    {
-        "model": "phi3.5:3.8b",
-        "display_name": "Phi-3.5 Mini 3.8B Instruct",
-        "lab": "Microsoft",
-        "params": "3.8B",
-    },
-    {
-        "model": "granite3.3:2b",
-        "display_name": "Granite 3.3 2B Instruct",
-        "lab": "IBM Research",
-        "params": "2.0B",
-    },
+    {"model": "gemma3:4b", "display_name": "Gemma 3 4B Instruct", "lab": "Google DeepMind", "params": "4.0B"},
+    {"model": "llama3.2:3b", "display_name": "Llama 3.2 3B Instruct", "lab": "Meta AI", "params": "3.2B"},
+    {"model": "qwen2.5:3b", "display_name": "Qwen 2.5 3B Instruct", "lab": "Alibaba Cloud", "params": "3.1B"},
+    {"model": "phi3.5:3.8b", "display_name": "Phi-3.5 Mini 3.8B Instruct", "lab": "Microsoft", "params": "3.8B"},
+    {"model": "granite3.3:2b", "display_name": "Granite 3.3 2B Instruct", "lab": "IBM Research", "params": "2.0B"},
 ]
 
-RETRIEVER_META = {
-    "tfidf": {
-        "label": "TF-IDF (Leksikal)",
-        "type": "Leksikal (Sparse)",
-        "notes": "Paling sederhana dan sangat cepat, namun lemah saat kata pertanyaan berbeda dari dokumen (parafrase).",
-    },
-    "bm25": {
-        "label": "BM25 Okapi (Leksikal)",
-        "type": "Leksikal (Sparse)",
-        "notes": "Normalisasi panjang dokumen lebih baik dari TF-IDF, tetap bergantung pada kecocokan kata persis.",
-    },
-    "dense": {
-        "label": "Dense (nomic-embed-text-v2-moe)",
-        "type": "Semantik (Vektor 768-dim)",
-        "notes": "Peringkat #1 keseluruhan: menangkap makna & sinonim dengan MRR Parafrase tertinggi (0.525) dan latensi ringan (~95 ms).",
-    },
-    "hybrid": {
-        "label": "Hybrid (BM25 + Dense, RRF k=60)",
-        "type": "Gabungan (RRF)",
-        "notes": "Sedikit unggul pada hadis (MRR 0.073), namun bobot RRF setara membuat BM25 yang lemah menurunkan peringkat Dense di parafrase.",
-    },
-    "rerank": {
-        "label": "Rerank (Hybrid + Cross-Encoder MiniLM)",
-        "type": "Dua Tahap (Cross-Encoder)",
-        "notes": "Memperbaiki Hybrid, tetapi tidak melampaui Dense karena kandidat awal dari Hybrid & biaya waktu CPU ~17x lebih lambat.",
-    },
+METHOD_LABELS_NOTES = {
+    "tfidf": ("TF-IDF (Sublinear)", "Leksikal / Sparse", "Sangat cepat (~1.5 ms), efektif pada kata identik, lemah pada sinonim/parafrase Indonesia."),
+    "bm25": ("BM25 Okapi", "Leksikal / Sparse", "Unggul di kecocokan leksikal standar (IslamQA Asli MRR 0.967), membantu pada Hadis (istilah eksak), terbatas pada parafrase."),
+    "bm25plus": ("BM25+", "Leksikal / Sparse", "Menangani dokumen panjang lebih stabil daripada BM25 Okapi (Al-Qur'an MRR 0.120, Parafrase MRR 0.237)."),
+    "word2vec": ("Word2Vec (TF-IDF Avg)", "Distributional", "Dilatih khusus pada korpus Indonesia kita, sangat cepat (<1 ms), kalah di keselarasan konteks kalimat penuh."),
+    "doc2vec": ("Doc2Vec (PV-DBOW)", "Distributional", "Menangkap topik dokumen pada parafrase cukup baik (MRR 0.236), namun lemah pada ayat pendek Al-Qur'an."),
+    "splade": ("Multilingual SPLADE", "Neural Sparse", "Ekspansi subword neural multibahasa (Parafrase 0.223), memberi sinyal pelengkap penting saat digabung di Weighted 3-Way."),
+    "e5_small": ("Multilingual-E5-Small", "Dense Bi-Encoder (384d)", "Sangat ringan dan cepat (~10.9 ms) dengan skor Asli 1.000, namun kapasitas 384-dim masih terbatas pada Al-Qur'an."),
+    "nomic_v2": ("Nomic-Embed-v2-MoE", "Dense Bi-Encoder (768d MoE)", "Peringkat #1 keseluruhan 12 metode (Composite 0.3543), unggul kuat pada Al-Qur'an (MRR 0.2007) dan Asli (1.000)."),
+    "bge_m3": ("BGE-M3", "Dense Bi-Encoder (1024d)", "Tertinggi pada soal parafrase Bahasa Indonesia (MRR 0.5905) dengan latensi cepat GPU (18.5 ms), runner-up Composite 0.3534."),
+    "hybrid_rrf": ("Hybrid RRF Setara (BM25 + Nomic-v2)", "Hybrid Fusion", "Meraih MRR Hadis tertinggi ke-1 (0.0732), tetapi bobot setara menarik turun performa Parafrase Dense (0.353 vs 0.501)."),
+    "hybrid_weighted_3way": ("Weighted 3-Way Hybrid (0.10 BM25+ + 0.20 SPLADE + 0.70 Nomic-v2)", "Improving Hybrid Fusion", "Hasil improving atas RRF setara: menaikkan Parafrase MRR dari 0.353 -> 0.484 & meraih Recall@10 Macro tertinggi (0.4031)."),
+    "rerank": ("Cross-Encoder Rerank (mmarco-MiniLM / Nomic-v2)", "Two-Stage Cross-Encoder", "Kapasitas MiniLM 12-layer kurang mendalami kosakata fikih Indonesia+Arab serta ~5.5x lebih lambat (194 ms)."),
 }
 
-REFUSAL_PATTERN = re.compile(
-    r"do not answer|does not answer|not contain|no relevant|cannot answer|"
-    r"insufficient|not mentioned|not provide|do not address|do not directly",
+REFUSAL_PATTERN_ID = re.compile(
+    r"tidak menjawab|belum menjawab|tidak ditemukan|tidak membahas|tidak tersedia|"
+    r"tidak secara langsung|tidak cukup|tidak mencantumkan|tidak relevan|"
+    r"do not answer|does not answer|not contain|cannot answer",
     re.I,
 )
 
 
-def strip_thinking(text: str) -> str:
-    """Hilangkan blok <think>...</think> bila model mengeluarkannya."""
-    cleaned = re.sub(r"<think>.*?</think>", "", str(text), flags=re.S).strip()
-    return cleaned
+def unload_model(model: str) -> None:
+    try:
+        ollama.chat(model=model, messages=[], keep_alive=0)
+    except Exception:
+        pass
+    time.sleep(0.8)
 
 
-def verify_five_retrievers(corpora: dict, qrels_q: pd.DataFrame) -> pd.DataFrame:
-    """Verifikasi lokal bahwa ke-5 retriever berjalan bebas error pada 50 soal uji."""
-    print("\n=== [1/4] VERIFIKASI 5 METODE RETRIEVAL (50 SOAL UJI) ===")
-    islamqa_df = corpora["islamqa"]
-    rows = []
-    for method in METHODS:
-        t0 = time.perf_counter()
-        ret = build_retriever(method, "islamqa", islamqa_df)
-        build_s = time.perf_counter() - t0
-        for jenis in ["asli", "parafrase"]:
-            sub = qrels_q[qrels_q["jenis"] == jenis]
-            hits5, mrrs = [], []
-            q_t0 = time.perf_counter()
-            for _, r in sub.iterrows():
-                ranked = [d for d, _ in ret.search(r["query"], 10)]
-                target = r["doc_id"]
-                hits5.append(1.0 if target in ranked[:5] else 0.0)
-                pos = ranked.index(target) + 1 if target in ranked else None
-                mrrs.append(1.0 / pos if pos else 0.0)
-            elapsed_ms = (time.perf_counter() - q_t0) * 1000 / len(sub)
-            rows.append({
-                "tugas": f"pertanyaan ({jenis})",
-                "metode": method,
-                "Hit@5_local": round(float(np.mean(hits5)), 4),
-                "MRR_local": round(float(np.mean(mrrs)), 4),
-                "build_s": round(build_s, 2),
-                "ms_per_query": round(elapsed_ms, 1),
-            })
-    ver_df = pd.DataFrame(rows)
-    print(ver_df.to_string(index=False))
-
-    bot_dense = IslamQAChatbot("dense", corpora=corpora)
-    sample_dalil = bot_dense.retrieve_dalil("what does envy mean in islam?", k_quran=3, k_hadith=3)
-    assert len(sample_dalil["quran"]) == 3 and len(sample_dalil["hadith"]) == 3
-    print("Verifikasi Dense multi-korpus (islamqa + quran + hadith): OK")
-    return ver_df
+def embed_texts_nomic(texts: list[str], batch_size: int = 16) -> np.ndarray:
+    vecs = []
+    for start in range(0, len(texts), batch_size):
+        batch = ["search_document: " + str(t)[:2500] for t in texts[start : start + batch_size]]
+        resp = ollama.embed(model=NOMIC_MODEL, input=batch, truncate=True)
+        vecs.extend(resp["embeddings"])
+    try:
+        ollama.embed(model=NOMIC_MODEL, input=["done"], keep_alive=0)
+    except Exception:
+        pass
+    return _l2_normalize(np.asarray(vecs, dtype=np.float32))
 
 
 def build_paraphrase_contexts(corpora: dict, qrels_q: pd.DataFrame) -> list[dict]:
-    """Ambil top-3 sumber per korpus memakai retriever terbaik (`dense`) untuk Q26-Q50."""
-    print("\n=== [2/4] MENYUSUN KONTEKS IDENTIK (RETRIEVER TERBAIK: DENSE) ===")
-    bot = IslamQAChatbot("dense", corpora=corpora)
+    print(f"\n=== [1/3] MENYUSUN KONTEKS INDONESIAN IDENTIK (Retriever: {BEST_RETRIEVER_KEY}) ===")
+    bot = IslamQAChatbot(BEST_RETRIEVER_KEY, corpora=corpora)
     para = qrels_q[qrels_q["jenis"] == "parafrase"].reset_index(drop=True)
     contexts = []
     for _, row in para.iterrows():
-        query = row["query"]
+        query = str(row["query"])
         gt_doc_id = str(row["doc_id"])
         q_res = bot.retrieve_questions(query, k=N_CONTEXT)
         d_res = bot.retrieve_dalil(query, k_quran=N_CONTEXT, k_hadith=N_CONTEXT)
@@ -173,9 +113,9 @@ def build_paraphrase_contexts(corpora: dict, qrels_q: pd.DataFrame) -> list[dict
         context_text = "\n\n".join(text for _, text in sources)
         gt_row = corpora["islamqa"].loc[gt_doc_id]
         gt_answer = shorten(gt_row["jawaban"], 250)
-        gt_in_context = gt_doc_id in [r["doc_id"] for r in q_res["islamqa"]]
+        gt_in_context = gt_doc_id in [str(r["doc_id"]) for r in q_res["islamqa"]]
         contexts.append({
-            "query_id": row["query_id"],
+            "query_id": str(row["query_id"]),
             "query": query,
             "gt_doc_id": gt_doc_id,
             "gt_judul": str(gt_row["judul"]),
@@ -186,22 +126,12 @@ def build_paraphrase_contexts(corpora: dict, qrels_q: pd.DataFrame) -> list[dict
             "context_text": context_text,
         })
     found_cnt = sum(1 for c in contexts if c["gt_in_context"])
-    print(f"Total soal uji parafrase: {len(contexts)} | GT IslamQA masuk Top-3 konteks Dense: {found_cnt}/{len(contexts)}")
+    print(f"Total soal uji parafrase: {len(contexts)} | GT IslamQA masuk Top-3 konteks: {found_cnt}/{len(contexts)}")
     return contexts
 
 
-def unload_model(model: str) -> None:
-    """Kosongkan VRAM GPU sebelum berganti model LLM."""
-    try:
-        ollama.chat(model=model, messages=[], keep_alive=0)
-    except Exception:
-        pass
-    time.sleep(0.8)
-
-
 def run_five_llms(contexts: list[dict]) -> list[dict]:
-    """Jalankan ke-5 model LLM secara sekuensial di GPU pada 25 konteks identik."""
-    print("\n=== [3/4] BENCHMARK 5 MODEL LLM SECARA SEKUENSIAL DI GPU ===")
+    print(f"\n=== [2/3] BENCHMARK 5 MODEL LLM BAHASA INDONESIA ({len(contexts)} SOAL) ===")
     installed = {m.model for m in ollama.list().models}
     print("Model terpasang di Ollama:", sorted(installed))
 
@@ -211,13 +141,12 @@ def run_five_llms(contexts: list[dict]) -> list[dict]:
         if model not in installed:
             raise RuntimeError(f"Model {model} belum terpasang di Ollama. Terpasang: {sorted(installed)}")
         print(f"\n-> Memuat & menguji {model} ({spec['lab']}, {spec['params']}) ...")
-        # Warm-up singkat agar waktu load dari disk tidak masuk ke latensi per soal
         ollama.chat(
             model=model,
-            messages=[{"role": "user", "content": "Reply with OK."}],
-            options={"num_predict": 5, "num_ctx": 512, "temperature": 0.0},
+            messages=[{"role": "user", "content": "Jawab dengan kata: Siap."}],
+            options={"num_predict": 6, "num_ctx": 512, "temperature": 0.0},
         )
-        t_model_start = time.perf_counter()
+        t_start = time.perf_counter()
         for idx, ctx in enumerate(contexts, 1):
             t0 = time.perf_counter()
             resp = ollama.chat(
@@ -228,9 +157,9 @@ def run_five_llms(contexts: list[dict]) -> list[dict]:
                 ],
                 options=LLM_OPTIONS,
             )
-            latency_s = time.perf_counter() - t0
-            answer = strip_thinking(resp["message"]["content"])
-            valid, invalid = check_citations(answer, ctx["source_ids"])
+            lat = time.perf_counter() - t0
+            ans = strip_thinking(resp["message"]["content"])
+            valid, invalid = check_citations(ans, ctx["source_ids"])
             records.append({
                 "model": model,
                 "display_name": spec["display_name"],
@@ -241,118 +170,55 @@ def run_five_llms(contexts: list[dict]) -> list[dict]:
                 "gt_doc_id": ctx["gt_doc_id"],
                 "gt_judul": ctx["gt_judul"],
                 "gt_in_context": ctx["gt_in_context"],
-                "answer": answer,
-                "word_count": len(answer.split()),
-                "latency_s": round(latency_s, 3),
+                "answer": ans,
+                "word_count": len(ans.split()),
+                "latency_s": round(lat, 3),
                 "valid_citations": ", ".join(valid),
                 "invalid_citations": ", ".join(invalid),
                 "n_valid": len(valid),
                 "n_invalid": len(invalid),
                 "ctx_idx": idx - 1,
             })
-            print(f"   [{idx:02d}/25] {ctx['query_id']} | {latency_s:5.2f}s | valid={len(valid)} invalid={len(invalid)} | {len(answer.split())} kata")
-        print(f"   Selesai {model} dalam {time.perf_counter() - t_model_start:.1f}s")
+            if idx % 10 == 0 or idx == len(contexts):
+                print(
+                    f"   [{idx:02d}/{len(contexts)}] {ctx['query_id']} | {lat:5.2f}s | "
+                    f"valid={len(valid)} invalid={len(invalid)} | {len(ans.split())} kata"
+                )
+        print(f"   Selesai {model} dalam {time.perf_counter() - t_start:.1f}s")
         unload_model(model)
     return records
 
 
-def compute_metrics_and_save(contexts: list[dict], records: list[dict]) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
-    """Hitung metrik semantik, sitasi, ROUGE-L, Composite Score, grafik, dan selected_models.json."""
-    print("\n=== [4/4] MENGHITUNG METRIK OBJEKTIF & MEMILIH MODEL TERBAIK ===")
-    ctx_texts = [c["context_text"] for c in contexts]
-    gt_texts = [c["gt_answer"] for c in contexts]
-    ans_texts = [r["answer"] if r["answer"].strip() else "(empty)" for r in records]
-
-    print("Menghitung vektor embedding nomic-embed-text-v2-moe untuk evaluasi semantik...")
-    ctx_vecs = embed(ctx_texts, "search_document: ", batch_size=16)
-    gt_vecs = embed(gt_texts, "search_document: ", batch_size=16)
-    ans_vecs = embed(ans_texts, "search_document: ", batch_size=16)
-    unload_model("nomic-embed-text-v2-moe")
-
-    scorer = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=True)
-
-    for i, rec in enumerate(records):
-        ci = rec.pop("ctx_idx")
-        gt_ans = contexts[ci]["gt_answer"]
-        answer = rec["answer"]
-
-        n_valid = rec["n_valid"]
-        n_invalid = rec["n_invalid"]
-        if n_valid + n_invalid > 0:
-            cit_prec = n_valid / (n_valid + n_invalid)
-        else:
-            cit_prec = 1.0 if REFUSAL_PATTERN.search(answer) else 0.0
-
-        cit_rate = 1.0 if n_valid >= 1 else 0.0
-        ctx_faith = float(np.clip(np.dot(ans_vecs[i], ctx_vecs[ci]), 0.0, 1.0))
-        ans_sim = float(np.clip(np.dot(ans_vecs[i], gt_vecs[ci]), 0.0, 1.0))
-        rouge_l = float(scorer.score(gt_ans, answer)["rougeL"].fmeasure) if answer.strip() else 0.0
-        composite = (
-            0.30 * cit_prec
-            + 0.25 * ans_sim
-            + 0.20 * ctx_faith
-            + 0.15 * rouge_l
-            + 0.10 * cit_rate
+def describe_llm(row: pd.Series, rank: int, best_row: pd.Series) -> str:
+    cit_pct = row["citation_precision"] * 100
+    hal = row["hallucinated_citations"]
+    lat = row["latency_s"]
+    if rank == 1:
+        return (
+            f"Peringkat #1 dengan Composite Score tertinggi ({row['composite_score']:.3f}): "
+            f"presisi sitasi {cit_pct:.1f}% (halusinasi rata-rata {hal:.2f}/soal), "
+            f"keselarasan jawaban {row['answer_similarity']:.3f}, dan latensi {lat:.1f} dtk/soal."
         )
-        rec["citation_precision"] = round(cit_prec, 4)
-        rec["citation_rate"] = round(cit_rate, 4)
-        rec["hallucinated_citations"] = n_invalid
-        rec["context_faithfulness"] = round(ctx_faith, 4)
-        rec["answer_similarity"] = round(ans_sim, 4)
-        rec["rouge_l_f1"] = round(rouge_l, 4)
-        rec["composite_score"] = round(composite, 4)
-
-    detail_df = pd.DataFrame(records)
-    detail_path = OUTPUTS_DIR / "eval_llm_detail.csv"
-    detail_df.to_csv(detail_path, index=False)
-
-    agg_cols = [
-        "composite_score",
-        "citation_precision",
-        "citation_rate",
-        "hallucinated_citations",
-        "context_faithfulness",
-        "answer_similarity",
-        "rouge_l_f1",
-        "latency_s",
-        "word_count",
-    ]
-    summary_df = (
-        detail_df.groupby(["model", "display_name", "lab", "params"], sort=False)[agg_cols]
-        .mean()
-        .reset_index()
-        .sort_values(
-            by=["composite_score", "citation_precision", "answer_similarity", "latency_s"],
-            ascending=[False, False, False, True],
-        )
-        .reset_index(drop=True)
+    diff = best_row["composite_score"] - row["composite_score"]
+    return (
+        f"Selisih -{diff:.3f} di bawah pemenang. Presisi sitasi {cit_pct:.1f}% "
+        f"(halusinasi {hal:.2f}/soal), faithfulness {row['context_faithfulness']:.3f}, "
+        f"latensi rata-rata {lat:.1f} dtk/soal."
     )
-    summary_path = OUTPUTS_DIR / "eval_llm_metode.csv"
-    summary_df.round(4).to_csv(summary_path, index=False)
-    print("\nRingkasan Benchmark 5 Model LLM:")
-    print(summary_df.round(4).to_string(index=False))
-
-    plot_llm_benchmark(summary_df, OUTPUTS_DIR / "eval_llm_metode.png")
-    selected = build_selected_models_json(summary_df)
-    selected_path = OUTPUTS_DIR / "selected_models.json"
-    selected_path.write_text(json.dumps(selected, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\nTersimpan:\n- {detail_path}\n- {summary_path}\n- {OUTPUTS_DIR / 'eval_llm_metode.png'}\n- {selected_path}")
-    return detail_df, summary_df, selected
 
 
-def plot_llm_benchmark(summary_df: pd.DataFrame, out_path: Path) -> None:
-    """Buat grafik komparatif 5 model LLM."""
-    plt.rcParams["axes.edgecolor"] = "#333333"
+def plot_llm_benchmark(summary_df: pd.DataFrame, out_path: Path, n_q: int) -> None:
+    plt.rcParams.update({"font.size": 9.5, "axes.edgecolor": "#cbd5e1"})
     fig, axes = plt.subplots(1, 2, figsize=(13.5, 5.2), gridspec_kw={"width_ratios": [1.5, 1.0]})
 
     models = summary_df["model"].tolist()
     x = np.arange(len(models))
     w = 0.19
     metrics_cfg = [
-        ("composite_score", "Composite Score", "#C8A96E"),
-        ("citation_precision", "Citation Precision", "#4F8A8B"),
-        ("answer_similarity", "Answer Similarity", "#7C9D96"),
-        ("context_faithfulness", "Context Faithfulness", "#94A3B8"),
+        ("composite_score", "Composite Score", "#0f766e"),
+        ("citation_precision", "Presisi Sitasi", "#ca8a04"),
+        ("answer_similarity", "Keselarasan Jawaban", "#0284c7"),
+        ("context_faithfulness", "Context Faithfulness", "#64748b"),
     ]
     ax1 = axes[0]
     for idx, (col, label, color) in enumerate(metrics_cfg):
@@ -362,88 +228,75 @@ def plot_llm_benchmark(summary_df: pd.DataFrame, out_path: Path) -> None:
             h = b.get_height()
             ax1.text(b.get_x() + b.get_width() / 2, h + 0.012, f"{h:.2f}", ha="center", va="bottom", fontsize=7.5)
     ax1.set_xticks(x)
-    ax1.set_xticklabels(models, rotation=15, ha="right", fontsize=9)
-    ax1.set_ylim(0, 1.12)
-    ax1.set_title("Perbandingan Skor Kualitas 5 Model LLM (25 Soal Parafrase)", fontsize=11, fontweight="bold", pad=10)
+    ax1.set_xticklabels(models, rotation=14, ha="right", fontsize=9)
+    ax1.set_ylim(0, 1.15)
+    ax1.set_title(f"Perbandingan 5 Model LLM Lokal pada {n_q} Soal Parafrase Indonesia", fontweight="bold", pad=10)
     ax1.grid(axis="y", alpha=0.25)
     ax1.spines[["top", "right"]].set_visible(False)
     ax1.legend(loc="upper right", fontsize=8, frameon=False)
 
     ax2 = axes[1]
     y = np.arange(len(models))
-    colors = ["#C8A96E" if i == 0 else "#64748B" for i in range(len(models))]
+    colors = ["#0f766e" if i == 0 else "#64748b" for i in range(len(models))]
     bars2 = ax2.barh(y, summary_df["composite_score"], color=colors, height=0.55)
     ax2.set_yticks(y)
     ax2.set_yticklabels([f"{r['display_name']}\n({r['lab']})" for _, r in summary_df.iterrows()], fontsize=8.5)
     ax2.invert_yaxis()
-    ax2.set_xlim(0, 1.05)
-    ax2.set_title("Peringkat Composite Score & Rata-rata Latensi", fontsize=11, fontweight="bold", pad=10)
+    ax2.set_xlim(0, 1.08)
+    ax2.set_title("Peringkat Composite Score & Rata-rata Latensi", fontweight="bold", pad=10)
     ax2.grid(axis="x", alpha=0.25)
     ax2.spines[["top", "right"]].set_visible(False)
-    for b, (_, row) in zip(bars2, summary_df.iterrows()):
+    for idx_b, (b, (_, row)) in enumerate(zip(bars2, summary_df.iterrows())):
         w_val = b.get_width()
         ax2.text(
             w_val + 0.015,
             b.get_y() + b.get_height() / 2,
-            f"{w_val:.3f}  ({row['latency_s']:.1f}s/soal)",
+            f"{w_val:.3f} ({row['latency_s']:.1f}s)",
             va="center",
             fontsize=8.5,
-            fontweight="bold" if row.name == 0 else "normal",
+            fontweight="bold" if idx_b == 0 else "normal",
         )
 
     plt.tight_layout()
-    plt.savefig(out_path, dpi=160)
+    plt.savefig(out_path, dpi=300, bbox_inches="tight")
     plt.close(fig)
 
 
-def describe_llm(row: pd.Series, rank: int, best_row: pd.Series) -> str:
-    """Buat deskripsi ringkas faktual berbahasa Indonesia berdasarkan metrik riil."""
-    cit_pct = row["citation_precision"] * 100
-    hal = row["hallucinated_citations"]
-    lat = row["latency_s"]
-    if rank == 1:
-        return (
-            f"Peringkat #1 dengan Composite Score tertinggi ({row['composite_score']:.3f}): "
-            f"validitas sitasi {cit_pct:.1f}% (halusinasi rata-rata {hal:.2f}/soal), "
-            f"keselarasan jawaban {row['answer_similarity']:.3f}, dan latensi {lat:.1f} dtk/soal."
-        )
-    diff = best_row["composite_score"] - row["composite_score"]
-    return (
-        f"Selisih -{diff:.3f} di bawah pemenang. Validitas sitasi {cit_pct:.1f}% "
-        f"(halusinasi {hal:.2f}/soal), faithfulness {row['context_faithfulness']:.3f}, "
-        f"latensi rata-rata {lat:.1f} dtk/soal."
-    )
-
-
 def build_selected_models_json(summary_df: pd.DataFrame) -> dict:
-    """Gabungkan hasil benchmark 5 retriever (dari eval_retrieval_metode.csv) & 5 LLM."""
     ret_df = pd.read_csv(OUTPUTS_DIR / "eval_retrieval_metode.csv")
-    ret_lookup = {(r["tugas"], r["metode"]): r for _, r in ret_df.iterrows()}
+    ab_df = pd.read_csv(OUTPUTS_DIR / "eval_improving_ablation.csv")
+    data_stats = json.loads((OUTPUTS_DIR / "data_collection_stats.json").read_text(encoding="utf-8"))
 
     retrieval_benchmarks = []
-    for method in ["dense", "rerank", "hybrid", "bm25", "tfidf"]:
-        asli = ret_lookup[("pertanyaan (asli)", method)]
-        para = ret_lookup[("pertanyaan (parafrase)", method)]
-        ayat = ret_lookup[("ayat", method)]
-        had_all = ret_lookup[("hadis (semua)", method)]
-        had_ver = ret_lookup[("hadis (terverifikasi)", method)]
-        p5, r5 = float(para["P@5"]), float(para["R@5"])
-        f1_5 = round((2 * p5 * r5 / (p5 + r5)) if (p5 + r5) else 0.0, 3)
-        meta = RETRIEVER_META[method]
+    for _, r in ret_df.iterrows():
+        m = str(r["method"])
+        lbl, cat, note = METHOD_LABELS_NOTES.get(m, (str(r["label"]), str(r["kategori"]), ""))
         retrieval_benchmarks.append({
-            "method": method,
-            "label": meta["label"],
-            "type": meta["type"],
-            "mrr_asli": round(float(asli["MRR"]), 4),
-            "mrr_parafrase": round(float(para["MRR"]), 4),
-            "hit5_parafrase": round(float(para["Hit@5"]), 4),
-            "f1_parafrase": f1_5,
-            "mrr_ayat": round(float(ayat["MRR"]), 4),
-            "mrr_hadith_all": round(float(had_all["MRR"]), 4),
-            "mrr_hadith_verified": round(float(had_ver["MRR"]), 4),
-            "ms_total_parafrase": round(float(para["ms_total"]), 1),
-            "is_best": method == "dense",
-            "notes": meta["notes"],
+            "method": m,
+            "label": lbl,
+            "kategori": cat,
+            "islamqa_asli_mrr10": round(float(r["islamqa_asli_mrr10"]), 4),
+            "islamqa_para_mrr10": round(float(r["islamqa_para_mrr10"]), 4),
+            "islamqa_all_mrr10": round(float(r["islamqa_all_mrr10"]), 4),
+            "quran_mrr10": round(float(r["quran_mrr10"]), 4),
+            "hadith_mrr10": round(float(r["hadith_mrr10"]), 4),
+            "macro_mrr10": round(float(r["macro_mrr10"]), 4),
+            "macro_ndcg10": round(float(r["macro_ndcg10"]), 4),
+            "macro_r10": round(float(r["macro_r10"]), 4),
+            "macro_composite": round(float(r["macro_composite"]), 4),
+            "avg_latency_ms": round(float(r["avg_latency_ms"]), 1),
+            "is_best": m == BEST_RETRIEVER_KEY,
+            "notes": note,
+        })
+
+    improving_ablation = []
+    for _, r in ab_df.iterrows():
+        improving_ablation.append({
+            "config": str(r["config"]),
+            "macro_mrr10": round(float(r["macro_mrr10"]), 4),
+            "macro_ndcg10": round(float(r["macro_ndcg10"]), 4),
+            "macro_recall10": round(float(r["macro_recall10"]), 4),
+            "macro_composite": round(float(r["macro_composite"]), 4),
         })
 
     best_llm_row = summary_df.iloc[0]
@@ -471,37 +324,107 @@ def build_selected_models_json(summary_df: pd.DataFrame) -> dict:
 
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "best_retriever": "dense",
-        "best_retriever_label": "Dense (nomic-embed-text-v2-moe)",
+        "best_retriever": BEST_RETRIEVER_KEY,
+        "best_retriever_label": "Nomic-Embed-v2-MoE (768-dim Dense)",
         "best_retriever_reason": (
-            "Unggul di soal asli (MRR 1.000), soal parafrase (MRR 0.525, F1@5 0.213 — hampir 2x BM25), "
-            "dan pencarian ayat Al-Qur'an (MRR 0.141), serta ~17x lebih cepat dari Rerank (94.7 ms vs 1616.7 ms)."
+            "Peringkat #1 dari 12 metode retrieval pada 3 dataset Bahasa Indonesia (Macro Composite 0.3543, "
+            "MRR@10 Asli 1.000, MRR@10 Al-Qur'an tertinggi 0.2007, dan latensi ringan 35.3 ms/query)."
         ),
         "best_llm": str(best_llm_row["model"]),
         "best_llm_label": str(best_llm_row["display_name"]),
         "best_llm_lab": str(best_llm_row["lab"]),
         "best_llm_reason": (
-            f"Meraih Composite Score tertinggi ({best_llm_row['composite_score']:.3f}) dari 5 LLM pada 25 soal uji parafrase, "
-            f"dengan validitas sitasi {best_llm_row['citation_precision']*100:.1f}%, "
-            f"keselarasan jawaban {best_llm_row['answer_similarity']:.3f}, dan rata-rata latensi {best_llm_row['latency_s']:.1f} detik/soal."
+            f"Meraih Composite Score tertinggi ({best_llm_row['composite_score']:.4f}) dari 5 LLM pada "
+            f"30 soal parafrase Bahasa Indonesia, dengan presisi sitasi {best_llm_row['citation_precision']*100:.1f}%, "
+            f"keselarasan jawaban {best_llm_row['answer_similarity']:.3f}, dan latensi {best_llm_row['latency_s']:.1f} dtk/soal."
         ),
         "corpus_stats": {
-            "total": 48711,
-            "islamqa": 15750,
-            "quran": 6236,
-            "hadith": 26725,
+            "total": int(data_stats["summary"]["total_clean_documents"]),
+            "islamqa": int(data_stats["summary"]["islamqa_clean"]),
+            "quran": int(data_stats["summary"]["quran_clean"]),
+            "hadith": int(data_stats["summary"]["hadith_clean"]),
             "categories": 11,
             "hadith_books": 5,
+            "category_distribution": data_stats["islamqa"]["category_distribution"],
+            "book_breakdown": data_stats["hadith"]["book_breakdown"],
         },
         "retrieval_benchmarks": retrieval_benchmarks,
+        "improving_ablation": improving_ablation,
         "llm_benchmarks": llm_benchmarks,
     }
 
 
-def main():
+def compute_metrics_and_save(contexts: list[dict], records: list[dict]) -> pd.DataFrame:
+    print("\n=== [3/3] MENGHITUNG METRIK OBJEKTIF & MEMILIH LLM TERBAIK ===")
+    ctx_texts = [c["context_text"] for c in contexts]
+    gt_texts = [c["gt_answer"] for c in contexts]
+    ans_texts = [r["answer"] if r["answer"].strip() else "(kosong)" for r in records]
+
+    print("Menghitung vektor embedding nomic-embed-text-v2-moe untuk faithfulness & keselarasan jawaban...")
+    ctx_vecs = embed_texts_nomic(ctx_texts)
+    gt_vecs = embed_texts_nomic(gt_texts)
+    ans_vecs = embed_texts_nomic(ans_texts)
+
+    scorer = rouge_scorer.RougeScorer(["rougeL"], use_stemmer=False)
+
+    for i, rec in enumerate(records):
+        ci = rec.pop("ctx_idx")
+        gt_ans = contexts[ci]["gt_answer"]
+        answer = rec["answer"]
+        n_valid = rec["n_valid"]
+        n_invalid = rec["n_invalid"]
+        if n_valid + n_invalid > 0:
+            cit_prec = n_valid / (n_valid + n_invalid)
+        else:
+            cit_prec = 1.0 if REFUSAL_PATTERN_ID.search(answer) else 0.0
+        cit_rate = 1.0 if n_valid >= 1 else 0.0
+        ctx_faith = float(np.clip(np.dot(ans_vecs[i], ctx_vecs[ci]), 0.0, 1.0))
+        ans_sim = float(np.clip(np.dot(ans_vecs[i], gt_vecs[ci]), 0.0, 1.0))
+        rouge_l = float(scorer.score(gt_ans, answer)["rougeL"].fmeasure) if answer.strip() else 0.0
+        composite = 0.30 * cit_prec + 0.25 * ans_sim + 0.20 * ctx_faith + 0.15 * rouge_l + 0.10 * cit_rate
+        rec["citation_precision"] = round(cit_prec, 4)
+        rec["citation_rate"] = round(cit_rate, 4)
+        rec["hallucinated_citations"] = n_invalid
+        rec["context_faithfulness"] = round(ctx_faith, 4)
+        rec["answer_similarity"] = round(ans_sim, 4)
+        rec["rouge_l_f1"] = round(rouge_l, 4)
+        rec["composite_score"] = round(composite, 4)
+
+    detail_df = pd.DataFrame(records)
+    detail_df.to_csv(OUTPUTS_DIR / "eval_llm_detail.csv", index=False, encoding="utf-8")
+
+    agg_cols = [
+        "composite_score", "citation_precision", "citation_rate", "hallucinated_citations",
+        "context_faithfulness", "answer_similarity", "rouge_l_f1", "latency_s", "word_count",
+    ]
+    summary_df = (
+        detail_df.groupby(["model", "display_name", "lab", "params"], sort=False)[agg_cols]
+        .mean()
+        .reset_index()
+        .sort_values(
+            by=["composite_score", "citation_precision", "answer_similarity", "latency_s"],
+            ascending=[False, False, False, True],
+        )
+        .reset_index(drop=True)
+    )
+    summary_df.round(4).to_csv(OUTPUTS_DIR / "eval_llm_metode.csv", index=False, encoding="utf-8")
+    assert not summary_df.isna().any().any() and not detail_df.isna().any().any()
+
+    print("\nRingkasan Benchmark 5 Model LLM (Bahasa Indonesia):")
+    print(summary_df.round(4).to_string(index=False))
+
+    plot_llm_benchmark(summary_df, OUTPUTS_DIR / "eval_llm_metode.png", len(contexts))
+    selected = build_selected_models_json(summary_df)
+    (OUTPUTS_DIR / "selected_models.json").write_text(
+        json.dumps(selected, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+    print(f"\nPemenang LLM: {selected['best_llm']} ({selected['best_llm_label']})")
+    return summary_df
+
+
+def main() -> None:
     corpora = load_corpora()
     qrels_q = pd.read_csv(DATA_DIR / "qrels_question.csv", dtype=str)
-    verify_five_retrievers(corpora, qrels_q)
     contexts = build_paraphrase_contexts(corpora, qrels_q)
     records = run_five_llms(contexts)
     compute_metrics_and_save(contexts, records)

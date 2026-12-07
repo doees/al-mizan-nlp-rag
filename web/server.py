@@ -1,4 +1,4 @@
-"""Server FastAPI untuk AL-MIZAN: Islamic Knowledge & Scripture RAG."""
+"""Server FastAPI untuk AL-MIZAN v2: Platform Information Retrieval & RAG Pengetahuan Islami (100% Bahasa Indonesia)."""
 
 from __future__ import annotations
 
@@ -13,109 +13,47 @@ from pathlib import Path
 from typing import Any
 
 import pandas as pd
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from islamqa_rag.config import BEST_RETRIEVER, DEFAULT_LLM, OUTPUTS_DIR
 from islamqa_rag.data import load_corpora
+from islamqa_rag.evaluation import GroundTruth, metrics as ir_metrics
 from islamqa_rag.generator import (
     check_citations,
     detect_language,
     generate_web_answer,
     normalize_id,
     strip_thinking,
-    translate_qa_to_indonesian,
-    translate_query_for_search,
 )
-from islamqa_rag.pipeline import IslamQAChatbot
+from islamqa_rag.pipeline import IslamQAChatbot, METHODS
 
 WEB_DIR = Path(__file__).resolve().parent
 STATIC_DIR = WEB_DIR / "static"
 SELECTED_MODELS_PATH = OUTPUTS_DIR / "selected_models.json"
-EVAL_RETRIEVAL_PATH = OUTPUTS_DIR / "eval_retrieval_metode.csv"
-CACHE_MAX_ENTRIES = 200
+STATS_PATH = OUTPUTS_DIR / "data_collection_stats.json"
+CACHE_MAX_ENTRIES = 250
 
 BOOKS: dict[str, str] = {
     "bukhari": "Sahih al-Bukhari",
-    "tirmidhi": "Jami' at-Tirmidhi",
-    "abudawud": "Sunan Abu Dawud",
     "nasai": "Sunan an-Nasa'i",
-    "ibnmajah": "Sunan Ibn Majah",
+    "abudawud": "Sunan Abu Dawud",
+    "ibnmajah": "Sunan Ibnu Majah",
+    "tirmidhi": "Jami' at-Tirmidzi",
 }
 
-RETRIEVER_META: dict[str, dict[str, str]] = {
-    "tfidf": {
-        "label": "TF-IDF (Leksikal)",
-        "type": "Leksikal (Sparse)",
-        "notes": "Paling sederhana dan sangat cepat, namun lemah saat kata pertanyaan berbeda dari dokumen (parafrase).",
-    },
-    "bm25": {
-        "label": "BM25 Okapi (Leksikal)",
-        "type": "Leksikal (Sparse)",
-        "notes": "Normalisasi panjang dokumen lebih baik dari TF-IDF, tetap bergantung pada kecocokan kata persis.",
-    },
-    "dense": {
-        "label": "Dense (nomic-embed-text-v2-moe)",
-        "type": "Semantik (Vektor 768-dim)",
-        "notes": "Peringkat #1 keseluruhan: menangkap makna & sinonim dengan MRR Parafrase tertinggi (0.525) dan latensi ringan (~95 ms).",
-    },
-    "hybrid": {
-        "label": "Hybrid (BM25 + Dense, RRF k=60)",
-        "type": "Gabungan (RRF)",
-        "notes": "Sedikit unggul pada hadis (MRR 0.073), namun bobot RRF setara membuat BM25 yang lemah menurunkan peringkat Dense di parafrase.",
-    },
-    "rerank": {
-        "label": "Rerank (Hybrid + Cross-Encoder MiniLM)",
-        "type": "Dua Tahap (Cross-Encoder)",
-        "notes": "Memperbaiki Hybrid, tetapi tidak melampaui Dense karena kandidat awal dari Hybrid & biaya waktu CPU ~17x lebih lambat.",
-    },
-}
+CURATED_DAILY_VERSES = ["41:33", "2:286", "94:5", "13:28", "3:159", "2:153", "49:13", "16:90"]
+CURATED_DAILY_HADITHS = ["bukhari:1", "bukhari:6018", "bukhari:13", "bukhari:6116", "bukhari:52", "tirmidhi:1987"]
 
-LLM_LABELS: dict[str, tuple[str, str]] = {
-    "llama3.2:3b": ("Llama 3.2 3B Instruct", "Meta AI"),
-    "qwen2.5:3b": ("Qwen 2.5 3B Instruct", "Alibaba Cloud"),
-    "gemma3:4b": ("Gemma 3 4B Instruct", "Google DeepMind"),
-    "phi3.5:3.8b": ("Phi-3.5 Mini 3.8B Instruct", "Microsoft"),
-    "granite3.3:2b": ("Granite 3.3 2B Instruct", "IBM Research"),
-}
-
-DEFAULT_CORPUS_STATS: dict[str, int] = {
-    "total": 48711,
-    "islamqa": 15750,
-    "quran": 6236,
-    "hadith": 26725,
-    "categories": 11,
-    "hadith_books": 5,
-}
-
-FRIENDLY_SUGGESTIONS: list[dict[str, str]] = [
-    {
-        "query": "Bagaimana hukum bunga bank dan riba?",
-        "lang": "id",
-        "category": "Muamalah",
-    },
-    {
-        "query": "Bolehkah ghibah sesuai fakta?",
-        "lang": "id",
-        "category": "Akhlak",
-    },
-    {
-        "query": "Cara berbakti kepada orang tua dalam Islam",
-        "lang": "id",
-        "category": "Keluarga",
-    },
-    {
-        "query": "What does envy mean in Islam?",
-        "lang": "en",
-        "category": "Heart & Soul",
-    },
-    {
-        "query": "What rewards does Islam promise for patience during hardship?",
-        "lang": "en",
-        "category": "Character",
-    },
+POPULAR_SUGGESTIONS: list[dict[str, str]] = [
+    {"label": "Bunga Bank & Riba", "query": "Bagaimana hukum bunga bank dan riba dalam Islam?", "kategori": "Fiqih"},
+    {"label": "Shalat Saat Safar", "query": "Keringanan menggabung waktu shalat ketika sedang bepergian jauh", "kategori": "Ibadah"},
+    {"label": "Zakat Mal vs Sedekah", "query": "Ketika bulan suci tiba, manakah sedekah yang lebih afdal antara menunaikan kewajiban harta atau berbagi santapan untuk kaum duafa?", "kategori": "Fiqih"},
+    {"label": "Syarat Taubat Nasuha", "query": "Apa saja rukun agar permohonan ampun kepada Sang Pencipta diterima?", "kategori": "Akhlak"},
+    {"label": "Hak Suami Istri", "query": "Apa saja kewajiban timbal balik antara pasangan pria dan wanita dalam rumah tangga?", "kategori": "Keluarga"},
+    {"label": "Menjaga Puasa", "query": "Tips memelihara kesempurnaan dan pahala saum saat berada di lingkungan penuh godaan?", "kategori": "Ibadah"},
 ]
 
 
@@ -129,12 +67,7 @@ class SearchRequest(BaseModel):
 class RagStreamRequest(BaseModel):
     query: str = Field(..., min_length=1, max_length=1000)
     lang: str | None = None
-    translated_query: str | None = None
     cache_key: str | None = None
-
-
-class TranslateQARequest(BaseModel):
-    doc_id: str = Field(..., min_length=1, max_length=64)
 
 
 def _is_missing(value: Any) -> bool:
@@ -154,9 +87,7 @@ def _clean_str(value: Any, default: str = "") -> str:
     if _is_missing(value):
         return default
     text = str(value).strip()
-    if text.lower() in {"nan", "none", "null"}:
-        return default
-    return text
+    return default if text.lower() in {"nan", "none", "null"} else text
 
 
 def _clean_int(value: Any, default: int = 0) -> int:
@@ -197,7 +128,7 @@ def _relevance_meta(score: float) -> tuple[float, str]:
     pct = round(max(0.0, min(1.0, score)) * 100.0, 1)
     if pct >= 65.0:
         label = "Sangat Relevan"
-    elif pct >= 45.0:
+    elif pct >= 48.0:
         label = "Relevan"
     else:
         label = "Terkait"
@@ -214,8 +145,9 @@ def _format_quran_item(row: dict[str, Any]) -> dict[str, Any]:
         "surah": _clean_int(row.get("surah")),
         "ayah": _clean_int(row.get("ayah")),
         "surah_name": _clean_str(row.get("surah_name")),
+        "revelation_type": _clean_str(row.get("revelation_type")),
+        "juz": _clean_int(row.get("juz")),
         "text_ar": _clean_str(row.get("text_ar")),
-        "text_en": _clean_str(row.get("text_en")),
         "text_id": _clean_str(row.get("text_id")),
         "score": score,
         "similarity_pct": pct,
@@ -238,7 +170,6 @@ def _format_hadith_item(row: dict[str, Any]) -> dict[str, Any]:
         "number": _clean_int(row.get("number")),
         "grade": grade,
         "text_ar": _clean_str(row.get("text_ar")),
-        "text_en": _clean_str(row.get("text_en")),
         "text_id": _clean_str(row.get("text_id")),
         "score": score,
         "similarity_pct": pct,
@@ -265,99 +196,70 @@ def _format_question_item(row: dict[str, Any]) -> dict[str, Any]:
     }
 
 
-def _read_retrieval_benchmarks_from_csv() -> list[dict[str, Any]]:
-    if not EVAL_RETRIEVAL_PATH.exists():
-        return []
-    df = pd.read_csv(EVAL_RETRIEVAL_PATH)
-    lookup = {(str(r["tugas"]), str(r["metode"])): r for _, r in df.iterrows()}
-    rows: list[dict[str, Any]] = []
-    for method in ["dense", "rerank", "hybrid", "bm25", "tfidf"]:
-        key_para = ("pertanyaan (parafrase)", method)
-        key_asli = ("pertanyaan (asli)", method)
-        key_ayat = ("ayat", method)
-        key_had_all = ("hadis (semua)", method)
-        key_had_ver = ("hadis (terverifikasi)", method)
-        if key_para not in lookup or key_asli not in lookup:
-            continue
-        asli = lookup[key_asli]
-        para = lookup[key_para]
-        ayat = lookup.get(key_ayat, para)
-        had_all = lookup.get(key_had_all, para)
-        had_ver = lookup.get(key_had_ver, para)
-        p5 = _clean_float(para.get("P@5"))
-        r5 = _clean_float(para.get("R@5"))
-        f1_5 = round((2 * p5 * r5 / (p5 + r5)) if (p5 + r5) else 0.0, 3)
-        meta = RETRIEVER_META[method]
-        rows.append({
-            "method": method,
-            "label": meta["label"],
-            "type": meta["type"],
-            "mrr_asli": round(_clean_float(asli.get("MRR")), 4),
-            "mrr_parafrase": round(_clean_float(para.get("MRR")), 4),
-            "hit5_parafrase": round(_clean_float(para.get("Hit@5")), 4),
-            "f1_parafrase": f1_5,
-            "mrr_ayat": round(_clean_float(ayat.get("MRR")), 4),
-            "mrr_hadith_all": round(_clean_float(had_all.get("MRR")), 4),
-            "mrr_hadith_verified": round(_clean_float(had_ver.get("MRR")), 4),
-            "ms_total_parafrase": round(_clean_float(para.get("ms_total")), 1),
-            "is_best": method == BEST_RETRIEVER,
-            "notes": meta["notes"],
-        })
-    return rows
-
-
 def load_model_metadata(corpora: dict[str, pd.DataFrame] | None = None) -> dict[str, Any]:
-    """Membaca ulang outputs/selected_models.json secara dinamis atau fallback ke CSV + default."""
-    corpus_stats = dict(DEFAULT_CORPUS_STATS)
+    stats_fallback = {}
+    if STATS_PATH.exists():
+        try:
+            stats_fallback = json.loads(STATS_PATH.read_text(encoding="utf-8"))
+        except Exception:
+            stats_fallback = {}
+
     if corpora:
-        corpus_stats["islamqa"] = len(corpora["islamqa"])
-        corpus_stats["quran"] = len(corpora["quran"])
-        corpus_stats["hadith"] = len(corpora["hadith"])
-        corpus_stats["total"] = corpus_stats["islamqa"] + corpus_stats["quran"] + corpus_stats["hadith"]
+        cat_counts = corpora["islamqa"]["kategori"].value_counts().to_dict()
+        corpus_stats = {
+            "total": int(sum(len(df) for df in corpora.values())),
+            "islamqa": int(len(corpora["islamqa"])),
+            "quran": int(len(corpora["quran"])),
+            "hadith": int(len(corpora["hadith"])),
+            "categories": 11,
+            "hadith_books": 5,
+            "category_distribution": {str(k): int(v) for k, v in cat_counts.items()},
+            "book_breakdown": stats_fallback.get("hadith", {}).get("book_breakdown", []),
+        }
+    else:
+        summary = stats_fallback.get("summary", {})
+        corpus_stats = {
+            "total": int(summary.get("total_clean_documents", 36525)),
+            "islamqa": int(summary.get("islamqa_clean", 5968)),
+            "quran": int(summary.get("quran_clean", 6236)),
+            "hadith": int(summary.get("hadith_clean", 24321)),
+            "categories": 11,
+            "hadith_books": 5,
+            "category_distribution": stats_fallback.get("islamqa", {}).get("category_distribution", {}),
+            "book_breakdown": stats_fallback.get("hadith", {}).get("book_breakdown", []),
+        }
 
     if SELECTED_MODELS_PATH.exists():
         try:
             data = json.loads(SELECTED_MODELS_PATH.read_text(encoding="utf-8"))
             if isinstance(data, dict):
                 data.setdefault("best_retriever", BEST_RETRIEVER)
-                data.setdefault("best_retriever_label", RETRIEVER_META.get(BEST_RETRIEVER, {}).get("label", BEST_RETRIEVER))
                 data.setdefault("best_llm", DEFAULT_LLM)
-                llm_label, llm_lab = LLM_LABELS.get(data["best_llm"], (data["best_llm"], "Ollama Local"))
-                data.setdefault("best_llm_label", llm_label)
-                data.setdefault("best_llm_lab", llm_lab)
-                data.setdefault("corpus_stats", corpus_stats)
-                data.setdefault("retrieval_benchmarks", _read_retrieval_benchmarks_from_csv())
-                llm_list = data.get("llm_benchmarks") or []
-                data["llm_benchmark_ready"] = len(llm_list) > 0
+                data["corpus_stats"] = {**corpus_stats, **(data.get("corpus_stats") or {})}
+                data["llm_benchmark_ready"] = bool(data.get("llm_benchmarks"))
                 return data
         except (OSError, json.JSONDecodeError):
             pass
 
-    default_label, default_lab = LLM_LABELS.get(DEFAULT_LLM, (DEFAULT_LLM, "Meta AI"))
     return {
         "generated_at": None,
         "best_retriever": BEST_RETRIEVER,
-        "best_retriever_label": RETRIEVER_META[BEST_RETRIEVER]["label"],
-        "best_retriever_reason": (
-            "Unggul di soal asli (MRR 1.000), soal parafrase (MRR 0.525, F1@5 0.213 — hampir 2x BM25), "
-            "dan pencarian ayat Al-Qur'an (MRR 0.141), serta ~17x lebih cepat dari Rerank (94.7 ms vs 1616.7 ms)."
-        ),
+        "best_retriever_label": "Nomic-Embed-v2-MoE (768-dim Dense)",
+        "best_retriever_reason": "Peringkat #1 dari 12 metode retrieval pada 3 dataset Bahasa Indonesia.",
         "best_llm": DEFAULT_LLM,
-        "best_llm_label": default_label,
-        "best_llm_lab": default_lab,
-        "best_llm_reason": (
-            "Menggunakan model default aktif sambil menunggu hasil benchmark 5 model LLM selesai "
-            "(outputs/selected_models.json)."
-        ),
+        "best_llm_label": DEFAULT_LLM,
+        "best_llm_lab": "Ollama Local",
+        "best_llm_reason": "Menunggu hasil benchmark 5 model LLM selesai.",
         "corpus_stats": corpus_stats,
-        "retrieval_benchmarks": _read_retrieval_benchmarks_from_csv(),
+        "retrieval_benchmarks": [],
+        "improving_ablation": [],
         "llm_benchmarks": [],
         "llm_benchmark_ready": False,
     }
 
 
-def _make_cache_key(search_query: str, k_quran: int, k_hadith: int, k_questions: int) -> str:
-    raw = f"{search_query.strip().lower()}|{k_quran}|{k_hadith}|{k_questions}"
+def _make_cache_key(query: str, k_q: int, k_h: int, k_qa: int) -> str:
+    raw = f"{query.strip().lower()}|{k_q}|{k_h}|{k_qa}"
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
 
@@ -388,25 +290,38 @@ def _cache_get(app: FastAPI, key: str | None) -> dict[str, Any] | None:
 async def lifespan(app: FastAPI):
     meta = load_model_metadata()
     best_retriever = meta.get("best_retriever", BEST_RETRIEVER)
-    if best_retriever not in {"tfidf", "bm25", "dense", "hybrid", "rerank"}:
+    if best_retriever not in METHODS:
         best_retriever = BEST_RETRIEVER
 
     corpora = load_corpora()
     bot = IslamQAChatbot(best_retriever, corpora=corpora)
+    gt = GroundTruth(corpora["islamqa"])
+
+    # Precompute 114 surah index for fast browse
+    qdf = corpora["quran"]
+    surahs_meta = []
+    for s_num, grp in qdf.groupby("surah", sort=True):
+        first = grp.iloc[0]
+        surahs_meta.append({
+            "surah": int(s_num),
+            "surah_name": _clean_str(first["surah_name"]),
+            "revelation_type": _clean_str(first["revelation_type"]),
+            "verse_count": int(len(grp)),
+        })
 
     app.state.corpora = corpora
     app.state.bot = bot
+    app.state.gt = gt
+    app.state.surahs_meta = surahs_meta
     app.state.search_cache = OrderedDict()
-    app.state.qa_trans_cache = OrderedDict()
     app.state.cache_lock = threading.Lock()
     yield
     app.state.search_cache.clear()
-    app.state.qa_trans_cache.clear()
 
 
 app = FastAPI(
-    title="AL-MIZAN: Islamic Knowledge & Scripture RAG",
-    version="1.0.0",
+    title="AL-MIZAN v2: Sistem Information Retrieval & RAG Pengetahuan Islami (Bahasa Indonesia)",
+    version="2.0.0",
     lifespan=lifespan,
 )
 
@@ -441,10 +356,44 @@ def health(request: Request) -> dict[str, Any]:
 def get_meta(request: Request) -> dict[str, Any]:
     corpora = getattr(request.app.state, "corpora", None)
     meta = load_model_metadata(corpora)
+    gt: GroundTruth | None = getattr(request.app.state, "gt", None)
+    test_questions = []
+    if gt is not None:
+        test_questions = gt.test_questions.to_dict(orient="records")
+
+    categories = []
+    if corpora and "islamqa" in corpora:
+        vc = corpora["islamqa"]["kategori"].value_counts()
+        categories = [{"name": str(k), "count": int(v)} for k, v in vc.items()]
+
     return {
         **meta,
         "books": BOOKS,
-        "suggestions": FRIENDLY_SUGGESTIONS,
+        "categories": categories,
+        "suggestions": POPULAR_SUGGESTIONS,
+        "test_questions": test_questions,
+    }
+
+
+@app.get("/api/daily")
+def get_daily(request: Request, seed: int = Query(default=0, ge=0)) -> dict[str, Any]:
+    corpora = getattr(request.app.state, "corpora", None)
+    if not corpora:
+        raise HTTPException(status_code=503, detail="Korpus belum dimuat.")
+
+    qdf = corpora["quran"]
+    hdf = corpora["hadith"]
+    v_choices = [v for v in CURATED_DAILY_VERSES if v in qdf.index] or [qdf.index[0]]
+    h_choices = [h for h in CURATED_DAILY_HADITHS if h in hdf.index] or [hdf.index[0]]
+
+    v_id = v_choices[seed % len(v_choices)]
+    h_id = h_choices[seed % len(h_choices)]
+
+    v_row = qdf.loc[v_id].to_dict()
+    h_row = hdf.loc[h_id].to_dict()
+    return {
+        "ayah": _format_quran_item(v_row),
+        "hadith": _format_hadith_item(h_row),
     }
 
 
@@ -455,6 +404,7 @@ def search_endpoint(payload: SearchRequest, request: Request) -> dict[str, Any]:
         raise HTTPException(status_code=400, detail="Pertanyaan tidak boleh kosong.")
 
     bot: IslamQAChatbot | None = getattr(request.app.state, "bot", None)
+    gt: GroundTruth | None = getattr(request.app.state, "gt", None)
     if bot is None:
         raise HTTPException(status_code=503, detail="Mesin penelusuran masih dimuat.")
 
@@ -462,19 +412,11 @@ def search_endpoint(payload: SearchRequest, request: Request) -> dict[str, Any]:
     corpora = getattr(request.app.state, "corpora", None)
     meta = load_model_metadata(corpora)
     active_llm = meta["best_llm"]
-    lang = detect_language(query)
-
-    translated_query: str | None = None
-    search_query = query
-    if lang == "id":
-        candidate = translate_query_for_search(query, active_llm)
-        if candidate and candidate.strip().lower() != query.lower():
-            translated_query = candidate
-            search_query = candidate
+    lang = "id" if detect_language(query) == "id" else "id"
 
     try:
-        dalil = bot.retrieve_dalil(search_query, k_quran=payload.k_quran, k_hadith=payload.k_hadith)
-        q_res = bot.retrieve_questions(search_query, k=payload.k_questions)
+        dalil = bot.retrieve_dalil(query, k_quran=payload.k_quran, k_hadith=payload.k_hadith)
+        q_res = bot.retrieve_questions(query, k=payload.k_questions)
     except Exception as exc:
         raise HTTPException(
             status_code=503,
@@ -485,23 +427,39 @@ def search_endpoint(payload: SearchRequest, request: Request) -> dict[str, Any]:
         "islamqa": q_res.get("islamqa", []),
         "quran": dalil.get("quran", []),
         "hadith": dalil.get("hadith", []),
-        "search_query": search_query,
+        "search_query": query,
     }
-    cache_key = _make_cache_key(search_query, payload.k_quran, payload.k_hadith, payload.k_questions)
+    cache_key = _make_cache_key(query, payload.k_quran, payload.k_hadith, payload.k_questions)
     _cache_put(request.app, cache_key, raw_bundle)
+
+    gt_eval = None
+    if gt is not None:
+        gt_hit = gt.find(query)
+        if gt_hit is not None:
+            q_ids = [str(r["doc_id"]) for r in raw_bundle["islamqa"]]
+            qr_ids = [str(r["doc_id"]) for r in raw_bundle["quran"]]
+            hr_ids = [str(r["doc_id"]) for r in raw_bundle["hadith"]]
+            gt_eval = {
+                "source": gt_hit["source"],
+                "doc_id": gt_hit["doc_id"],
+                "islamqa": ir_metrics(q_ids, gt_hit["islamqa"]),
+                "quran": ir_metrics(qr_ids, gt_hit["quran"]) if gt_hit["quran"] else None,
+                "hadith": ir_metrics(hr_ids, gt_hit["hadith"]) if gt_hit["hadith"] else None,
+                "gt_quran_ids": gt_hit["quran"],
+                "gt_hadith_ids": gt_hit["hadith"],
+            }
 
     elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
     return {
         "query": query,
         "lang": lang,
-        "translated_query": translated_query,
-        "search_query": search_query,
         "cache_key": cache_key,
         "retriever": bot.method,
         "retriever_label": meta.get("best_retriever_label", bot.method),
         "llm_model": active_llm,
         "llm_label": meta.get("best_llm_label", active_llm),
         "elapsed_ms": elapsed_ms,
+        "ground_truth": gt_eval,
         "quran": [_format_quran_item(r) for r in raw_bundle["quran"]],
         "hadith": [_format_hadith_item(r) for r in raw_bundle["hadith"]],
         "questions": [_format_question_item(r) for r in raw_bundle["islamqa"]],
@@ -522,40 +480,29 @@ def rag_stream_endpoint(payload: RagStreamRequest, request: Request):
     meta = load_model_metadata(corpora)
     active_llm = meta["best_llm"]
     active_llm_label = meta.get("best_llm_label", active_llm)
-    lang = payload.lang if payload.lang in ("id", "en") else detect_language(query)
 
     def event_stream():
         t0 = time.perf_counter()
         try:
             cached = _cache_get(request.app, payload.cache_key)
             if cached is None:
-                search_query = (payload.translated_query or "").strip()
-                if not search_query:
-                    search_query = translate_query_for_search(query, active_llm) if lang == "id" else query
-                dalil = bot.retrieve_dalil(search_query)
-                q_res = bot.retrieve_questions(search_query)
+                dalil = bot.retrieve_dalil(query)
+                q_res = bot.retrieve_questions(query)
                 cached = {
                     "islamqa": q_res.get("islamqa", []),
                     "quran": dalil.get("quran", []),
                     "hadith": dalil.get("hadith", []),
-                    "search_query": search_query,
+                    "search_query": query,
                 }
-                cache_key = _make_cache_key(search_query, 5, 5, 5)
+                cache_key = _make_cache_key(query, 5, 5, 5)
                 _cache_put(request.app, cache_key, cached)
 
-            sources = bot.sources_for_llm(
-                {
-                    "islamqa": cached.get("islamqa", []),
-                    "quran": cached.get("quran", []),
-                    "hadith": cached.get("hadith", []),
-                },
-                n=3,
-            )
+            sources = bot.sources_for_llm(cached, n=3)
             source_ids = [sid for sid, _ in sources]
             norm_to_orig = {normalize_id(sid): sid for sid in source_ids}
 
             chunks: list[str] = []
-            for token in generate_web_answer(query, sources, model=active_llm, lang=lang, stream=True):
+            for token in generate_web_answer(query, sources, model=active_llm, lang="id", stream=True):
                 chunks.append(token)
                 yield f"data: {json.dumps({'type': 'token', 'text': token}, ensure_ascii=False)}\n\n"
 
@@ -585,53 +532,118 @@ def rag_stream_endpoint(payload: RagStreamRequest, request: Request):
     return StreamingResponse(
         event_stream(),
         media_type="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "X-Accel-Buffering": "no",
-        },
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )
 
 
-@app.post("/api/translate-qa")
-def translate_qa_endpoint(payload: TranslateQARequest, request: Request) -> dict[str, Any]:
-    doc_id = payload.doc_id.strip()
+@app.get("/api/browse/quran")
+def browse_quran(
+    request: Request,
+    surah: int = Query(default=0, ge=0, le=114),
+    q: str = Query(default="", max_length=200),
+    page: int = Query(default=1, ge=1),
+    limit: int = Query(default=20, ge=1, le=50),
+) -> dict[str, Any]:
     corpora = getattr(request.app.state, "corpora", None)
-    if not corpora or "islamqa" not in corpora:
+    surahs_meta = getattr(request.app.state, "surahs_meta", [])
+    if not corpora:
+        raise HTTPException(status_code=503, detail="Korpus belum dimuat.")
+
+    q_clean = q.strip().lower()
+    if surah == 0 and not q_clean:
+        return {"mode": "surahs", "surahs": surahs_meta, "total": len(surahs_meta)}
+
+    df = corpora["quran"]
+    if surah >= 1:
+        df = df[df["surah"] == surah]
+    if q_clean:
+        mask = (
+            df["text_id"].str.lower().str.contains(q_clean, na=False, regex=False)
+            | df["surah_name"].str.lower().str.contains(q_clean, na=False, regex=False)
+        )
+        df = df[mask]
+
+    total = int(len(df))
+    start = (page - 1) * limit
+    slice_df = df.iloc[start : start + limit]
+    items = [_format_quran_item(r.to_dict()) for _, r in slice_df.iterrows()]
+    return {
+        "mode": "verses",
+        "surah": surah,
+        "total": total,
+        "page": page,
+        "pages": max(1, math.ceil(total / limit)),
+        "items": items,
+        "surahs": surahs_meta,
+    }
+
+
+@app.get("/api/browse/hadith")
+def browse_hadith(
+    request: Request,
+    book: str = Query(default="all", max_length=32),
+    grade: str = Query(default="all", max_length=32),
+    q: str = Query(default="", max_length=200),
+    page: int = Query(default=1, ge=1),
+    limit: int = Query(default=12, ge=1, le=40),
+) -> dict[str, Any]:
+    corpora = getattr(request.app.state, "corpora", None)
+    if not corpora:
+        raise HTTPException(status_code=503, detail="Korpus belum dimuat.")
+
+    df = corpora["hadith"]
+    if book and book != "all":
+        df = df[df["book"] == book]
+    if grade and grade != "all":
+        df = df[df["grade"] == grade]
+    q_clean = q.strip().lower()
+    if q_clean:
+        mask = df["text_id"].str.lower().str.contains(q_clean, na=False, regex=False)
+        df = df[mask]
+
+    total = int(len(df))
+    start = (page - 1) * limit
+    slice_df = df.iloc[start : start + limit]
+    items = [_format_hadith_item(r.to_dict()) for _, r in slice_df.iterrows()]
+    return {
+        "total": total,
+        "page": page,
+        "pages": max(1, math.ceil(total / limit)),
+        "items": items,
+    }
+
+
+@app.get("/api/browse/qa")
+def browse_qa(
+    request: Request,
+    kategori: str = Query(default="all", max_length=80),
+    q: str = Query(default="", max_length=200),
+    page: int = Query(default=1, ge=1),
+    limit: int = Query(default=10, ge=1, le=30),
+) -> dict[str, Any]:
+    corpora = getattr(request.app.state, "corpora", None)
+    if not corpora:
         raise HTTPException(status_code=503, detail="Korpus belum dimuat.")
 
     df = corpora["islamqa"]
-    if doc_id not in df.index:
-        raise HTTPException(status_code=404, detail=f"Dokumen QA-{doc_id} tidak ditemukan.")
-
-    lock: threading.Lock = request.app.state.cache_lock
-    trans_cache: OrderedDict[str, dict[str, Any]] = request.app.state.qa_trans_cache
-    with lock:
-        if doc_id in trans_cache:
-            trans_cache.move_to_end(doc_id)
-            return trans_cache[doc_id]
-
-    meta = load_model_metadata(corpora)
-    active_llm = meta["best_llm"]
-    row = df.loc[doc_id]
-    try:
-        translated = translate_qa_to_indonesian(
-            title=_clean_str(row.get("judul")),
-            question=_clean_str(row.get("pertanyaan")),
-            answer=_clean_str(row.get("jawaban")),
-            model=active_llm,
+    if kategori and kategori != "all":
+        df = df[df["kategori"] == kategori]
+    q_clean = q.strip().lower()
+    if q_clean:
+        mask = (
+            df["judul"].str.lower().str.contains(q_clean, na=False, regex=False)
+            | df["pertanyaan"].str.lower().str.contains(q_clean, na=False, regex=False)
+            | df["jawaban"].str.lower().str.contains(q_clean, na=False, regex=False)
         )
-    except Exception as exc:
-        raise HTTPException(status_code=503, detail=f"Gagal menerjemahkan via Ollama ({active_llm}): {exc}") from exc
+        df = df[mask]
 
-    result = {
-        "doc_id": doc_id,
-        "judul_id": translated["judul_id"],
-        "pertanyaan_id": translated["pertanyaan_id"],
-        "jawaban_id": translated["jawaban_id"],
-        "llm_model": active_llm,
+    total = int(len(df))
+    start = (page - 1) * limit
+    slice_df = df.iloc[start : start + limit]
+    items = [_format_question_item(r.to_dict()) for _, r in slice_df.iterrows()]
+    return {
+        "total": total,
+        "page": page,
+        "pages": max(1, math.ceil(total / limit)),
+        "items": items,
     }
-    with lock:
-        trans_cache[doc_id] = result
-        while len(trans_cache) > CACHE_MAX_ENTRIES:
-            trans_cache.popitem(last=False)
-    return result

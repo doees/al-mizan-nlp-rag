@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <!-- Deep emerald-navy ambient base -->
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="0.8">
+      <stop offset="0%" stop-color="#051015"/>
+      <stop offset="42%" stop-color="#081A20"/>
+      <stop offset="72%" stop-color="#112A2E"/>
+      <stop offset="100%" stop-color="#09171B"/>
+    </linearGradient>
+
+    <!-- Warm golden-hour sky through arch -->
+    <radialGradient id="archSun" cx="0.69" cy="0.38" r="0.32">
+      <stop offset="0%" stop-color="#FDE6A8" stop-opacity="0.88"/>
+      <stop offset="32%" stop-color="#D4AF6A" stop-opacity="0.52"/>
+      <stop offset="68%" stop-color="#294A47" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#07141A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Warm amber glow around lantern & mushaf -->
+    <radialGradient id="lanternGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#FFE69A" stop-opacity="0.95"/>
+      <stop offset="28%" stop-color="#E5AD4F" stop-opacity="0.48"/>
+      <stop offset="65%" stop-color="#B07A28" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#07141A" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Floor / table golden reflection -->
+    <radialGradient id="tableGlow" cx="0.64" cy="0.82" r="0.35">
+      <stop offset="0%" stop-color="#C99B49" stop-opacity="0.32"/>
+      <stop offset="50%" stop-color="#1E4D42" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#061217" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Left protective dark veil so hero typography has high contrast -->
+    <linearGradient id="leftVeil" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#051015" stop-opacity="0.97"/>
+      <stop offset="38%" stop-color="#061319" stop-opacity="0.90"/>
+      <stop offset="56%" stop-color="#07181E" stop-opacity="0.45"/>
+      <stop offset="78%" stop-color="#07181E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#051015" stop-opacity="0.35"/>
+    </linearGradient>
+
+    <!-- Metallic gold gradient -->
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2D791"/>
+      <stop offset="50%" stop-color="#C99E4E"/>
+      <stop offset="100%" stop-color="#7D5C23"/>
+    </linearGradient>
+
+    <!-- Parchment pages gradient -->
+    <linearGradient id="pageLeft" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#E4D7BE"/>
+      <stop offset="75%" stop-color="#F6EEDD"/>
+      <stop offset="100%" stop-color="#CBB99B"/>
+    </linearGradient>
+    <linearGradient id="pageRight" x1="0" y1="0.2" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B9A788"/>
+      <stop offset="25%" stop-color="#F4ECD8"/>
+      <stop offset="100%" stop-color="#DED0B4"/>
+    </linearGradient>
+
+    <!-- Wood rehal gradient -->
+    <linearGradient id="woodGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B4423"/>
+      <stop offset="55%" stop-color="#472B14"/>
+      <stop offset="100%" stop-color="#271609"/>
+    </linearGradient>
+
+    <!-- Subtle Islamic geometric star tile pattern -->
+    <pattern id="islamicTile" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M40 4 L49 23 L70 16 L59 35 L76 40 L59 45 L70 64 L49 57 L40 76 L31 57 L10 64 L21 45 L4 40 L21 35 L10 16 L31 23 Z"
+            fill="none" stroke="#D4AF6A" stroke-width="0.6" stroke-opacity="0.065"/>
+      <circle cx="40" cy="40" r="9" fill="none" stroke="#2EA07C" stroke-width="0.5" stroke-opacity="0.06"/>
+    </pattern>
+
+    <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+    <filter id="gentleBlur" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+  </defs>
+
+  <!-- Base atmospheric canvas -->
+  <rect width="1600" height="900" fill="url(#bgGrad)"/>
+  <rect width="1600" height="900" fill="url(#islamicTile)"/>
+
+  <!-- Warm sunlit vista inside right-center archway -->
+  <ellipse cx="1100" cy="360" rx="520" ry="380" fill="url(#archSun)"/>
+
+  <!-- Distant backlit grand mosque silhouette (soft bokeh depth) -->
+  <g opacity="0.68" filter="url(#gentleBlur)" fill="#182C30">
+    <!-- Far horizon haze -->
+    <rect x="760" y="560" width="680" height="220" fill="#132528"/>
+    <!-- Left distant minaret -->
+    <rect x="920" y="210" width="16" height="350"/>
+    <path d="M916 210 Q928 175 940 210 Z"/>
+    <circle cx="928" cy="176" r="3" fill="#E6C783"/>
+    <rect x="914" y="280" width="28" height="7" rx="2"/>
+    <rect x="916" y="370" width="24" height="6" rx="2"/>
+    <!-- Grand central dome -->
+    <path d="M975 430 Q975 265 1105 230 Q1235 265 1235 430 Z" fill="#1B3236"/>
+    <rect x="965" y="425" width="280" height="145" fill="#15292C"/>
+    <!-- Spire -->
+    <line x1="1105" y1="230" x2="1105" y2="195" stroke="#E6C783" stroke-width="2.5"/>
+    <circle cx="1105" cy="192" r="4.5" fill="#F2D791"/>
+    <!-- Side small domes -->
+    <path d="M915 470 Q945 415 975 470 Z" fill="#172D31"/>
+    <path d="M1235 470 Q1265 415 1295 470 Z" fill="#172D31"/>
+    <!-- Right tall minaret -->
+    <rect x="1285" y="185" width="18" height="385"/>
+    <path d="M1280 185 Q1294 145 1308 185 Z"/>
+    <circle cx="1294" cy="146" r="3.5" fill="#E6C783"/>
+    <rect x="1278" y="255" width="32" height="8" rx="2"/>
+    <rect x="1280" y="345" width="28" height="7" rx="2"/>
+  </g>
+
+  <!-- Golden dust / light bokeh particles in sunlit colonnade -->
+  <g fill="#F6DFA2">
+    <circle cx="980" cy="290" r="3" opacity="0.35"/>
+    <circle cx="1045" cy="240" r="2" opacity="0.45"/>
+    <circle cx="1145" cy="300" r="4" opacity="0.25"/>
+    <circle cx="1205" cy="255" r="2.5" opacity="0.40"/>
+    <circle cx="1070" cy="410" r="2" opacity="0.30"/>
+    <circle cx="890" cy="360" r="2.5" opacity="0.25"/>
+    <circle cx="930" cy="490" r="3" opacity="0.22"/>
+  </g>
+
+  <!-- Grand Moorish Pointed Archway Frame -->
+  <path d="M0 0 H1600 V900 H1375 V450 C1375 230 1245 110 1100 68 C955 110 825 230 825 450 V900 H0 Z"
+        fill="#07161C" opacity="0.92"/>
+  <!-- Inner Gold Arch Trim & Scallop Accent -->
+  <path d="M825 900 V450 C825 230 955 110 1100 68 C1245 110 1375 230 1375 450 V900"
+        fill="none" stroke="url(#goldGrad)" stroke-width="3.5" stroke-opacity="0.42"/>
+  <path d="M844 900 V454 C844 248 965 136 1100 94 C1235 136 1356 248 1356 454 V900"
+        fill="none" stroke="#D4AF6A" stroke-width="1.2" stroke-opacity="0.24" stroke-dasharray="10 6"/>
+
+  <!-- Secondary dimmer left-mid archway depth -->
+  <path d="M620 900 V500 C620 350 695 250 770 220 C800 245 815 290 815 450 V900 Z"
+        fill="#051116" opacity="0.85"/>
+  <path d="M620 900 V500 C620 350 695 250 770 220"
+        fill="none" stroke="#C99E4E" stroke-width="1.5" stroke-opacity="0.16"/>
+
+  <!-- Foreground dark wood surface & warm reflection -->
+  <path d="M460 720 H1600 V900 H460 Z" fill="#061217"/>
+  <ellipse cx="1030" cy="740" rx="520" ry="180" fill="url(#tableGlow)"/>
+
+  <!-- Ambient Lantern Halo -->
+  <circle cx="848" cy="545" r="245" fill="url(#lanternGlow)"/>
+
+  <!-- Brass Moroccan Lantern (Fanoos) at center-right x=848 -->
+  <g transform="translate(848, 560)">
+    <!-- Soft shadow on table -->
+    <ellipse cx="0" cy="148" rx="68" ry="14" fill="#030A0E" opacity="0.75"/>
+    <!-- Base pedestal -->
+    <path d="M-42 145 L-52 132 H52 L42 145 Z" fill="url(#goldGrad)" stroke="#4C3612" stroke-width="1.5"/>
+    <rect x="-46" y="120" width="92" height="12" rx="3" fill="#5A4018" stroke="url(#goldGrad)" stroke-width="1.5"/>
+    <!-- Body glass glow -->
+    <polygon points="-38,120 -48,18 48,18 38,120" fill="#2A1D0A"/>
+    <polygon points="-32,114 -40,24 40,24 32,114" fill="#FFCE67" opacity="0.88" filter="url(#softBlur)"/>
+    <!-- Core flame light -->
+    <ellipse cx="0" cy="76" rx="14" ry="26" fill="#FFF7D6"/>
+    <ellipse cx="0" cy="74" rx="8" ry="15" fill="#FFFFFF"/>
+    <!-- Brass filigree lattice frame -->
+    <polygon points="-38,120 -48,18 48,18 38,120" fill="none" stroke="url(#goldGrad)" stroke-width="3.5"/>
+    <line x1="-16" y1="18" x2="-13" y2="120" stroke="url(#goldGrad)" stroke-width="2.5"/>
+    <line x1="16" y1="18" x2="13" y2="120" stroke="url(#goldGrad)" stroke-width="2.5"/>
+    <!-- Pointed arch cutouts on glass -->
+    <path d="M-36 114 V62 C-36 42 -24 30 -16 30 M16 30 C24 30 36 42 36 62 V114"
+          fill="none" stroke="#9A722B" stroke-width="1.8"/>
+    <path d="M-12 114 V52 C-12 36 -5 27 0 27 C5 27 12 36 12 52 V114"
+          fill="none" stroke="#8C6523" stroke-width="1.8"/>
+    <!-- Ornate dome crown -->
+    <path d="M-54 18 H54 L42 2 H-42 Z" fill="url(#goldGrad)"/>
+    <path d="M-36 2 C-34 -34 -18 -56 0 -64 C18 -56 34 -34 36 2 Z" fill="#4E3814" stroke="url(#goldGrad)" stroke-width="2.5"/>
+    <circle cx="0" cy="-76" r="9" fill="none" stroke="url(#goldGrad)" stroke-width="3"/>
+    <circle cx="0" cy="-64" r="4" fill="#F2D791"/>
+  </g>
+
+  <!-- Open Ornate Quran Mushaf on Carved Wooden Rehal Stand (Right-center x=1135) -->
+  <g transform="translate(1135, 625)">
+    <!-- Table shadow -->
+    <ellipse cx="0" cy="112" rx="165" ry="22" fill="#03090C" opacity="0.85"/>
+    <!-- Rehal X-cross carved wooden stand -->
+    <path d="M-118 106 L-18 22 L18 22 L118 106 L94 110 L0 36 L-94 110 Z" fill="url(#woodGrad)" stroke="#1E1005" stroke-width="2"/>
+    <path d="M-135 -12 L0 44 L135 -12 L124 -28 L0 26 L-124 -28 Z" fill="#5A371A" stroke="url(#goldGrad)" stroke-width="1.2" stroke-opacity="0.45"/>
+
+    <!-- Deep emerald-and-gold leather cover under pages -->
+    <path d="M-148 -28 Q-75 -5 0 -10 Q75 -5 148 -28 L138 14 Q70 34 0 28 Q-70 34 -138 14 Z"
+          fill="#0B3B2E" stroke="url(#goldGrad)" stroke-width="3"/>
+
+    <!-- Open arched ivory pages -->
+    <path d="M-140 -34 Q-72 -48 0 -14 L0 22 Q-70 8 -132 -4 Z" fill="url(#pageLeft)" stroke="#B09E7E" stroke-width="1"/>
+    <path d="M0 -14 Q72 -48 140 -34 L132 -4 Q70 8 0 22 Z" fill="url(#pageRight)" stroke="#9D8B6C" stroke-width="1"/>
+
+    <!-- Illuminated gold manuscript page borders (no literal readable text) -->
+    <path d="M-126 -29 Q-68 -40 -10 -14 L-10 14 Q-65 3 -120 -6 Z"
+          fill="none" stroke="#C99E4E" stroke-width="1.6" stroke-opacity="0.72"/>
+    <path d="M10 -14 Q68 -40 126 -29 L120 -6 Q65 3 10 14 Z"
+          fill="none" stroke="#C99E4E" stroke-width="1.6" stroke-opacity="0.72"/>
+
+    <!-- Subtle decorative script-like horizontal strokes on pages -->
+    <g stroke="#5C4D3C" stroke-width="1.2" stroke-opacity="0.32" stroke-linecap="round">
+      <line x1="-108" y1="-22" x2="-24" y2="-12"/>
+      <line x1="-106" y1="-15" x2="-26" y2="-6"/>
+      <line x1="-104" y1="-8" x2="-28" y2="0"/>
+      <line x1="24" y1="-12" x2="108" y2="-22"/>
+      <line x1="26" y1="-6" x2="106" y2="-15"/>
+      <line x1="28" y1="0" x2="104" y2="-8"/>
+    </g>
+
+    <!-- Wooden Tasbih prayer beads draped in foreground -->
+    <g fill="#7A4C25" stroke="#2D1908" stroke-width="0.8">
+      <circle cx="-165" cy="95" r="5.5"/>
+      <circle cx="-152" cy="100" r="5.5"/>
+      <circle cx="-139" cy="103" r="5.5"/>
+      <circle cx="-126" cy="104" r="5.5"/>
+      <circle cx="-113" cy="102" r="5.5"/>
+      <circle cx="-101" cy="98" r="5.5"/>
+      <circle cx="-90" cy="93" r="5.5"/>
+      <circle cx="-176" cy="87" r="5.5"/>
+      <circle cx="-182" cy="76" r="5.2"/>
+    </g>
+  </g>
+
+  <!-- Left Protective Gradient Veil (guarantees >10:1 typography contrast on left hero) -->
+  <rect width="1600" height="900" fill="url(#leftVeil)"/>
+</svg>
