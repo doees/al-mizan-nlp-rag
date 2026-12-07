@@ -96,11 +96,16 @@ Model LLM Lokal (via Ollama):
                            * run_llm_benchmark.py
                            * generate_flowchart_v2.py
                            * build_final_report.py
+- notebooks/             : Jupyter Notebook eksperimen yang telah dijalankan
+                           (beserta tabel output sel & grafik matplotlib):
+                           * 01_corpus_groundtruth.ipynb (Korpus ID, Qrels, & EDA)
+                           * 02_retrieval_rag.ipynb      (Uji Retrieval & RAG Gemma 3 4B)
+                           * 03_evaluasi_metode.ipynb    (Evaluasi 12 IR & Improving MV1)
+                           * 04_evaluasi_llm.ipynb       (Evaluasi 5 Model LLM Lokal)
 - web/                   : Aplikasi web AL-MIZAN v2 (server.py & static/).
-- outputs/               : Hasil CSV/JSON evaluasi 12 IR x 5 LLM & grafik PNG.
+- outputs/               : Hasil CSV/JSON evaluasi 12 IR x 5 LLM & grafik PNG
+                           hasil eksekusi notebook.
 - Laporan/               : Laporan resmi Kelompok E.docx & Kelompok E.pdf.
-- 01_eda_korpus.ipynb, 02_retrieval_benchmark.ipynb, 03_rag_llm_benchmark.ipynb
-                         : Notebook eksperimen interaktif.
 
 --------------------------------------------------------------------------------
 4. TATA CARA PENGGUNAAN CODE & APLIKASI WEB
@@ -140,6 +145,7 @@ eksperimen end-to-end:
 6. python scripts/run_improving_multiview.py    # Eksperimen Improving Multi-View (MV1-MV3)
 7. python scripts/add_prf1_metrics.py           # Perhitungan metrik P@5, R@5, dan F1@5
 8. python scripts/run_llm_benchmark.py          # Benchmark 5 model LLM lokal (Ollama)
-9. python scripts/generate_flowchart_v2.py      # Pembuatan diagram alur metodologi
-10. python scripts/build_final_report.py        # Pembuatan Laporan Kelompok E.docx
+9. python scripts/execute_notebooks_v2.py       # Eksekusi 4 notebook di notebooks/ & simpan plot output sel
+10. python scripts/generate_flowchart_v2.py     # Pembuatan diagram alur metodologi hitam-putih
+11. python scripts/build_final_report.py        # Pembuatan Laporan Kelompok E.docx sesuai template resmi
 ================================================================================
