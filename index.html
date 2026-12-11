@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AL-MIZAN v2 — Indonesian Islamic IR &amp; RAG Benchmark (12 IR x 5 LLM)</title>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <style>
+    :root { --bg:#070b14; --panel:#101726; --border:rgba(255,255,255,0.09); --text:#f3f4f6; --muted:#9ca3af; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:radial-gradient(circle at top left, rgba(16,185,129,0.12), transparent 36%), var(--bg); color:var(--text); }
+    .container { max-width:1220px; margin:0 auto; padding:20px; }
+    header { border-bottom:1px solid var(--border); background:rgba(7,11,20,0.92); }
+    h1 { margin:0; font-size:1.25rem; }
+    .sub { color:var(--muted); font-size:0.84rem; margin:4px 0 0; }
+    .kpi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:18px 0; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:16px 18px; margin-bottom:16px; }
+    .kpi-label { font-size:0.74rem; color:var(--muted); text-transform:uppercase; }
+    .kpi-val { font-size:1.55rem; font-weight:700; margin-top:6px; }
+    .kpi-sub { font-size:0.78rem; color:#34d399; margin-top:3px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(440px,1fr)); gap:16px; }
+    table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); }
+    @media (max-width:640px) { .grid-2 { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+      <div>
+        <h1>AL-MIZAN v2 — Indonesian Islamic IR &amp; RAG Benchmark Explorer</h1>
+        <p class="sub">36,525 Verified Documents (5,968 IslamQA ID · 6,236 Qur'an · 24,321 Hadis) · 12 Retrieval Methods × 5 Local LLMs</p>
+      </div>
+      <a href="https://github.com/doees/al-mizan-nlp-rag" target="_blank" style="color:#34d399;font-size:0.85rem;font-weight:600;text-decoration:none;border:1px solid rgba(16,185,129,0.45);padding:6px 12px;border-radius:999px;">GitHub Repo ↗</a>
+    </div>
+  </header>
+  <main class="container">
+    <div class="kpi-grid">
+      <div class="card"><div class="kpi-label">Verified Corpus Scale</div><div class="kpi-val">36,525 Docs</div><div class="kpi-sub">100% Indonesian Indexed</div></div>
+      <div class="card"><div class="kpi-label">Champion IR Ensemble</div><div class="kpi-val">0.3817</div><div class="kpi-sub">+42.2% vs BM25+ Baseline</div></div>
+      <div class="card"><div class="kpi-label">Top Local LLM</div><div class="kpi-val">gemma3:4b</div><div class="kpi-sub">95.99% Citation Precision</div></div>
+      <div class="card"><div class="kpi-label">RAG Composite Score</div><div class="kpi-val">0.7299</div><div class="kpi-sub">0.27 Hallucinations / Query</div></div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h2 style="margin:0 0 10px;font-size:1.05rem;">Retrieval Leaderboard (Macro Composite &amp; Latency)</h2><div id="chart-ir" style="height:360px;"></div></div>
+      <div class="card"><h2 style="margin:0 0 10px;font-size:1.05rem;">5 Local LLM Citation Precision vs Faithfulness</h2><div id="chart-llm" style="height:360px;"></div></div>
+    </div>
+    <div class="card"><h2 style="margin:0 0 10px;font-size:1.05rem;">Complete IR Benchmark Table (IslamQA, Paraphrase, Al-Qur'an, Hadis)</h2><div style="overflow-x:auto;" id="tbl-ir"></div></div>
+    <div class="card"><h2 style="margin:0 0 10px;font-size:1.05rem;">5 Local Ollama LLM Grounding Evaluation</h2><div style="overflow-x:auto;" id="tbl-llm"></div></div>
+  </main>
+  <script>
+    const D = {"ir_methods": [{"method": "Multi-View Ensemble (MV1)", "category": "Improving Ensemble", "asli_mrr": 1.0, "paraphrase_mrr": 0.6026, "quran_mrr": 0.2007, "hadis_mrr": 0.0817, "macro": 0.3817, "latency_ms": 58.0}, {"method": "Nomic-Embed-v2-MoE", "category": "Dense Bi-Encoder", "asli_mrr": 1.0, "paraphrase_mrr": 0.5006, "quran_mrr": 0.2007, "hadis_mrr": 0.0599, "macro": 0.3543, "latency_ms": 35.3}, {"method": "BGE-M3 (1024d)", "category": "Dense Bi-Encoder", "asli_mrr": 0.9667, "paraphrase_mrr": 0.5905, "quran_mrr": 0.1515, "hadis_mrr": 0.0603, "macro": 0.3534, "latency_ms": 18.5}, {"method": "Weighted 3-Way Hybrid", "category": "Hybrid Fusion", "asli_mrr": 1.0, "paraphrase_mrr": 0.4835, "quran_mrr": 0.169, "hadis_mrr": 0.066, "macro": 0.3499, "latency_ms": 60.6}, {"method": "Hybrid RRF (BM25 + Nomic-v2)", "category": "Hybrid Fusion", "asli_mrr": 0.9667, "paraphrase_mrr": 0.353, "quran_mrr": 0.1641, "hadis_mrr": 0.0732, "macro": 0.3207, "latency_ms": 46.0}, {"method": "Cross-Encoder mmarco-MiniLM", "category": "Two-Stage Rerank", "asli_mrr": 1.0, "paraphrase_mrr": 0.2648, "quran_mrr": 0.1506, "hadis_mrr": 0.0617, "macro": 0.2976, "latency_ms": 194.1}, {"method": "BM25+", "category": "Lexical / Sparse", "asli_mrr": 0.9667, "paraphrase_mrr": 0.2365, "quran_mrr": 0.1203, "hadis_mrr": 0.037, "macro": 0.2685, "latency_ms": 8.1}, {"method": "BM25 Okapi", "category": "Lexical / Sparse", "asli_mrr": 0.9667, "paraphrase_mrr": 0.2329, "quran_mrr": 0.1193, "hadis_mrr": 0.038, "macro": 0.2677, "latency_ms": 10.6}, {"method": "Multilingual-E5-Small", "category": "Dense Bi-Encoder", "asli_mrr": 1.0, "paraphrase_mrr": 0.27, "quran_mrr": 0.0842, "hadis_mrr": 0.041, "macro": 0.2601, "latency_ms": 10.9}, {"method": "Multilingual SPLADE", "category": "Neural Sparse", "asli_mrr": 0.9667, "paraphrase_mrr": 0.2233, "quran_mrr": 0.0554, "hadis_mrr": 0.0266, "macro": 0.2395, "latency_ms": 17.2}, {"method": "TF-IDF (Sublinear)", "category": "Lexical / Sparse", "asli_mrr": 0.9056, "paraphrase_mrr": 0.1243, "quran_mrr": 0.0926, "hadis_mrr": 0.0341, "macro": 0.234, "latency_ms": 1.5}, {"method": "Doc2Vec (PV-DBOW)", "category": "Distributional", "asli_mrr": 0.8398, "paraphrase_mrr": 0.2361, "quran_mrr": 0.0379, "hadis_mrr": 0.0244, "macro": 0.2243, "latency_ms": 0.9}, {"method": "Word2Vec (TF-IDF)", "category": "Distributional", "asli_mrr": 0.8456, "paraphrase_mrr": 0.1062, "quran_mrr": 0.0877, "hadis_mrr": 0.048, "macro": 0.2232, "latency_ms": 0.7}], "llm_models": [{"model": "gemma3:4b", "vendor": "Google DeepMind", "composite": 0.7299, "citation_precision": 95.99, "hallucination": 0.27, "faithfulness": 0.7379, "answer_sim": 0.7015, "latency_s": 6.34}, {"model": "qwen2.5:3b", "vendor": "Alibaba Cloud", "composite": 0.6833, "citation_precision": 88.62, "hallucination": 2.17, "faithfulness": 0.7055, "answer_sim": 0.654, "latency_s": 5.77}, {"model": "granite3.3:2b", "vendor": "IBM Research", "composite": 0.6461, "citation_precision": 75.58, "hallucination": 0.37, "faithfulness": 0.7425, "answer_sim": 0.6782, "latency_s": 5.9}, {"model": "phi3.5:3.8b", "vendor": "Microsoft", "composite": 0.5182, "citation_precision": 56.11, "hallucination": 0.3, "faithfulness": 0.6323, "answer_sim": 0.6076, "latency_s": 12.51}, {"model": "llama3.2:3b", "vendor": "Meta AI", "composite": 0.4428, "citation_precision": 27.78, "hallucination": 0.13, "faithfulness": 0.7241, "answer_sim": 0.6757, "latency_s": 3.96}]};
+    const DL = { paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{color:'#e5e7eb'}, margin:{t:20,r:16,b:60,l:175}, xaxis:{gridcolor:'rgba(255,255,255,0.06)'}, yaxis:{gridcolor:'rgba(255,255,255,0.06)'} };
+
+    Plotly.newPlot('chart-ir', [{
+      y: D.ir_methods.map(m => m.method).reverse(),
+      x: D.ir_methods.map(m => m.macro).reverse(),
+      type: 'bar', orientation: 'h',
+      marker: { color: D.ir_methods.map(m => m.macro >= 0.35 ? '#10b981' : '#38bdf8').reverse() },
+      text: D.ir_methods.map(m => m.macro.toFixed(4)).reverse(), textposition: 'auto',
+    }], { ...DL, xaxis: { ...DL.xaxis, title: 'Macro Composite Score' } }, { responsive: true });
+
+    Plotly.newPlot('chart-llm', [
+      { x: D.llm_models.map(m => m.model), y: D.llm_models.map(m => m.citation_precision), name: 'Citation Precision (%)', type: 'bar', marker: { color: '#10b981' } },
+      { x: D.llm_models.map(m => m.model), y: D.llm_models.map(m => m.faithfulness * 100), name: 'Faithfulness (%)', type: 'bar', marker: { color: '#38bdf8' } },
+    ], { paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)', font:{color:'#e5e7eb'}, margin:{t:20,r:16,b:46,l:50}, barmode:'group', yaxis:{range:[0,105], title:'Score (%)'} }, { responsive: true });
+
+    document.getElementById('tbl-ir').innerHTML = '<table><thead><tr><th>Method</th><th>Family</th><th>Asli MRR</th><th>Parafrase MRR</th><th>Qur\'an MRR</th><th>Hadis MRR</th><th>Macro Composite</th><th>Latency (ms)</th></tr></thead><tbody>' +
+      D.ir_methods.map(m => `<tr><td><strong>${m.method}</strong></td><td>${m.category}</td><td>${m.asli_mrr.toFixed(4)}</td><td>${m.paraphrase_mrr.toFixed(4)}</td><td>${m.quran_mrr.toFixed(4)}</td><td>${m.hadis_mrr.toFixed(4)}</td><td><strong>${m.macro.toFixed(4)}</strong></td><td>${m.latency_ms}</td></tr>`).join('') + '</tbody></table>';
+
+    document.getElementById('tbl-llm').innerHTML = '<table><thead><tr><th>LLM (Ollama)</th><th>Vendor</th><th>Composite Score</th><th>Citation Precision</th><th>Hallucinations/Q</th><th>Faithfulness</th><th>Latency (s)</th></tr></thead><tbody>' +
+      D.llm_models.map(m => `<tr><td><strong>${m.model}</strong></td><td>${m.vendor}</td><td><strong>${m.composite.toFixed(4)}</strong></td><td>${m.citation_precision}%</td><td>${m.hallucination}</td><td>${m.faithfulness.toFixed(4)}</td><td>${m.latency_s}</td></tr>`).join('') + '</tbody></table>';
+  </script>
+</body>
+</html>
